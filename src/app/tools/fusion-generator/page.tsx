@@ -753,6 +753,7 @@ export default function FusionGeneratorPage() {
             {/* Left: Sprite & Identity */}
             <div className="lg:col-span-5 flex flex-col items-center text-center">
               <FusionSprite
+                key={`${head.id}-${body.id}`}
                 head={head}
                 body={body}
                 sizeClass="w-56 h-56 md:w-64 md:h-64"
@@ -858,7 +859,13 @@ export default function FusionGeneratorPage() {
               {/* Reverse Fusion Preview */}
               <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
-                  <FusionSprite head={body} body={head} sizeClass="w-16 h-16" compact />
+                  <FusionSprite
+                    key={`rev-${body.id}-${head.id}`}
+                    head={body}
+                    body={head}
+                    sizeClass="w-16 h-16"
+                    compact
+                  />
                   <div className="min-w-0">
                     <p className="text-[10px] font-black uppercase tracking-widest text-lab-text-muted">
                       Reverse Fusion ({body.name} + {head.name})
