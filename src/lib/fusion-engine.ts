@@ -10,12 +10,15 @@ export interface FusionSpeciesStats {
 }
 
 export interface FusionSpecies {
-  id: number;
+  id: number; // National Dex 1..1025
+  ifId: number | null; // Infinite Fusion Dex 1..501 when available
+  gen: number; // 1..9
+  isLegendary: boolean;
+  isMythical: boolean;
   name: string;
   types: string[];
   abilities: string[];
   hiddenAbilities: string[];
-  category: string;
   stats: FusionSpeciesStats;
 }
 
@@ -43,6 +46,10 @@ export interface FusionPreset {
 }
 
 export const SPRITE_VAULT_BASE = "https://sprites.pokemon-fusion-generator.org";
+export const OFFICIAL_ARTWORK_BASE =
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
+export const OFFICIAL_PIXEL_SPRITE_BASE =
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
 
 export const FUSION_SPECIES: FusionSpecies[] = rawSpecies as FusionSpecies[];
 
@@ -55,7 +62,13 @@ const SPECIES_BY_SLUG = new Map<string, FusionSpecies>(
 );
 
 function normalizeSpeciesKey(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/♀/g, "f")
+    .replace(/♂/g, "m")
+    .replace(/[^a-z0-9]/g, "");
 }
 
 export function getSpeciesById(id: number): FusionSpecies | undefined {
@@ -66,16 +79,28 @@ export function findSpeciesByName(name: string): FusionSpecies | undefined {
   return SPECIES_BY_SLUG.get(normalizeSpeciesKey(name));
 }
 
-export function getBaseSpriteUrl(ifId: number): string {
-  return `${SPRITE_VAULT_BASE}/base/${ifId}.png`;
+export function getOfficialArtworkUrl(nationalId: number): string {
+  return `${OFFICIAL_ARTWORK_BASE}/${nationalId}.png`;
 }
 
-export function getCustomFusionSpriteUrl(headId: number, bodyId: number): string {
-  return `${SPRITE_VAULT_BASE}/custom/${headId}.${bodyId}.png`;
+export function getFallbackPixelSpriteUrl(nationalId: number): string {
+  return `${OFFICIAL_PIXEL_SPRITE_BASE}/${nationalId}.png`;
 }
 
-export function getAutogenFusionSpriteUrl(headId: number, bodyId: number): string {
-  return `${SPRITE_VAULT_BASE}/autogen/${headId}/${headId}.${bodyId}.png`;
+export function getBaseSpriteUrl(nationalId: number): string {
+  return getOfficialArtworkUrl(nationalId);
+}
+
+export function hasOfficialIfFusion(head: FusionSpecies, body: FusionSpecies): boolean {
+  return head.ifId !== null && body.ifId !== null;
+}
+
+export function getCustomFusionSpriteUrl(headIfId: number, bodyIfId: number): string {
+  return `${SPRITE_VAULT_BASE}/custom/${headIfId}.${bodyIfId}.png`;
+}
+
+export function getAutogenFusionSpriteUrl(headIfId: number, bodyIfId: number): string {
+  return `${SPRITE_VAULT_BASE}/autogen/${headIfId}/${headIfId}.${bodyIfId}.png`;
 }
 
 export function fuseSpeciesName(headName: string, bodyName: string): string {
@@ -136,6 +161,26 @@ export function computeFusedStats(
   return { hp, atk, def, spa, spd, spe, bst, headBst, bodyBst, deltaFromAverage, tier };
 }
 
+export function computeBattleRole(stats: FusedStatsResult): string {
+  const maxAtk = Math.max(stats.atk, stats.spa);
+  const bulk = stats.hp + Math.round((stats.def + stats.spd) / 2);
+
+  if (stats.spe >= 100 && maxAtk >= 105) {
+    if (Math.abs(stats.atk - stats.spa) <= 15) return "Fast Mixed Sweeper";
+    return stats.atk > stats.spa ? "Fast Physical Sweeper" : "Fast Special Sweeper";
+  }
+  if (bulk >= 200 && stats.def >= stats.spd + 18) return "Physical Wall";
+  if (bulk >= 200 && stats.spd >= stats.def + 18) return "Special Wall";
+  if (bulk >= 210 && maxAtk < 95) return "Defensive Tank";
+  if (maxAtk >= 110 && stats.spe < 75) {
+    return bulk >= 185 ? "Bulky Wallbreaker" : "Heavy Wallbreaker";
+  }
+  if (Math.abs(stats.atk - stats.spa) <= 14 && maxAtk >= 95) return "Mixed Attacker";
+  if (stats.atk > stats.spa + 20) return "Physical Bruiser";
+  if (stats.spa > stats.atk + 20) return "Special Striker";
+  return "Balanced All-Rounder";
+}
+
 export function computeCombinedAbilities(
   head: FusionSpecies,
   body: FusionSpecies
@@ -160,6 +205,27 @@ export function computeCombinedAbilities(
   );
   return { standard, hidden };
 }
+
+export const TYPE_COLORS: Record<string, string> = {
+  normal: "#a8a77a",
+  fire: "#ee8130",
+  water: "#6390f0",
+  electric: "#f7d02c",
+  grass: "#7ac74c",
+  ice: "#96d9d6",
+  fighting: "#c22e28",
+  poison: "#a33ea1",
+  ground: "#e2bf65",
+  flying: "#a98ff3",
+  psychic: "#f95587",
+  bug: "#a6b91a",
+  rock: "#b6a136",
+  ghost: "#735797",
+  dragon: "#6f35fc",
+  dark: "#705746",
+  steel: "#b7b7ce",
+  fairy: "#d685ad",
+};
 
 export const ALL_TYPES = [
   "normal",
@@ -247,9 +313,10 @@ export function computeDefensiveMatchups(types: string[]): DefensiveMatchups {
 
 export const ICONIC_PRESETS: FusionPreset[] = [
   { label: "Pikachu × Charizard", headId: 25, bodyId: 6 },
-  { label: "Gengar × Gardevoir", headId: 94, bodyId: 287 },
-  { label: "Mewtwo × Lucario", headId: 150, bodyId: 296 },
-  { label: "Dragonite × Tyranitar", headId: 149, bodyId: 248 },
-  { label: "Umbreon × Rayquaza", headId: 197, bodyId: 342 },
-  { label: "Bulbasaur × Squirtle", headId: 1, bodyId: 7 },
+  { label: "Charizard × Miraidon", headId: 6, bodyId: 1008 },
+  { label: "Gengar × Gardevoir", headId: 94, bodyId: 282 },
+  { label: "Greninja × Dragapult", headId: 658, bodyId: 887 },
+  { label: "Mewtwo × Lucario", headId: 150, bodyId: 448 },
+  { label: "Rayquaza × Zacian", headId: 384, bodyId: 888 },
+  { label: "Umbreon × Koraidon", headId: 197, bodyId: 1007 },
 ];

@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pokémon Fusion Generator - 500+ Species, Custom Sprites & Stats",
+  title: "Pokémon Fusion Generator - All 1,025 Gen 1–9 Pokémon & Custom Sprites",
   description:
-    "Fuse any two of 501 Infinite Fusion Pokémon! View custom & autogen sprites, fused base stats, BST tiers, abilities, type weaknesses, and reverse fusions.",
+    "Fuse any two of all 1,025 Pokémon (Gen 1 Kanto through Gen 9 Paldea)! Over 1,050,625 combinations with Infinite Fusion custom sprites, real-time Canvas Fusion synthesis, weighted base stats, abilities, and type matchups.",
   alternates: {
     canonical: "https://randompokemongenerator.info/tools/fusion-generator",
   },
   openGraph: {
-    title: "Pokémon Fusion Generator | Random Pokémon Generator",
+    title: "All-1,025 Pokémon Fusion Generator | Random Pokémon Generator",
     description:
-      "Fuse 501 Pokémon species with real custom sprites, weighted base stats, and full defensive type matchups.",
+      "Fuse any two of 1,025 Gen 1–9 Pokémon species with Infinite Fusion sprites, live procedural Canvas fusion, weighted base stats, and full defensive type matchups.",
     url: "https://randompokemongenerator.info/tools/fusion-generator",
   },
   keywords: [
     "pokemon fusion generator",
+    "all 1025 pokemon fusion generator",
+    "gen 9 pokemon fusion generator",
     "pokemon infinite fusion generator",
-    "pokemon fusion",
-    "fuse pokemon",
+    "fuse any pokemon",
     "pokemon fusion stats calculator",
   ],
 };
