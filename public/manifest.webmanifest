@@ -1,0 +1,16 @@
+{
+  "name": "Random Pokemon Generator",
+  "short_name": "PokeGen Lab",
+  "description": "Generate random Pokémon across Generations 1–9 (1,025 species), fuse any two Pokémon, calculate IVs & catch rates, and explore all 18 elemental type hubs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#00f2ff",
+  "icons": [
+    {
+      "src": "/logo-v2.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import GlobalHeader from "@/components/GlobalHeader";
 import GlobalFooter from "@/components/GlobalFooter";
 import { LabProvider } from "@/context/LabContext";
 import LabTeamBar from "@/components/LabTeamBar";
+import DeferredThirdParty from "@/components/DeferredThirdParty";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -21,10 +22,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default: "Random Pokemon Generator | Official #1 Pokémon Discovery Tool",
-    template: "%s | Random Pokemon Generator"
+    template: "%s | Random Pokemon Generator",
   },
-  description: "The most advanced and user-friendly Random Pokemon Generator! Generate random Pokémon from any region (Kanto to Paldea) with real-time stats, team building tools, and competitive data.",
-  keywords: ["random pokemon generator", "pokemon generator", "nuzlocke pokemon generator", "random pokemon picker", "pokemon team builder", "pokemon stats database"],
+  description:
+    "The most advanced Random Pokemon Generator! Generate random Pokémon across all 9 generations (Kanto #1 to Paldea #1025), fuse any two species, calculate IVs & catch rates, and build competitive teams.",
+  keywords: [
+    "random pokemon generator",
+    "pokemon generator",
+    "nuzlocke pokemon generator",
+    "random pokemon picker",
+    "pokemon team builder",
+    "pokemon fusion generator",
+    "pokemon stats database",
+  ],
   authors: [{ name: "Random Pokemon Generator Team" }],
   creator: "Random Pokemon Generator",
   publisher: "Random Pokemon Generator",
@@ -39,7 +49,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Advanced Random Pokemon Generator",
-    description: "The ultimate tool for generating random Pokémon. Perfect for Nuzlockes, teambuilding, and discovery.",
+    description:
+      "The ultimate tool for generating random Pokémon across Gen 1–9. Perfect for Nuzlockes, teambuilding, fusions, and discovery.",
     url: "https://randompokemongenerator.info",
     siteName: "Random Pokemon Generator",
     images: [
@@ -56,7 +67,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Advanced Random Pokemon Generator",
-    description: "The most advanced and beautiful Random Pokemon Generator on the web.",
+    description: "The most advanced Random Pokemon Generator covering all 1,025 species.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -80,40 +91,29 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Random Pokemon Generator",
-    "url": "https://randompokemongenerator.info",
-    "logo": "https://randompokemongenerator.info/logo-v2.webp",
+    name: "Random Pokemon Generator",
+    url: "https://randompokemongenerator.info",
+    logo: "https://randompokemongenerator.info/logo-v2.webp",
   };
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://sprites.pokemon-fusion-generator.org" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://sprites.pokemon-fusion-generator.org"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://sprites.pokemon-fusion-generator.org" />
         <link rel="preconnect" href="https://raw.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
-        <link rel="preconnect" href="https://assets.pokemon.com" />
-        <link rel="dns-prefetch" href="https://assets.pokemon.com" />
         <link rel="dns-prefetch" href="https://pokeapi.co" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="sitemap" type="application/xml" href="https://randompokemongenerator.info/sitemap_index.xml" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6965739133010633" crossOrigin="anonymous"></script>
-        
-        {/* Google Analytics 4 (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNDZ8GXBKP" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-FNDZ8GXBKP');
-            `,
-          }}
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link
+          rel="sitemap"
+          type="application/xml"
+          href="https://randompokemongenerator.info/sitemap.xml"
         />
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -123,13 +123,12 @@ export default function RootLayout({
         <LabProvider>
           <div className="min-h-screen flex flex-col bg-lab-bg text-lab-text">
             <GlobalHeader />
-            <main className="flex-grow">
-              {children}
-            </main>
+            <main className="flex-grow">{children}</main>
             <GlobalFooter />
             <LabTeamBar />
           </div>
         </LabProvider>
+        <DeferredThirdParty />
       </body>
     </html>
   );

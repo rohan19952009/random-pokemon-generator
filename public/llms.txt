@@ -1,0 +1,29 @@
+# Random Pokemon Generator
+
+> Interactive Pokédex Lab covering all 1025 National Pokédex species (Generations 1–9, #0001 Bulbasaur to #1025 Pecharunt), featuring an All-1,025 Pokémon Fusion Generator (1,050,625 combinations), Team Builder, IV & Catch Rate Calculators, 18 Type Matchup Hubs, and 9 Regional Generation Hubs.
+
+- Canonical Origin: https://randompokemongenerator.info
+- Last Updated: 2026-12-15
+- Full Reference Spec: https://randompokemongenerator.info/llms-full.txt
+- XML Sitemap: https://randompokemongenerator.info/sitemap.xml
+
+## Core Interactive Tools
+- [Random Pokémon Generator](https://randompokemongenerator.info/): Filter and roll random Pokémon across Generations 1–9 by region, elemental type, count, Legendary, and Mythical flags.
+- [All-1,025 Pokémon Fusion Generator](https://randompokemongenerator.info/tools/fusion-generator): Fuse any two Gen 1–9 Pokémon using Infinite Fusion Vault Sprites (494 base species) plus real-time client-side Canvas Fusion synthesis (Splice + Recolor, Palette Swap, Hybrid Blend).
+- [Fusion Encyclopedia](https://randompokemongenerator.info/fusions): Curated competitive S+ tier, iconic classics, Gen 9 Paradox/Paldea pairings, and exact stat & typing formulas.
+- [Pokémon Team Planner](https://randompokemongenerator.info/tools/team-planner): Build a 6-Pokémon roster with defensive weakness & offensive coverage audits.
+- [Type Weakness Calculator](https://randompokemongenerator.info/tools/type-weakness): Single and dual-type Gen 9 defensive multiplier analyzer.
+- [Pokémon Compare](https://randompokemongenerator.info/tools/compare): Side-by-side base stat and typing comparison.
+- [IV Calculator](https://randompokemongenerator.info/tools/iv-calculator): Estimate Individual Values from stats, level, nature, and EVs.
+- [Catch Rate Calculator](https://randompokemongenerator.info/tools/catch-rate): Gen 9 capture probability calculator across Poké Ball types and status conditions.
+- [Shiny Odds Calculator](https://randompokemongenerator.info/tools/shiny-odds): Shiny encounter odds for Masuda Method, Outbreaks, Shiny Charm, and Sandwiches.
+- [Nickname Generator](https://randompokemongenerator.info/tools/nickname-generator) & [Favorite Picker](https://randompokemongenerator.info/tools/favorite-picker): Creative utilities.
+
+## Pokédex Hubs
+- [All 18 Pokémon Types Directory](https://randompokemongenerator.info/types): normal (https://randompokemongenerator.info/types/normal), fire (https://randompokemongenerator.info/types/fire), water (https://randompokemongenerator.info/types/water), electric (https://randompokemongenerator.info/types/electric), grass (https://randompokemongenerator.info/types/grass), ice (https://randompokemongenerator.info/types/ice), fighting (https://randompokemongenerator.info/types/fighting), poison (https://randompokemongenerator.info/types/poison), ground (https://randompokemongenerator.info/types/ground), flying (https://randompokemongenerator.info/types/flying), psychic (https://randompokemongenerator.info/types/psychic), bug (https://randompokemongenerator.info/types/bug), rock (https://randompokemongenerator.info/types/rock), ghost (https://randompokemongenerator.info/types/ghost), dragon (https://randompokemongenerator.info/types/dragon), dark (https://randompokemongenerator.info/types/dark), steel (https://randompokemongenerator.info/types/steel), fairy (https://randompokemongenerator.info/types/fairy)
+- [All 9 Pokémon Generations Directory](https://randompokemongenerator.info/generations): gen-1-kanto (https://randompokemongenerator.info/generations/gen-1-kanto), gen-2-johto (https://randompokemongenerator.info/generations/gen-2-johto), gen-3-hoenn (https://randompokemongenerator.info/generations/gen-3-hoenn), gen-4-sinnoh (https://randompokemongenerator.info/generations/gen-4-sinnoh), gen-5-unova (https://randompokemongenerator.info/generations/gen-5-unova), gen-6-kalos (https://randompokemongenerator.info/generations/gen-6-kalos), gen-7-alola (https://randompokemongenerator.info/generations/gen-7-alola), gen-8-galar (https://randompokemongenerator.info/generations/gen-8-galar), gen-9-paldea (https://randompokemongenerator.info/generations/gen-9-paldea)
+
+## Interactive Games
+- [Who's That Pokémon?](https://randompokemongenerator.info/games/whos-that-pokemon)
+- [Pokémon Wordle](https://randompokemongenerator.info/games/pokemon-wordle)
+- [Smash or Pass](https://randompokemongenerator.info/games/smash-or-pass)

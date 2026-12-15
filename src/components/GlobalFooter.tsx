@@ -4,62 +4,81 @@ import Link from "next/link";
 export default function GlobalFooter() {
   return (
     <footer className="bg-lab-bg/50 border-t border-lab-border py-16 px-6 mt-auto relative overflow-hidden">
-      {/* Background decoration */}
       <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-lab-accent/20 to-transparent" />
-      
+
       <div className="container mx-auto relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="group inline-block mb-6">
-              <div className="relative h-16 w-16 cursor-pointer opacity-80 group-hover:opacity-100 transition-opacity">
-                <Image src="/logo-v2.webp" alt="Random Pokemon Generator" fill className="object-contain drop-shadow-[0_0_10px_rgba(0,242,255,0.2)]" loading="lazy" />
-              </div>
+            <Link href="/" prefetch={false} className="group inline-block mb-6">
+              <Image
+                src="/logo-v2.webp"
+                alt="Random Pokemon Generator"
+                width={64}
+                height={64}
+                className="h-16 w-16 object-contain drop-shadow-[0_0_10px_rgba(0,242,255,0.2)] opacity-90 group-hover:opacity-100 transition-opacity"
+                loading="lazy"
+              />
             </Link>
-            <p className="text-sm font-bold text-lab-text-muted max-w-[200px] leading-relaxed">
-              The world&apos;s #1 <span className="text-lab-accent">Random Pokemon Generator</span> featuring professional tools and games.
+            <p className="text-sm font-bold text-lab-text-muted max-w-[220px] leading-relaxed">
+              The complete <span className="text-lab-accent">Random Pokemon Generator</span> featuring Gen 1–9 fusions, type hubs, and training calculators.
             </p>
           </div>
 
           {/* Tools */}
           <div>
-            <h4 className="text-[11px] font-black uppercase tracking-widest text-lab-accent mb-6 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-lab-accent animate-pulse" />
+            <p className="text-[11px] font-black uppercase tracking-widest text-lab-accent mb-6 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-lab-accent" />
               Advanced Tools
-            </h4>
+            </p>
             <div className="space-y-3">
               {[
                 { name: "Random Generator", href: "/" },
+                { name: "Fusion Generator (1,025)", href: "/tools/fusion-generator" },
                 { name: "Team Planner", href: "/tools/team-planner" },
                 { name: "Pokémon Compare", href: "/tools/compare" },
                 { name: "IV Calculator", href: "/tools/iv-calculator" },
                 { name: "Catch Rate Calc", href: "/tools/catch-rate" },
                 { name: "Shiny Odds Calc", href: "/tools/shiny-odds" },
                 { name: "Type Weakness Calc", href: "/tools/type-weakness" },
-                { name: "Fusion Generator", href: "/tools/fusion-generator" },
                 { name: "Nickname Generator", href: "/tools/nickname-generator" },
                 { name: "Favorite Picker", href: "/tools/favorite-picker" },
               ].map((link) => (
-                <Link key={link.href} href={link.href} className="block text-sm font-bold text-lab-text-muted hover:text-lab-accent transition-all hover:translate-x-1">
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={false}
+                  className="block text-sm font-bold text-lab-text-muted hover:text-lab-accent transition-colors"
+                >
                   {link.name}
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Games */}
+          {/* Pokédex Hubs & Games */}
           <div>
-            <h4 className="text-[11px] font-black uppercase tracking-widest text-lab-accent mb-6 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-lab-accent animate-pulse" />
-              Training Games
-            </h4>
+            <p className="text-[11px] font-black uppercase tracking-widest text-lab-accent mb-6 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-lab-accent" />
+              Pokédex &amp; Games
+            </p>
             <div className="space-y-3">
               {[
+                { name: "Fusion Encyclopedia", href: "/fusions" },
+                { name: "All 18 Pokémon Types", href: "/types" },
+                { name: "All 9 Generations", href: "/generations" },
+                { name: "Dragon Type Hub", href: "/types/dragon" },
+                { name: "Gen 9 Paldea Hub", href: "/generations/gen-9-paldea" },
                 { name: "Who's That Pokémon?", href: "/games/whos-that-pokemon" },
                 { name: "Pokémon Wordle", href: "/games/pokemon-wordle" },
                 { name: "Smash or Pass", href: "/games/smash-or-pass" },
               ].map((link) => (
-                <Link key={link.href} href={link.href} className="block text-sm font-bold text-lab-text-muted hover:text-lab-accent transition-all hover:translate-x-1">
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={false}
+                  className="block text-sm font-bold text-lab-text-muted hover:text-lab-accent transition-colors"
+                >
                   {link.name}
                 </Link>
               ))}
@@ -68,10 +87,10 @@ export default function GlobalFooter() {
 
           {/* Foundation */}
           <div>
-            <h4 className="text-[11px] font-black uppercase tracking-widest text-lab-accent mb-6 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-lab-accent animate-pulse" />
+            <p className="text-[11px] font-black uppercase tracking-widest text-lab-accent mb-6 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-lab-accent" />
               Terminal Access
-            </h4>
+            </p>
             <div className="space-y-3">
               {[
                 { name: "About Station", href: "/about" },
@@ -80,7 +99,12 @@ export default function GlobalFooter() {
                 { name: "All Tools Hub", href: "/tools" },
                 { name: "All Games Hub", href: "/games" },
               ].map((link) => (
-                <Link key={link.href} href={link.href} className="block text-sm font-bold text-lab-text-muted hover:text-lab-accent transition-all hover:translate-x-1">
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={false}
+                  className="block text-sm font-bold text-lab-text-muted hover:text-lab-accent transition-colors"
+                >
                   {link.name}
                 </Link>
               ))}
@@ -92,7 +116,7 @@ export default function GlobalFooter() {
           <p className="text-[11px] text-lab-text-muted font-bold uppercase tracking-[0.2em]">
             © 2026 <span className="text-lab-accent">Random Pokemon Generator</span>
           </p>
-          <p className="text-[11px] text-lab-text-muted/60 italic font-medium text-center max-w-lg leading-relaxed">
+          <p className="text-[11px] text-slate-400 italic font-medium text-center max-w-lg leading-relaxed">
             Pokémon and all related names are trademarks of Nintendo / Game Freak. Fan-driven technical project — not affiliated with official entities.
           </p>
         </div>

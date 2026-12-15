@@ -98,7 +98,7 @@ export default function ToolsPage() {
 
 function ToolCard({ title, description, href, badge, emoji, cta }: { title: string; description: string; href: string; icon: LucideIcon; badge: string | null; emoji: string; cta: string }) {
   return (
-    <Link href={href} className="group glass-card glass-card-hover p-8 flex flex-col h-full active:scale-95 transition-all">
+    <Link href={href} prefetch={false} className="group glass-card glass-card-hover p-8 flex flex-col h-full active:scale-95 transition-all">
       <div className="flex justify-between items-start mb-6">
         <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 group-hover:bg-lab-accent/10 transition-all duration-300 border border-white/10 group-hover:border-lab-accent/30 shadow-inner">
           {emoji}

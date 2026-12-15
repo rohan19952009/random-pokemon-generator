@@ -41,16 +41,37 @@ import {
 } from "@/lib/fusion-engine";
 import { synthesizeFusionSprite, type SynthMode } from "@/lib/canvas-fusion";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "All-1,025 Pokémon Fusion Generator",
-  description:
-    "Fuse any two of 1,025 Pokémon across Generations 1–9 with Infinite Fusion custom sprites, real-time Canvas Fusion synthesis, weighted base stats, abilities, and type effectiveness.",
-  applicationCategory: "Tool",
-  operatingSystem: "All",
-  url: "https://randompokemongenerator.info/tools/fusion-generator",
-};
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "All-1,025 Pokémon Fusion Generator",
+    description:
+      "Fuse any two of 1,025 Pokémon across Generations 1–9 with Infinite Fusion custom sprites, real-time Canvas Fusion synthesis, weighted base stats, abilities, and type effectiveness.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    url: "https://randompokemongenerator.info/tools/fusion-generator",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://randompokemongenerator.info/" },
+      { "@type": "ListItem", position: 2, name: "Tools", item: "https://randompokemongenerator.info/tools" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Pokémon Fusion Generator",
+        item: "https://randompokemongenerator.info/tools/fusion-generator",
+      },
+    ],
+  },
+];
 
 const DEFAULT_HEAD_ID = 25; // Pikachu
 const DEFAULT_BODY_ID = 6; // Charizard
@@ -748,6 +769,7 @@ export default function FusionGeneratorPage() {
         <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">
           <Link
             href="/tools"
+            prefetch={false}
             className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-lab-text-muted hover:text-lab-accent transition-colors mb-6"
           >
             <Terminal className="w-3 h-3 group-hover:-translate-x-1 transition-transform" />
@@ -1267,6 +1289,51 @@ export default function FusionGeneratorPage() {
             </div>
           </div>
         )}
+
+        {/* AEO / GEO Reference Guide & Internal Links */}
+        <section className="glass-card p-6 md:p-8 border-white/10 space-y-6">
+          <div>
+            <h2 className="text-xl md:text-2xl font-black text-lab-text uppercase tracking-tight mb-3">
+              How the All-1,025 Pokémon Fusion Engine Works
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              This fusion generator supports all 1,025 National Pokédex species (1,050,625 Head × Body combinations) across Generations 1–9. Pairs included in Infinite Fusion load hand-crafted custom community sprites or autogen sprites from our R2 sprite vault, while every cross-generation pair (including Gen 6–9 stars like Greninja, Dragapult, Zacian, Koraidon, Miraidon, and Pecharunt) renders in real time via our client-side Canvas Fusion synthesizer.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+              <h3 className="font-black text-xs uppercase tracking-wider text-lab-accent mb-2">
+                Weighted Stats &amp; Type Inheritance
+              </h3>
+              <p>
+                Following Infinite Fusion standards, the Head Pokémon sets the primary type and accounts for 2/3 of HP, Sp. Atk, and Sp. Def. The Body Pokémon sets the secondary type and governs 2/3 of Attack, Defense, and Speed.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+              <h3 className="font-black text-xs uppercase tracking-wider text-lab-accent mb-2">
+                Explore Curated Hubs &amp; Tools
+              </h3>
+              <div className="flex flex-wrap gap-2 mt-2">
+                <Link href="/fusions" prefetch={false} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-lab-accent hover:border-lab-accent">
+                  Fusion Encyclopedia
+                </Link>
+                <Link href="/types" prefetch={false} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200 hover:border-lab-accent">
+                  All 18 Type Hubs
+                </Link>
+                <Link href="/generations" prefetch={false} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200 hover:border-lab-accent">
+                  Gen 1–9 Regions
+                </Link>
+                <Link href="/tools/type-weakness" prefetch={false} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200 hover:border-lab-accent">
+                  Type Weakness Chart
+                </Link>
+                <Link href="/tools/team-planner" prefetch={false} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200 hover:border-lab-accent">
+                  Team Planner
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

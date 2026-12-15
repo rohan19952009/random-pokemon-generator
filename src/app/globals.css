@@ -2,17 +2,17 @@
 
 @theme inline {
   --font-sans: var(--font-outfit);
-  
+
   /* Pokedex Lab Primary Colors */
   --color-lab-bg: #0a0c10;
-  --color-lab-card: rgba(255, 255, 255, 0.03);
-  --color-lab-border: rgba(255, 255, 255, 0.08);
+  --color-lab-card: rgba(15, 20, 30, 0.92);
+  --color-lab-border: rgba(255, 255, 255, 0.1);
   --color-lab-accent: #00f2ff; /* Electric Cyan */
   --color-lab-accent-glow: rgba(0, 242, 255, 0.3);
-  --color-lab-text: #e2e8f0;
+  --color-lab-text: #f1f5f9;
   --color-lab-text-muted: #94a3b8;
   --color-poke-red: #ef4444;
-  
+
   /* Pokemon Stat Colors (Lab Variation) */
   --color-hp: #ff3e3e;
   --color-atk: #ff9a3e;
@@ -21,25 +21,25 @@
   --color-spd: #3eff9a;
   --color-spe: #ff3ea5;
 
-  /* Type Colors (Neon Lab Variation) */
-  --color-type-normal: #A8A77A;
-  --color-type-fire: #EE8130;
-  --color-type-water: #6390F0;
-  --color-type-electric: #F7D02C;
-  --color-type-grass: #7AC74C;
-  --color-type-ice: #96D9D6;
-  --color-type-fighting: #C22E28;
-  --color-type-poison: #A33EA1;
-  --color-type-ground: #E2BF65;
-  --color-type-flying: #A98FF3;
-  --color-type-psychic: #F95587;
-  --color-type-bug: #A6B91A;
-  --color-type-rock: #B6A136;
-  --color-type-ghost: #735797;
-  --color-type-dragon: #6F35FC;
-  --color-type-dark: #705746;
-  --color-type-steel: #B7B7CE;
-  --color-type-fairy: #D685AD;
+  /* Type Colors (WCAG AA Accessible w/ White Text) */
+  --color-type-normal: #6d6c45;
+  --color-type-fire: #b84a0b;
+  --color-type-water: #2b5ec7;
+  --color-type-electric: #8a6d00;
+  --color-type-grass: #377a1b;
+  --color-type-ice: #1f7470;
+  --color-type-fighting: #b52520;
+  --color-type-poison: #913290;
+  --color-type-ground: #7c6018;
+  --color-type-flying: #5b43b8;
+  --color-type-psychic: #c42958;
+  --color-type-bug: #5d6a0a;
+  --color-type-rock: #736518;
+  --color-type-ghost: #674b8c;
+  --color-type-dragon: #6328eb;
+  --color-type-dark: #634c3c;
+  --color-type-steel: #54556b;
+  --color-type-fairy: #a33d70;
 }
 
 :root {
@@ -53,26 +53,25 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
-  background-image: 
+  background-image:
     radial-gradient(circle at 50% 0%, rgba(0, 242, 255, 0.05) 0%, transparent 50%),
     radial-gradient(circle at 0% 100%, rgba(0, 242, 255, 0.02) 0%, transparent 50%);
-  background-attachment: fixed;
   min-height: 100vh;
 }
 
 @layer components {
   .glass-card {
-    @apply bg-lab-card border border-lab-border backdrop-blur-xl rounded-2xl md:rounded-3xl shadow-2xl transition-all duration-300;
+    @apply bg-[#0f141e]/95 border border-lab-border rounded-2xl md:rounded-3xl shadow-xl transition-colors duration-200;
   }
-  
+
   .glass-card-hover {
     @apply hover:border-lab-accent hover:shadow-[0_0_20px_rgba(0,242,255,0.15)] cursor-pointer;
   }
-  
+
   .lab-button {
-    @apply relative overflow-hidden px-6 py-3 rounded-xl font-bold transition-all duration-300 active:scale-95 flex items-center justify-center gap-2;
+    @apply relative overflow-hidden px-6 py-3 rounded-xl font-bold transition-all duration-200 active:scale-95 flex items-center justify-center gap-2;
   }
-  
+
   .lab-button-primary {
     @apply bg-lab-accent text-lab-bg hover:shadow-[0_0_25px_rgba(0,242,255,0.4)] hover:scale-[1.02];
   }
@@ -100,25 +99,25 @@ body {
   }
 }
 
-/* Explicit Type Utilities for Reliable Dynamic Rendering */
-.bg-type-normal { background-color: #A8A77A !important; }
-.bg-type-fire { background-color: #EE8130 !important; }
-.bg-type-water { background-color: #6390F0 !important; }
-.bg-type-electric { background-color: #F7D02C !important; }
-.bg-type-grass { background-color: #7AC74C !important; }
-.bg-type-ice { background-color: #96D9D6 !important; }
-.bg-type-fighting { background-color: #C22E28 !important; }
-.bg-type-poison { background-color: #A33EA1 !important; }
-.bg-type-ground { background-color: #E2BF65 !important; }
-.bg-type-flying { background-color: #A98FF3 !important; }
-.bg-type-psychic { background-color: #F95587 !important; }
-.bg-type-bug { background-color: #A6B91A !important; }
-.bg-type-rock { background-color: #B6A136 !important; }
-.bg-type-ghost { background-color: #735797 !important; }
-.bg-type-dragon { background-color: #6F35FC !important; }
-.bg-type-dark { background-color: #705746 !important; }
-.bg-type-steel { background-color: #B7B7CE !important; }
-.bg-type-fairy { background-color: #D685AD !important; }
+/* Explicit Type Utilities for Reliable Dynamic Rendering (WCAG AA Contrast w/ White Text) */
+.bg-type-normal { background-color: #6d6c45 !important; }
+.bg-type-fire { background-color: #b84a0b !important; }
+.bg-type-water { background-color: #2b5ec7 !important; }
+.bg-type-electric { background-color: #8a6d00 !important; }
+.bg-type-grass { background-color: #377a1b !important; }
+.bg-type-ice { background-color: #1f7470 !important; }
+.bg-type-fighting { background-color: #b52520 !important; }
+.bg-type-poison { background-color: #913290 !important; }
+.bg-type-ground { background-color: #7c6018 !important; }
+.bg-type-flying { background-color: #5b43b8 !important; }
+.bg-type-psychic { background-color: #c42958 !important; }
+.bg-type-bug { background-color: #5d6a0a !important; }
+.bg-type-rock { background-color: #736518 !important; }
+.bg-type-ghost { background-color: #674b8c !important; }
+.bg-type-dragon { background-color: #6328eb !important; }
+.bg-type-dark { background-color: #634c3c !important; }
+.bg-type-steel { background-color: #54556b !important; }
+.bg-type-fairy { background-color: #a33d70 !important; }
 
 /* Stat Bar Utilities */
 .bg-hp { background-color: #ff3e3e !important; }
@@ -128,17 +127,13 @@ body {
 .bg-spd { background-color: #3eff9a !important; }
 .bg-spe { background-color: #ff3ea5 !important; }
 
-/* Hero fade-in */
+/* Instant LCP visibility (zero opacity-0 paint delay) */
 .hero-fade-in {
-  animation: heroFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes heroFadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  opacity: 1;
+  transform: none;
 }
 
 /* Stat bar update */
 .stat-bar-fill {
-  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: width 0.5s ease-out;
 }
