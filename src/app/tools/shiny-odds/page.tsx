@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Zap, RefreshCw } from "lucide-react";
 import Link from "next/link";
 
 interface ShinyMethod {

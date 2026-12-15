@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { Brain, RefreshCw, Check, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { RefreshCw } from "lucide-react";
 import Link from "next/link";
 
 const jsonLd = {
@@ -39,9 +39,7 @@ interface GuessResult {
 const GEN_RANGES = [
   [1,151],[152,251],[252,386],[387,493],[494,649],[650,721],[722,809],[810,905],[906,1025]
 ];
-function getGen(id: number): number {
-  return GEN_RANGES.findIndex(([s,e]) => id >= s && id <= e) + 1;
-}
+void GEN_RANGES;
 
 // Known Pokémon data for a clean offline-capable wordle
 const POKEMON_LIST: PokemonData[] = [
@@ -114,14 +112,23 @@ const CLUE_ICON: Record<string, string> = {
 };
 
 export default function PokemonWordlePage() {
-  const [target] = useState(() => pickRandom(POKEMON_LIST));
-  const [current, setCurrent] = useState(target); // reset on new game
+  const [current, setCurrent] = useState<PokemonData>(POKEMON_LIST[0]);
   const [inputName, setInputName] = useState("");
   const [guesses, setGuesses] = useState<GuessResult[]>([]);
   const [gameOver, setGameOver] = useState(false);
   const [won, setWon] = useState(false);
   const [error, setError] = useState("");
   const [key, setKey] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (active) setCurrent(pickRandom(POKEMON_LIST));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const submitGuess = () => {
     const found = POKEMON_LIST.find(p => p.name === inputName.toLowerCase().trim());

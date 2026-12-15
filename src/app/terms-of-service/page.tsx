@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Gavel, FileText, Scale, ShieldAlert, Cpu, Terminal } from "lucide-react";
+import { Gavel, Scale, ShieldAlert, Cpu, Terminal } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function TermsOfService() {
             <Gavel className="w-24 h-24" />
           </div>
           <p className="text-xl text-lab-text font-medium leading-relaxed italic border-l-2 border-lab-accent/30 pl-8">
-            "Welcome to Random Pokemon Generator. These terms govern your use of the Pokémon tools and games located at **randompokemongenerator.info**."
+            &ldquo;Welcome to Random Pokemon Generator. These terms govern your use of the Pokémon tools and games located at <strong className="text-lab-text">randompokemongenerator.info</strong>.&rdquo;
           </p>
         </section>
 

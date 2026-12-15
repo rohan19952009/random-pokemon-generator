@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Wrench, Gamepad2, ChevronRight, Sparkles, Swords, Heart, Calculator, Dna, Star, Brain, HelpCircle, Flame, TrendingUp, Zap, BarChart3, GitCompare, ShieldCheck, Activity, Cpu, Database } from "lucide-react";
+import { Wrench, Gamepad2, ChevronRight, Sparkles, Swords, Heart, Calculator, Dna, Star, Brain, HelpCircle, Flame, TrendingUp, Zap, GitCompare, ShieldCheck, Activity, type LucideIcon } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Random Pokémon Discovery Tools | Random Pokemon Generator",
@@ -96,7 +96,7 @@ export default function ToolsPage() {
   );
 }
 
-function ToolCard({ title, description, href, icon: Icon, badge, emoji, cta }: { title: string; description: string; href: string; icon: any; badge: string | null; emoji: string; cta: string }) {
+function ToolCard({ title, description, href, badge, emoji, cta }: { title: string; description: string; href: string; icon: LucideIcon; badge: string | null; emoji: string; cta: string }) {
   return (
     <Link href={href} className="group glass-card glass-card-hover p-8 flex flex-col h-full active:scale-95 transition-all">
       <div className="flex justify-between items-start mb-6">

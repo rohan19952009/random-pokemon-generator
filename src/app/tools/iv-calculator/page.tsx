@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import Link from "next/link";
 
 const NATURES: Record<string, {up: string; down: string}> = {
@@ -62,10 +62,22 @@ function ivGrade(iv: number): { label: string; color: string } {
   return { label: "Poor", color: "text-red-500" };
 }
 
-const DEFAULT_BASE = { hp: 45, attack: 49, defense: 49, specialAttack: 65, specialDefense: 65, speed: 45 };
-const DEFAULT_STATS = { hp: 50, attack: 45, defense: 45, specialAttack: 65, specialDefense: 65, speed: 40 };
-const DEFAULT_EVS = { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 };
-const STAT_ORDER = ["hp","attack","defense","specialAttack","specialDefense","speed"];
+type StatKey = "hp" | "attack" | "defense" | "specialAttack" | "specialDefense" | "speed";
+type StatBlock = Record<StatKey, number>;
+
+const DEFAULT_BASE: StatBlock = { hp: 45, attack: 49, defense: 49, specialAttack: 65, specialDefense: 65, speed: 45 };
+const DEFAULT_STATS: StatBlock = { hp: 50, attack: 45, defense: 45, specialAttack: 65, specialDefense: 65, speed: 40 };
+const DEFAULT_EVS: StatBlock = { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 };
+const STAT_ORDER: StatKey[] = ["hp", "attack", "defense", "specialAttack", "specialDefense", "speed"];
+
+const POKEAPI_STAT_KEY: Record<string, StatKey> = {
+  hp: "hp",
+  attack: "attack",
+  defense: "defense",
+  "special-attack": "specialAttack",
+  "special-defense": "specialDefense",
+  speed: "speed",
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -80,9 +92,9 @@ const jsonLd = {
 export default function IVCalculatorPage() {
   const [level, setLevel] = useState(50);
   const [nature, setNature] = useState("Hardy");
-  const [baseStats, setBaseStats] = useState({ ...DEFAULT_BASE });
-  const [actualStats, setActualStats] = useState({ ...DEFAULT_STATS });
-  const [evs, setEvs] = useState({ ...DEFAULT_EVS });
+  const [baseStats, setBaseStats] = useState<StatBlock>({ ...DEFAULT_BASE });
+  const [actualStats, setActualStats] = useState<StatBlock>({ ...DEFAULT_STATS });
+  const [evs, setEvs] = useState<StatBlock>({ ...DEFAULT_EVS });
   const [pokemonSearch, setPokemonSearch] = useState("");
   const [loadingPokemon, setLoadingPokemon] = useState(false);
   const [pokemonName, setPokemonName] = useState("Bulbasaur");
@@ -94,11 +106,15 @@ export default function IVCalculatorPage() {
     try {
       const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonSearch.toLowerCase().trim()}`);
       if (!res.ok) throw new Error();
-      const data = await res.json();
-      const newBase: any = {};
-      data.stats.forEach((s: any) => {
-        const key = s.stat.name.replace("-","").replace("special-attack","specialAttack").replace("special-defense","specialDefense");
-        newBase[key] = s.base_stat;
+      const data = (await res.json()) as {
+        id: number;
+        name: string;
+        stats: Array<{ base_stat: number; stat: { name: string } }>;
+      };
+      const newBase: StatBlock = { ...DEFAULT_BASE };
+      data.stats.forEach((s) => {
+        const mapped = POKEAPI_STAT_KEY[s.stat.name];
+        if (mapped) newBase[mapped] = s.base_stat;
       });
       setBaseStats(newBase);
       setPokemonName(data.name.charAt(0).toUpperCase() + data.name.slice(1));
@@ -111,9 +127,9 @@ export default function IVCalculatorPage() {
   };
 
   const ivs = STAT_ORDER.reduce((acc, stat) => {
-    acc[stat] = calcIV(stat, (actualStats as any)[stat], (baseStats as any)[stat], (evs as any)[stat], level, nature);
+    acc[stat] = calcIV(stat, actualStats[stat], baseStats[stat], evs[stat], level, nature);
     return acc;
-  }, {} as Record<string, number>);
+  }, {} as Record<StatKey, number>);
 
   return (
     <div className="w-full pb-20">
@@ -125,7 +141,7 @@ export default function IVCalculatorPage() {
         <div className="container mx-auto px-6 text-center">
           <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-3">📊 IV <span className="text-poke-red italic">Calculator</span></h1>
-          <p className="text-slate-500 max-w-md mx-auto">Calculate your Pokémon's Individual Values (IVs) from its in-game stats, level, EVs and nature.</p>
+          <p className="text-slate-500 max-w-md mx-auto">Calculate your Pokémon&apos;s Individual Values (IVs) from its in-game stats, level, EVs and nature.</p>
         </div>
       </section>
 
@@ -172,17 +188,17 @@ export default function IVCalculatorPage() {
               <div key={stat} className="grid grid-cols-4 gap-2 items-center">
                 <label className="text-xs font-black text-slate-500 uppercase col-span-1" style={{color: STAT_COLORS[stat]}}>{STAT_LABELS[stat]}</label>
                 <div className="col-span-1">
-                  <input type="number" placeholder="Stat" value={(actualStats as any)[stat]}
+                  <input type="number" placeholder="Stat" value={actualStats[stat]}
                     onChange={e => setActualStats(prev => ({...prev, [stat]: Number(e.target.value)}))}
                     className="w-full border border-slate-200 rounded-lg px-2 py-1.5 text-sm font-black text-slate-700 text-center outline-none focus:border-poke-red" />
                 </div>
                 <div className="col-span-1">
-                  <input type="number" placeholder="EV (0-252)" min={0} max={252} value={(evs as any)[stat]}
+                  <input type="number" placeholder="EV (0-252)" min={0} max={252} value={evs[stat]}
                     onChange={e => setEvs(prev => ({...prev, [stat]: Number(e.target.value)}))}
                     className="w-full border border-slate-200 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-500 text-center outline-none focus:border-poke-red" />
                 </div>
                 <div className="col-span-1 text-center">
-                  <span className="text-xs font-black" style={{color: STAT_COLORS[stat]}}>Base: {(baseStats as any)[stat]}</span>
+                  <span className="text-xs font-black" style={{color: STAT_COLORS[stat]}}>Base: {baseStats[stat]}</span>
                 </div>
               </div>
             ))}

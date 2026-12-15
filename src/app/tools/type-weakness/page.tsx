@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Shield, ShieldAlert, ShieldCheck, RefreshCw, Info, Search } from "lucide-react";
+import { useState } from "react";
+import { ShieldAlert, ShieldCheck, Info, Search } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -134,7 +134,7 @@ export default function TypeWeaknessPage() {
             🛡️ Type Weakness <span className="text-poke-red italic">Calculator</span>
           </h1>
           <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-            Instantly analyze any Pokémon's defensive profile. Find weaknesses, resistances, and immunities for battle success.
+            Instantly analyze any Pokémon&apos;s defensive profile. Find weaknesses, resistances, and immunities for battle success.
           </p>
         </div>
       </section>
@@ -304,12 +304,12 @@ export default function TypeWeaknessPage() {
           <h2 className="text-3xl font-black text-slate-900 mb-6 underline decoration-poke-red decoration-4 transition-all hover:decoration-slate-900">How to Use the Pokémon Type Calculator</h2>
           <div className="grid md:grid-cols-2 gap-10 text-slate-600 leading-relaxed">
             <div>
-              <p className="mb-4">Our Pokémon Type Weakness Calculator is built for competitive trainers and casual players alike. To find any Pokémon's weaknesses, simply type its name in the search bar or manually select up to two types from the grid.</p>
+              <p className="mb-4">Our Pokémon Type Weakness Calculator is built for competitive trainers and casual players alike. To find any Pokémon&apos;s weaknesses, simply type its name in the search bar or manually select up to two types from the grid.</p>
               <p>Knowing your immunities (0× damage) is the key to safe switching in battles. For example, a <strong>Ground</strong> type is completely immune to <strong>Electric</strong> attacks, giving you a free turn to set up or attack.</p>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
               <h4 className="font-black text-slate-900 mb-3 uppercase tracking-wider text-xs">💡 Pro Tip for Trainers</h4>
-              <p className="text-sm italic">"Always be wary of 4× weaknesses! Pokémon like Charizard (Fire/Flying) take quadruple damage from Rock moves like Stealth Rock. Use our <strong>Catch Rate Calculator</strong> to secure these heavy hitters during your journey."</p>
+              <p className="text-sm italic">&ldquo;Always be wary of 4× weaknesses! Pokémon like Charizard (Fire/Flying) take quadruple damage from Rock moves like Stealth Rock. Use our <strong>Catch Rate Calculator</strong> to secure these heavy hitters during your journey.&rdquo;</p>
             </div>
           </div>
         </div>

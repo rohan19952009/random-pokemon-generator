@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export function SkeletonCard() {
   return (
     <div className="glass-card overflow-hidden">

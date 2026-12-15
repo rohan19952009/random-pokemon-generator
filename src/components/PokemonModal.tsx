@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { type Pokemon, getFullPokemonDetails } from "@/lib/pokeapi";
-import { X, Sword, Shield, Zap, Heart, Activity, Info, Loader2, Database, Laptop, Terminal, Target, Plus, Check } from "lucide-react";
+import { X, Shield, Loader2, Database, Laptop, Terminal, Target, Plus, Check } from "lucide-react";
 import Image from "next/image";
 import { useLab } from "@/context/LabContext";
 
@@ -135,7 +135,7 @@ export function PokemonModal({ pokemon: litePokemon, onClose }: PokemonModalProp
               <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-lab-accent italic">Extraction Entry</h3>
             </div>
             <p className="text-xl text-lab-text-muted leading-relaxed font-medium italic border-l-2 border-lab-accent/20 pl-8 py-2">
-              "{pokemon.flavorText || "Synchronizing with the main encrypted archive... Data yield incoming."}"
+              &ldquo;{pokemon.flavorText || "Synchronizing with the main encrypted archive... Data yield incoming."}&rdquo;
             </p>
           </div>
 

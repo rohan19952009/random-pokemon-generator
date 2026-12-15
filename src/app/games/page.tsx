@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Gamepad2, ChevronRight, HelpCircle, Brain, Flame, Activity, Terminal } from "lucide-react";
+import { ChevronRight, HelpCircle, Brain, Flame, Activity, Terminal } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Free Pokémon Games | Random Pokemon Generator",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { HelpCircle, RefreshCw, Check, X } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -40,7 +40,7 @@ export default function WhosThatPokemonPage() {
     const id = pickRandom(ALL_IDS);
     try {
       const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-      const data = await res.json();
+      const data = (await res.json()) as { name: string };
       setPokemonId(id);
       setPokemonName(data.name);
       setLoading(false);
@@ -51,7 +51,17 @@ export default function WhosThatPokemonPage() {
     }
   }, []);
 
-  useEffect(() => { loadNewPokemon(); }, [loadNewPokemon]);
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (active) {
+        void loadNewPokemon();
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [loadNewPokemon]);
 
   const submitGuess = () => {
     const normalized = guess.toLowerCase().replace(/[^a-z0-9-]/g,"");
@@ -83,7 +93,7 @@ export default function WhosThatPokemonPage() {
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
           <Link href="/games" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
-          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">👤 Who's That <span className="text-poke-red italic">Pokémon?</span></h1>
+          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">👤 Who&apos;s That <span className="text-poke-red italic">Pokémon?</span></h1>
           <p className="text-slate-500 max-w-md mx-auto">Can you identify the Pokémon from its silhouette?</p>
         </div>
       </section>
@@ -120,7 +130,7 @@ export default function WhosThatPokemonPage() {
 
           {gameState !== "playing" && (
             <div className={`mt-4 font-black text-xl capitalize ${gameState === "correct" ? "text-green-500" : "text-poke-red"}`}>
-              {gameState === "correct" ? "✅ Correct!" : "❌ Wrong!"} It's <span className="capitalize">{pokemonName}</span>!
+              {gameState === "correct" ? "✅ Correct!" : "❌ Wrong!"} It&apos;s <span className="capitalize">{pokemonName}</span>!
             </div>
           )}
 

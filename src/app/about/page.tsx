@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Terminal, Activity, Info, Shield, Cpu, Target } from "lucide-react";
+import { Activity, Info, Shield, Cpu, Target } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About | Random Pokemon Generator",
@@ -23,7 +23,7 @@ export default function About() {
             <Info className="w-24 h-24" />
           </div>
           <p className="text-xl text-lab-text font-medium leading-relaxed italic border-l-2 border-lab-accent/30 pl-8">
-            "Welcome to the world's most advanced and fastest Random Pokemon Generator. Our goal is to provide accurate and high-quality Pokémon data for every fan and player."
+            &ldquo;Welcome to the world&apos;s most advanced and fastest Random Pokemon Generator. Our goal is to provide accurate and high-quality Pokémon data for every fan and player.&rdquo;
           </p>
         </section>
         
@@ -34,7 +34,7 @@ export default function About() {
               Our Core Goal
             </h2>
             <p className="text-lab-text-muted leading-relaxed">
-              Our mission is to provide Pokémon trainers, competitive players, and casual fans with professional-grade tools to enhance their experience. Whether you're running a Nuzlocke challenge or building a team for a friendly match, we deliver the most accurate Pokémon data available.
+              Our mission is to provide Pokémon trainers, competitive players, and casual fans with professional-grade tools to enhance their experience. Whether you&apos;re running a Nuzlocke challenge or building a team for a friendly match, we deliver the most accurate Pokémon data available.
             </p>
           </section>
 
@@ -44,7 +44,7 @@ export default function About() {
               Technical Excellence
             </h2>
             <p className="text-lab-text-muted leading-relaxed">
-              As long-time fans of the franchise, we found existing generators to be slow or outdated. We utilized Next.js and the official Pokémon database (PokéAPI) to build a platform that isn't just a utility, but a premium hub for the modern era.
+              As long-time fans of the franchise, we found existing generators to be slow or outdated. We utilized Next.js and the official Pokémon database (PokéAPI) to build a platform that isn&apos;t just a utility, but a premium hub for the modern era.
             </p>
           </section>
 
@@ -64,7 +64,7 @@ export default function About() {
               Community Support
             </h2>
             <p className="text-lab-text-muted leading-relaxed">
-              We are constantly refining our tools based on your feedback. If you find any issues or have suggestions for new features, please reach out to us. Thank you for choosing **Random Pokemon Generator**.
+              We are constantly refining our tools based on your feedback. If you find any issues or have suggestions for new features, please reach out to us. Thank you for choosing <strong className="text-lab-text">Random Pokemon Generator</strong>.
             </p>
           </section>
         </div>

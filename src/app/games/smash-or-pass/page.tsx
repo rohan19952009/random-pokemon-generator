@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { Flame, RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
+import { RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -26,12 +26,22 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export default function SmashOrPassPage() {
-  const [queue] = useState(() => shuffle(ALL_IDS).slice(0, 60));
+  const [queue, setQueue] = useState<number[]>(() => ALL_IDS.slice(0, 60));
   const [current, setCurrent] = useState(0);
   const [smashes, setSmashes] = useState<number[]>([]);
   const [passes, setPasses] = useState<number[]>([]);
   const [swipe, setSwipe] = useState<"smash"|"pass"|null>(null);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (active) setQueue(shuffle(ALL_IDS).slice(0, 60));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const vote = useCallback((choice: "smash"|"pass") => {
     setSwipe(choice);
@@ -56,7 +66,6 @@ export default function SmashOrPassPage() {
   }, [vote, done]);
 
   const total = smashes.length + passes.length;
-  const progress = Math.round((total / queue.length) * 100);
 
   const getRandomRoast = (pct: number): string => {
     if (pct >= 80) return "You're extremely accepting! 😂";

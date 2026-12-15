@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Star, RefreshCw, Copy, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import { RefreshCw, Copy, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -72,8 +72,21 @@ export default function NicknameGeneratorPage() {
   const [customId, setCustomId] = useState("");
   const [customPokemon, setCustomPokemon] = useState<{id:number,name:string,types:string[]} | null>(null);
   const [loadingCustom, setLoadingCustom] = useState(false);
-  const [nicknames, setNicknames] = useState(() => generateNicknames(SAMPLE_POKEMON[0].types, SAMPLE_POKEMON[0].name));
+  const [nicknames, setNicknames] = useState<string[]>([
+    "Spark", "Bolt", "Static", "Pikachy", "Pikachuster", "The Pikachu",
+  ]);
   const [copied, setCopied] = useState<string|null>(null);
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      setNicknames(generateNicknames(SAMPLE_POKEMON[0].types, SAMPLE_POKEMON[0].name));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const current = customPokemon || selected;
 
@@ -93,8 +106,12 @@ export default function NicknameGeneratorPage() {
     try {
       const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${customId.toLowerCase().trim()}`);
       if (!res.ok) throw new Error("Not found");
-      const data = await res.json();
-      const p = { id: data.id, name: data.name, types: data.types.map((t:any)=>t.type.name) };
+      const data = (await res.json()) as {
+        id: number;
+        name: string;
+        types: Array<{ type: { name: string } }>;
+      };
+      const p = { id: data.id, name: data.name, types: data.types.map((t) => t.type.name) };
       setCustomPokemon(p);
       setNicknames(generateNicknames(p.types, p.name));
     } catch {

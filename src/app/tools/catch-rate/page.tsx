@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TrendingUp, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import Link from "next/link";
 
 const jsonLd = {
@@ -84,7 +84,7 @@ export default function CatchRateCalculatorPage() {
   const [pokemonInput, setPokemonInput] = useState("pikachu");
   const [catchRate, setCatchRate] = useState(190);
   const [pokemonName, setPokemonName] = useState("Pikachu");
-  const [pokemonId, setPokemonId] = useState(25);
+  const [, setPokemonId] = useState(25);
   const [loading, setLoading] = useState(false);
   const [selectedBall, setSelectedBall] = useState(POKEBALLS[0]);
   const [hpPercent, setHpPercent] = useState(100);

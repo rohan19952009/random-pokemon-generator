@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { type Pokemon, getPokemonById } from "@/lib/pokeapi";
 import { PokemonCard } from "./PokemonCard";
 import { Sparkles, Zap } from "lucide-react";
@@ -23,7 +22,7 @@ export function DailySurprise({ onShowDetails }: { onShowDetails: (p: Pokemon) =
       try {
         const data = await getPokemonById(selectedId);
         setPokemon(data);
-      } catch (e) {
+      } catch {
         // Fallback to standard Pikachu
         const data = await getPokemonById(25);
         setPokemon(data);
@@ -45,7 +44,7 @@ export function DailySurprise({ onShowDetails }: { onShowDetails: (p: Pokemon) =
         </div>
         <div>
           <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-            Pikachu's Daily Surprise
+            Pikachu&apos;s Daily Surprise
             <Sparkles className="w-4 h-4 text-poke-gold" />
           </h2>
           <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">A new lucky encounter every 24 hours</p>

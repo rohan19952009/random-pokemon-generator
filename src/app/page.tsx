@@ -1,30 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { getRandomPokemon, type Pokemon, type PokemonCount } from "@/lib/pokeapi";
 import { INITIAL_POKEMON } from "@/lib/initial-data";
 import { PokemonCard } from "@/components/PokemonCard";
 import { FilterPanel } from "@/components/FilterPanel";
-import { SkeletonCard } from "@/components/SkeletonCard";
-import { DailySurprise } from "@/components/DailySurprise";
 import { PokemonModal } from "@/components/PokemonModal";
 import ScanningOverlay from "@/components/ScanningOverlay";
-import Image from "next/image";
 import { AdSenseBuffer } from "@/components/AdSenseBuffer";
-import { 
-  RefreshCw, 
-  ChevronRight, 
-  Sparkles, 
-  Search,
-  Terminal, 
-  LayoutGrid, 
-  Zap, 
+import {
+  RefreshCw,
+  ChevronRight,
+  Terminal,
+  Zap,
   Shield,
   Activity,
   Cpu,
   Database,
-  Layers
+  Layers,
 } from "lucide-react";
 
 const jsonLd = [
@@ -246,7 +240,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-2xl font-black text-lab-text mb-2 uppercase tracking-tighter italic">Signal Interference</h3>
                 <p className="text-lab-text-muted text-center max-w-sm">
-                  We couldn't detect any Pokémon matching those specific parameters. Adjust your frequency and try again.
+                  We couldn&apos;t detect any Pokémon matching those specific parameters. Adjust your frequency and try again.
                 </p>
               </div>
             )}
@@ -310,10 +304,10 @@ export default function Home() {
                     How to use for Nuzlocke Challenges
                   </h3>
                   <p>
-                    In the high-stakes environment of a **Nuzlocke Challenge**, the primary obstacle is the unpredictability of the encounter. Our website serves as a decision-support tool, providing trainers with statistically accurate random Pokémon results. Unlike standard tools, our generator accounts for regional distribution densities, ensuring that your results represent a genuine simulation of wild Pokémon encounters.
+                    In the high-stakes environment of a <strong className="text-lab-text">Nuzlocke Challenge</strong>, the primary obstacle is the unpredictability of the encounter. Our website serves as a decision-support tool, providing trainers with statistically accurate random Pokémon results. Unlike standard tools, our generator accounts for regional distribution densities, ensuring that your results represent a genuine simulation of wild Pokémon encounters.
                   </p>
                   <p className="text-sm font-mono mt-4 border-l-2 border-lab-accent/20 pl-6">
-                    &gt; Tip: Use the 'Legendary Offline' protocol for standardized hardcore runs to maintain competitive integrity.
+                    &gt; Tip: Use the &apos;Legendary Offline&apos; protocol for standardized hardcore runs to maintain competitive integrity.
                   </p>
                 </section>
 
@@ -325,7 +319,7 @@ export default function Home() {
                     All Generations Supported (Inc. Gen 9)
                   </h3>
                   <p>
-                    Effective teambuilding requires current data. With the advent of the **Paldean Region**, the Pokémon landscape has shifted significantly. Our generator maintains a 1:1 synchronization with the global Pokémon database, meaning all Paradox Pokémon, regional variants, and new types are built into the core selection. Whether you are looking for ancient fossils or future-forms, every result is maintained with 100% precision.
+                    Effective teambuilding requires current data. With the advent of the <strong className="text-lab-text">Paldean Region</strong>, the Pokémon landscape has shifted significantly. Our generator maintains a 1:1 synchronization with the global Pokémon database, meaning all Paradox Pokémon, regional variants, and new types are built into the core selection. Whether you are looking for ancient fossils or future-forms, every result is maintained with 100% precision.
                   </p>
                 </section>
 
@@ -336,7 +330,7 @@ export default function Home() {
                     Pokemon Fusion Generator Matrix
                   </h3>
                   <p className="relative z-10">
-                    For trainers seeking the frontier of Pokémon discovery, our **Fusion Generator** offers the ability to simulate genetic splicing between two distinct Pokémon. By combining primary and secondary types along with averaged stats, the tool engineers a completely new hybrid. This module is essential for creative character development and discovery.
+                    For trainers seeking the frontier of Pokémon discovery, our <strong className="text-lab-text">Fusion Generator</strong> offers the ability to simulate genetic splicing between two distinct Pokémon. By combining primary and secondary types along with weighted stats, the tool engineers a completely new hybrid. This module is essential for creative character development and discovery.
                   </p>
                 </section>
               </div>
@@ -401,7 +395,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   return (
     <div className="glass-card p-8 group hover:border-lab-accent/50 transition-all border-lab-border">
       <h4 className="text-lg font-bold mb-3 text-lab-text group-hover:text-lab-accent transition-colors flex items-center gap-3 italic">
-        <div className="w-1.5 h-1.5 rounded-full bg-lab-accent" />
+        <span className="w-1.5 h-1.5 rounded-full bg-lab-accent inline-block flex-shrink-0" />
         {question}
       </h4>
       <p className="text-lab-text-muted leading-relaxed text-sm ml-4 border-l border-lab-border pl-6">{answer}</p>

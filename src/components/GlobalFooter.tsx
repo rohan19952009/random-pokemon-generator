@@ -17,7 +17,7 @@ export default function GlobalFooter() {
               </div>
             </Link>
             <p className="text-sm font-bold text-lab-text-muted max-w-[200px] leading-relaxed">
-              The world's #1 <span className="text-lab-accent">Random Pokemon Generator</span> featuring professional tools and games.
+              The world&apos;s #1 <span className="text-lab-accent">Random Pokemon Generator</span> featuring professional tools and games.
             </p>
           </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GitCompare, RefreshCw } from "lucide-react";
+import { GitCompare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -36,14 +36,19 @@ const POPULAR = [
 async function fetchStats(nameOrId: string): Promise<PokemonStats> {
   const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${nameOrId.toLowerCase().trim()}`);
   if (!res.ok) throw new Error("Not found");
-  const data = await res.json();
+  const data = (await res.json()) as {
+    id: number;
+    name: string;
+    types: Array<{ type: { name: string } }>;
+    stats: Array<{ base_stat: number }>;
+  };
   const s = data.stats;
   return {
     id: data.id, name: data.name,
-    types: data.types.map((t: any) => t.type.name),
+    types: data.types.map((t) => t.type.name),
     hp: s[0].base_stat, attack: s[1].base_stat, defense: s[2].base_stat,
     specialAttack: s[3].base_stat, specialDefense: s[4].base_stat, speed: s[5].base_stat,
-    total: s.reduce((sum: number, st: any) => sum + st.base_stat, 0),
+    total: s.reduce((sum: number, st) => sum + st.base_stat, 0),
   };
 }
 
@@ -88,7 +93,7 @@ export default function ComparePage() {
     finally { setLoading(false); }
   };
 
-  const getStat = (p: PokemonStats, stat: string): number => (p as any)[stat];
+  const getStat = (p: PokemonStats, stat: typeof STAT_ORDER[number]): number => p[stat];
 
   return (
     <div className="w-full pb-20">
@@ -201,7 +206,6 @@ export default function ComparePage() {
                 {STAT_ORDER.map(stat => {
                   const valA = getStat(pokemonA, stat);
                   const valB = getStat(pokemonB, stat);
-                  const max = Math.max(valA, valB, 255);
                   const pctA = (valA / 255) * 100;
                   const pctB = (valB / 255) * 100;
                   const winnerA = valA > valB;

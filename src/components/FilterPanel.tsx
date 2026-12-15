@@ -1,7 +1,7 @@
 "use client";
 
 import { POKEMON_TYPES, REGIONS, type PokemonCount } from "@/lib/pokeapi";
-import { ChevronDown, RefreshCw, Layers, Map, Trash2, Cpu } from "lucide-react";
+import { ChevronDown, RefreshCw, Layers, Map, Cpu } from "lucide-react";
 
 interface FilterPanelProps {
   onGenerate: () => void;

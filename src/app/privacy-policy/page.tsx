@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Shield, Lock, Eye, Cookie, Info, Activity } from "lucide-react";
+import { Shield, Eye, Cookie, Info, Activity } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Random Pokemon Generator",
@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
             <Shield className="w-24 h-24" />
           </div>
           <p className="text-xl text-lab-text font-medium leading-relaxed italic border-l-2 border-lab-accent/30 pl-8">
-            "Last Updated: March 20, 2026. At Random Pokemon Generator, our primary goal is the security of your data and session information."
+            &ldquo;Last Updated: March 20, 2026. At Random Pokemon Generator, our primary goal is the security of your data and session information.&rdquo;
           </p>
         </section>
 
@@ -54,14 +54,14 @@ export default function PrivacyPolicy() {
               3.0 Third-Party Services
             </h2>
             <p>
-              We use Google as a secondary service provider. They may use cookies (like DART cookies) to serve relevant advertisements based on your visit to **randompokemongenerator.info**. Users may choose to opt-out of these protocols via the official Google Ad Network Privacy page.
+              We use Google as a secondary service provider. They may use cookies (like DART cookies) to serve relevant advertisements based on your visit to <strong className="text-lab-text">randompokemongenerator.info</strong>. Users may choose to opt-out of these protocols via the official Google Ad Network Privacy page.
             </p>
           </section>
 
           <section>
             <h2 className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.3em] text-lab-accent mb-6 italic">
               <Eye className="w-4 h-4" />
-              4.0 Children's Privacy
+              4.0 Children&apos;s Privacy
             </h2>
             <p>
               Random Pokemon Generator does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe such data has been collected, please contact us immediately for prompt deletion.

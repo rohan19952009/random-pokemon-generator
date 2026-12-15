@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Heart, X, RefreshCw, Download } from "lucide-react";
+import { useState, useCallback, useEffect } from "react";
+import { Heart, X, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,12 +16,22 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export default function FavoritePickerPage() {
-  const [queue, setQueue] = useState<number[]>(() => shuffle(ALL_IDS).slice(0, 50));
+  const [queue, setQueue] = useState<number[]>(() => ALL_IDS.slice(0, 50));
   const [current, setCurrent] = useState(0);
   const [favorites, setFavorites] = useState<number[]>([]);
-  const [passed, setPassed] = useState<number[]>([]);
+  const [, setPassed] = useState<number[]>([]);
   const [swipeDir, setSwipeDir] = useState<"left"|"right"|null>(null);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (active) setQueue(shuffle(ALL_IDS).slice(0, 50));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const currentId = queue[current];
 

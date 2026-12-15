@@ -3,7 +3,6 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import GlobalHeader from "@/components/GlobalHeader";
 import GlobalFooter from "@/components/GlobalFooter";
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { LabProvider } from "@/context/LabContext";
 import LabTeamBar from "@/components/LabTeamBar";
 
@@ -78,63 +77,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Random Pokemon Generator",
-      "description": "The internet's #1 tool for generating random Pokémon results. Professional stats, team builder logic, and Gen 9 compliance.",
-      "url": "https://randompokemongenerator.info",
-      "applicationCategory": "Tool",
-      "softwareVersion": "5.0.0",
-      "author": {
-        "@type": "Organization",
-        "name": "Random Pokemon Generator Team",
-        "url": "https://randompokemongenerator.info/about"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Random Pokemon Generator",
-      "url": "https://randompokemongenerator.info",
-      "logo": "https://randompokemongenerator.info/logo-v2.webp",
-      "sameAs": [
-        "https://github.com/Aegide/autogen-fusion-sprites"
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://randompokemongenerator.info"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Tools",
-          "item": "https://randompokemongenerator.info/tools"
-        }
-      ]
-    }
-  ];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Random Pokemon Generator",
+    "url": "https://randompokemongenerator.info",
+    "logo": "https://randompokemongenerator.info/logo-v2.webp",
+  };
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://sprites.pokemon-fusion-generator.org" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://sprites.pokemon-fusion-generator.org" />
         <link rel="preconnect" href="https://raw.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
         <link rel="preconnect" href="https://assets.pokemon.com" />
         <link rel="dns-prefetch" href="https://assets.pokemon.com" />
         <link rel="dns-prefetch" href="https://pokeapi.co" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

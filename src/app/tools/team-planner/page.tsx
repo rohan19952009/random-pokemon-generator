@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { Swords, RefreshCw, Shield, Zap, ChevronRight, Activity, Cpu, Monitor, Download, Save, Terminal, Info } from "lucide-react";
+import { useState, useCallback } from "react";
+import { Swords, RefreshCw, Shield, Zap, Activity, Monitor, Cpu, Download, Terminal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLab } from "@/context/LabContext";
@@ -35,7 +35,7 @@ const jsonLd = {
 };
 
 export default function TeamPlannerPage() {
-  const { team: labTeam, addToTeam, isPokemonInTeam } = useLab();
+  const { team: labTeam } = useLab();
   const [team, setTeam] = useState<MiniPokemon[]>([]);
   const [loading, setLoading] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
@@ -48,8 +48,8 @@ export default function TeamPlannerPage() {
       const results = await Promise.all(
         ids.map(async (id) => {
           const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-          const data = await res.json();
-          return { id, name: data.name, types: data.types.map((t: any) => t.type.name) } as MiniPokemon;
+          const data = (await res.json()) as { name: string; types: Array<{ type: { name: string } }> };
+          return { id, name: data.name, types: data.types.map((t) => t.type.name) } as MiniPokemon;
         })
       );
       // Immersion delay

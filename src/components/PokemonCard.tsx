@@ -1,6 +1,6 @@
 import { type Pokemon } from "@/lib/pokeapi";
 import Image from "next/image";
-import { ChevronRight, Plus, Check, Database } from "lucide-react";
+import { ChevronRight, Plus, Check } from "lucide-react";
 import { useLab } from "@/context/LabContext";
 
 interface PokemonCardProps {
@@ -117,7 +117,7 @@ function StatBar({ label, value, max, type }: { label: string; value: number; ma
       </div>
       <div className="h-1 bg-white/5 rounded-full overflow-hidden border border-white/[0.03]">
         <div
-          className={`h-full rounded-full stat-bar-fill bg-type-${type === 'hp' ? 'fire' : type === 'atk' ? 'fighting' : 'water'} bg-stat-${type}`}
+          className={`h-full rounded-full stat-bar-fill bg-${type}`}
           style={{ width: `${percentage}%` }}
         />
       </div>

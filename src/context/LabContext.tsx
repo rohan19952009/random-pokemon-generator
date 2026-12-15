@@ -15,34 +15,45 @@ const LabContext = createContext<LabContextType | undefined>(undefined);
 
 export function LabProvider({ children }: { children: React.ReactNode }) {
   const [team, setTeam] = useState<Pokemon[]>([]);
+  const [hydrated, setHydrated] = useState(false);
 
-  // Load from LocalStorage on mount
   useEffect(() => {
-    const saved = localStorage.getItem("lab_team");
-    if (saved) {
-      try {
-        setTeam(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to load lab team:", e);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const saved = localStorage.getItem("lab_team");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setTeam(parsed);
+          }
+        } catch (e) {
+          console.error("Failed to load lab team:", e);
+        }
       }
-    }
+      setHydrated(true);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  // Save to LocalStorage on change
   useEffect(() => {
+    if (!hydrated) return;
     localStorage.setItem("lab_team", JSON.stringify(team));
-  }, [team]);
+  }, [team, hydrated]);
 
   const addToTeam = (pokemon: Pokemon) => {
     if (team.length >= 6) return false;
-    if (team.some(p => p.id === pokemon.id)) return false;
-    
-    setTeam(prev => [...prev, pokemon]);
+    if (team.some((p) => p.id === pokemon.id)) return false;
+
+    setTeam((prev) => [...prev, pokemon]);
     return true;
   };
 
   const removeFromTeam = (id: number) => {
-    setTeam(prev => prev.filter(p => p.id !== id));
+    setTeam((prev) => prev.filter((p) => p.id !== id));
   };
 
   const clearTeam = () => {
@@ -50,7 +61,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
   };
 
   const isPokemonInTeam = (id: number) => {
-    return team.some(p => p.id === id);
+    return team.some((p) => p.id === id);
   };
 
   return (
