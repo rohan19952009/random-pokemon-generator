@@ -16,7 +16,7 @@ export default function GlobalFooter() {
                 alt="Random Pokemon Generator"
                 width={64}
                 height={64}
-                className="h-16 w-16 object-contain drop-shadow-[0_0_10px_rgba(0,242,255,0.2)] opacity-90 group-hover:opacity-100 transition-opacity"
+                className="h-16 w-16 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
                 loading="lazy"
               />
             </Link>

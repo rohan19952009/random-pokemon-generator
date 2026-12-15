@@ -1,0 +1,32 @@
+export const TYPE_LINKS = [
+  { id: "normal", name: "Normal" },
+  { id: "fire", name: "Fire" },
+  { id: "water", name: "Water" },
+  { id: "electric", name: "Electric" },
+  { id: "grass", name: "Grass" },
+  { id: "ice", name: "Ice" },
+  { id: "fighting", name: "Fighting" },
+  { id: "poison", name: "Poison" },
+  { id: "ground", name: "Ground" },
+  { id: "flying", name: "Flying" },
+  { id: "psychic", name: "Psychic" },
+  { id: "bug", name: "Bug" },
+  { id: "rock", name: "Rock" },
+  { id: "ghost", name: "Ghost" },
+  { id: "dragon", name: "Dragon" },
+  { id: "dark", name: "Dark" },
+  { id: "steel", name: "Steel" },
+  { id: "fairy", name: "Fairy" },
+] as const;
+
+export const GENERATION_LINKS = [
+  { gen: 1, slug: "gen-1-kanto", region: "Kanto" },
+  { gen: 2, slug: "gen-2-johto", region: "Johto" },
+  { gen: 3, slug: "gen-3-hoenn", region: "Hoenn" },
+  { gen: 4, slug: "gen-4-sinnoh", region: "Sinnoh" },
+  { gen: 5, slug: "gen-5-unova", region: "Unova" },
+  { gen: 6, slug: "gen-6-kalos", region: "Kalos" },
+  { gen: 7, slug: "gen-7-alola", region: "Alola" },
+  { gen: 8, slug: "gen-8-galar", region: "Galar & Hisui" },
+  { gen: 9, slug: "gen-9-paldea", region: "Paldea & Kitakami" },
+] as const;

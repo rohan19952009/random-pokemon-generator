@@ -119,7 +119,16 @@ export default async function TypeHubPage({
 
       <div className="container mx-auto px-4 md:px-8 max-w-6xl space-y-12">
         {/* Interactive Scoped Picker */}
-        <ScopedGeneratorWidget species={data.list} scopeLabel={meta.name} />
+        <ScopedGeneratorWidget
+          species={data.list.map((s) => ({
+            id: s.id,
+            name: s.name,
+            gen: s.gen,
+            types: s.types,
+            bst: computeBst(s.stats),
+          }))}
+          scopeLabel={meta.name}
+        />
 
         {/* Offensive & Defensive Type Effectiveness */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">

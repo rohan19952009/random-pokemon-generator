@@ -3,14 +3,17 @@
 import { useState, useCallback } from "react";
 import Link from "next/link";
 import { RefreshCw, Dna, ArrowRight } from "lucide-react";
-import {
-  computeBst,
-  fuseSpeciesName,
-  getOfficialArtworkUrl,
-  type FusionSpecies,
-} from "@/lib/fusion-engine";
+import { fuseSpeciesName, getOfficialArtworkUrl } from "@/lib/fusion-engine";
 
-function sampleFour(pool: FusionSpecies[]): FusionSpecies[] {
+export interface LiteHubSpecies {
+  id: number;
+  name: string;
+  gen: number;
+  types: string[];
+  bst: number;
+}
+
+function sampleFour(pool: LiteHubSpecies[]): LiteHubSpecies[] {
   if (pool.length <= 4) return pool;
   const copy = [...pool];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -24,11 +27,11 @@ export default function ScopedGeneratorWidget({
   species,
   scopeLabel,
 }: {
-  species: FusionSpecies[];
+  species: LiteHubSpecies[];
   scopeLabel: string;
 }) {
   // Deterministic initial slice for zero SSR hydration mismatch
-  const [picks, setPicks] = useState<FusionSpecies[]>(() => species.slice(0, 4));
+  const [picks, setPicks] = useState<LiteHubSpecies[]>(() => species.slice(0, 4));
 
   const reroll = useCallback(() => {
     setPicks(sampleFour(species));
@@ -80,46 +83,43 @@ export default function ScopedGeneratorWidget({
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {picks.map((p) => {
-          const bst = computeBst(p.stats);
-          return (
-            <Link
-              key={p.id}
-              href={`/tools/fusion-generator?head=${p.id}&body=${fusePair?.body.id ?? p.id}`}
-              prefetch={false}
-              className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-lab-accent/50 p-4 flex flex-col items-center text-center transition-colors group"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={getOfficialArtworkUrl(p.id)}
-                alt={`${p.name} artwork`}
-                width={96}
-                height={96}
-                loading="lazy"
-                className="w-24 h-24 object-contain mb-3 group-hover:scale-105 transition-transform"
-              />
-              <span className="text-[10px] font-mono text-lab-text-muted">
-                #{String(p.id).padStart(4, "0")} · Gen {p.gen}
-              </span>
-              <span className="text-sm font-black text-lab-text group-hover:text-lab-accent transition-colors truncate w-full">
-                {p.name}
-              </span>
-              <div className="flex gap-1.5 mt-2">
-                {p.types.map((t) => (
-                  <span
-                    key={t}
-                    className={`text-[9px] font-black uppercase text-white px-2 py-0.5 rounded bg-type-${t}`}
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <span className="text-[10px] font-mono text-slate-300 mt-2">
-                BST {bst}
-              </span>
-            </Link>
-          );
-        })}
+        {picks.map((p) => (
+          <Link
+            key={p.id}
+            href={`/tools/fusion-generator?head=${p.id}&body=${fusePair?.body.id ?? p.id}`}
+            prefetch={false}
+            className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-lab-accent/50 p-4 flex flex-col items-center text-center transition-colors group"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={getOfficialArtworkUrl(p.id)}
+              alt={`${p.name} artwork`}
+              width={96}
+              height={96}
+              loading="lazy"
+              className="w-24 h-24 object-contain mb-3 group-hover:scale-105 transition-transform"
+            />
+            <span className="text-[10px] font-mono text-lab-text-muted">
+              #{String(p.id).padStart(4, "0")} · Gen {p.gen}
+            </span>
+            <span className="text-sm font-black text-lab-text group-hover:text-lab-accent transition-colors truncate w-full">
+              {p.name}
+            </span>
+            <div className="flex gap-1.5 mt-2">
+              {p.types.map((t) => (
+                <span
+                  key={t}
+                  className={`text-[9px] font-black uppercase text-white px-2 py-0.5 rounded bg-type-${t}`}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <span className="text-[10px] font-mono text-slate-300 mt-2">
+              BST {p.bst}
+            </span>
+          </Link>
+        ))}
       </div>
     </div>
   );

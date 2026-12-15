@@ -59,17 +59,32 @@ export function PokemonCard({ pokemon, index, onShowDetails }: PokemonCardProps)
         </div>
 
         <div className="relative w-36 h-36 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300 ease-out z-10">
-          <Image
-            src={spriteUrl}
-            alt={`${pokemon.name} - ${pokemon.types.join("/")} Type Pokémon Signature Extraction`}
-            width={144}
-            height={144}
-            className="w-36 h-36 object-contain drop-shadow-[0_0_16px_rgba(0,0,0,0.4)]"
-            priority={index < 2}
-            fetchPriority={index === 0 ? "high" : undefined}
-            loading={index < 2 ? "eager" : "lazy"}
-            sizes="144px"
-          />
+          {pokemon.id >= 1 && pokemon.id <= 8 ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`/sprites/starter-${pokemon.id}-1x.webp`}
+              srcSet={`/sprites/starter-${pokemon.id}-1x.webp 1x, /sprites/starter-${pokemon.id}.webp 2x`}
+              alt={`${pokemon.name} - ${pokemon.types.join("/")} Type Pokémon Signature Extraction`}
+              width={144}
+              height={144}
+              className="w-36 h-36 object-contain"
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : undefined}
+              loading={index < 2 ? "eager" : "lazy"}
+            />
+          ) : (
+            <Image
+              src={spriteUrl}
+              alt={`${pokemon.name} - ${pokemon.types.join("/")} Type Pokémon Signature Extraction`}
+              width={144}
+              height={144}
+              className="w-36 h-36 object-contain"
+              priority={index < 2}
+              fetchPriority={index === 0 ? "high" : undefined}
+              loading={index < 2 ? "eager" : "lazy"}
+              sizes="144px"
+            />
+          )}
         </div>
       </div>
 

@@ -126,7 +126,7 @@ export default function GlobalHeader() {
                 height={56}
                 priority
                 fetchPriority="high"
-                className="h-12 w-12 md:h-14 md:w-14 object-contain drop-shadow-[0_0_15px_rgba(0,242,255,0.35)] group-hover:scale-110 transition-transform"
+                className="h-12 w-12 md:h-14 md:w-14 object-contain group-hover:scale-110 transition-transform"
               />
               <div className="hidden lg:block">
                 <span className="block text-sm font-black tracking-tighter text-lab-accent uppercase leading-none">

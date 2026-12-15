@@ -115,7 +115,16 @@ export default async function GenerationHubPage({
 
       <div className="container mx-auto px-4 md:px-8 max-w-6xl space-y-12">
         {/* Scoped Picker */}
-        <ScopedGeneratorWidget species={data.list} scopeLabel={meta.region} />
+        <ScopedGeneratorWidget
+          species={data.list.map((s) => ({
+            id: s.id,
+            name: s.name,
+            gen: s.gen,
+            types: s.types,
+            bst: computeBst(s.stats),
+          }))}
+          scopeLabel={meta.region}
+        />
 
         {/* Starter Trio */}
         <section>
