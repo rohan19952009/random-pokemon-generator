@@ -45,6 +45,9 @@ export interface FusionPreset {
   bodyId: number;
 }
 
+export type ShinyMode = "none" | "head" | "body" | "both";
+export type SpriteVariant = "" | "a" | "b" | "c";
+
 export const SPRITE_VAULT_BASE = "https://sprites.pokemon-fusion-generator.org";
 export const OFFICIAL_ARTWORK_BASE =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
@@ -83,8 +86,12 @@ export function getOfficialArtworkUrl(nationalId: number): string {
   return `${OFFICIAL_ARTWORK_BASE}/${nationalId}.png`;
 }
 
-export function getFallbackPixelSpriteUrl(nationalId: number): string {
+export function getPixelSpriteUrl(nationalId: number): string {
   return `${OFFICIAL_PIXEL_SPRITE_BASE}/${nationalId}.png`;
+}
+
+export function getFallbackPixelSpriteUrl(nationalId: number): string {
+  return getPixelSpriteUrl(nationalId);
 }
 
 export function getBaseSpriteUrl(nationalId: number): string {
@@ -95,12 +102,32 @@ export function hasOfficialIfFusion(head: FusionSpecies, body: FusionSpecies): b
   return head.ifId !== null && body.ifId !== null;
 }
 
+export function getCustomVariantUrl(
+  headIfId: number,
+  bodyIfId: number,
+  suffix: SpriteVariant = ""
+): string {
+  return `${SPRITE_VAULT_BASE}/custom/${headIfId}.${bodyIfId}${suffix}.png`;
+}
+
 export function getCustomFusionSpriteUrl(headIfId: number, bodyIfId: number): string {
-  return `${SPRITE_VAULT_BASE}/custom/${headIfId}.${bodyIfId}.png`;
+  return getCustomVariantUrl(headIfId, bodyIfId, "");
 }
 
 export function getAutogenFusionSpriteUrl(headIfId: number, bodyIfId: number): string {
   return `${SPRITE_VAULT_BASE}/autogen/${headIfId}/${headIfId}.${bodyIfId}.png`;
+}
+
+export function computeShinyHueShift(
+  headId: number,
+  bodyId: number,
+  mode: ShinyMode
+): number {
+  if (mode === "none") return 0;
+  const seed = (headId * 41 + bodyId * 17) % 280;
+  if (mode === "head") return seed + 40;
+  if (mode === "body") return ((seed + 140) % 280) + 40;
+  return ((seed + 215) % 280) + 40;
 }
 
 export function fuseSpeciesName(headName: string, bodyName: string): string {
@@ -117,6 +144,25 @@ export function fuseSpeciesName(headName: string, bodyName: string): string {
   return merged.charAt(0).toUpperCase() + merged.slice(1).toLowerCase();
 }
 
+export function fuseTripleName(
+  headName: string,
+  bodyName: string,
+  coreName: string
+): string {
+  const h = headName.replace(/[^a-zA-Z]/g, "");
+  const m = coreName.replace(/[^a-zA-Z]/g, "");
+  const b = bodyName.replace(/[^a-zA-Z]/g, "");
+  if (!h || !m || !b) return "Trihybrid";
+
+  const p1 = h.slice(0, Math.min(4, Math.max(2, Math.ceil(h.length * 0.4))));
+  const p2Start = Math.max(1, Math.floor(m.length * 0.25));
+  const p2 = m.slice(p2Start, p2Start + Math.min(4, Math.max(2, Math.ceil(m.length * 0.35))));
+  const p3 = b.slice(Math.max(0, b.length - Math.min(4, Math.max(3, Math.ceil(b.length * 0.45)))));
+
+  const merged = (p1 + p2 + p3).slice(0, 15);
+  return merged.charAt(0).toUpperCase() + merged.slice(1).toLowerCase();
+}
+
 /**
  * Official Infinite Fusion typing rule:
  * Primary type comes from Head's primary type; secondary comes from Body's
@@ -127,6 +173,23 @@ export function computeFusedTypes(headTypes: string[], bodyTypes: string[]): str
   const bodyPick = bodyTypes[1] || bodyTypes[0] || "normal";
   const secondary = bodyPick === primary && bodyTypes[0] !== primary ? bodyTypes[0] : bodyPick;
   return secondary && secondary !== primary ? [primary, secondary] : [primary];
+}
+
+export function computeTripleTypes(
+  headTypes: string[],
+  bodyTypes: string[],
+  coreTypes: string[]
+): string[] {
+  const primary = headTypes[0] || "normal";
+  const candidates = [
+    bodyTypes[1],
+    bodyTypes[0],
+    coreTypes[0],
+    coreTypes[1],
+    headTypes[1],
+  ].filter((t): t is string => Boolean(t));
+  const secondary = candidates.find((t) => t !== primary);
+  return secondary ? [primary, secondary] : [primary];
 }
 
 export function computeBst(stats: FusionSpeciesStats): number {
@@ -161,6 +224,32 @@ export function computeFusedStats(
   return { hp, atk, def, spa, spd, spe, bst, headBst, bodyBst, deltaFromAverage, tier };
 }
 
+export function computeTripleStats(
+  head: FusionSpecies,
+  body: FusionSpecies,
+  core: FusionSpecies
+): FusedStatsResult {
+  const clampStat = (v: number) => Math.min(255, Math.floor(v * 1.04));
+  const hp = clampStat(0.5 * head.stats.hp + 0.25 * body.stats.hp + 0.25 * core.stats.hp);
+  const spa = clampStat(0.5 * head.stats.spa + 0.25 * body.stats.spa + 0.25 * core.stats.spa);
+  const spd = clampStat(0.5 * head.stats.spd + 0.25 * body.stats.spd + 0.25 * core.stats.spd);
+  const atk = clampStat(0.5 * body.stats.atk + 0.25 * head.stats.atk + 0.25 * core.stats.atk);
+  const def = clampStat(0.5 * body.stats.def + 0.25 * head.stats.def + 0.25 * core.stats.def);
+  const spe = clampStat(0.5 * body.stats.spe + 0.25 * head.stats.spe + 0.25 * core.stats.spe);
+
+  const bst = hp + atk + def + spa + spd + spe;
+  const headBst = computeBst(head.stats);
+  const bodyBst = computeBst(body.stats);
+  const coreBst = computeBst(core.stats);
+  const avgBst = Math.round((headBst + bodyBst + coreBst) / 3);
+  const deltaFromAverage = bst - avgBst;
+
+  const tier: FusedStatsResult["tier"] =
+    bst >= 620 ? "S+" : bst >= 540 ? "S" : bst >= 470 ? "A" : bst >= 390 ? "B" : "C";
+
+  return { hp, atk, def, spa, spd, spe, bst, headBst, bodyBst, deltaFromAverage, tier };
+}
+
 export function computeBattleRole(stats: FusedStatsResult): string {
   const maxAtk = Math.max(stats.atk, stats.spa);
   const bulk = stats.hp + Math.round((stats.def + stats.spd) / 2);
@@ -181,25 +270,44 @@ export function computeBattleRole(stats: FusedStatsResult): string {
   return "Balanced All-Rounder";
 }
 
+function formatAbilityName(raw: string): string {
+  return raw
+    .toLowerCase()
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
 export function computeCombinedAbilities(
   head: FusionSpecies,
   body: FusionSpecies
 ): { standard: string[]; hidden: string[] } {
-  const formatAbility = (raw: string) =>
-    raw
-      .toLowerCase()
-      .split(/[_\s-]+/)
-      .filter(Boolean)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ");
-
   const standard = Array.from(
-    new Set([...head.abilities, ...body.abilities].map(formatAbility))
+    new Set([...head.abilities, ...body.abilities].map(formatAbilityName))
   );
   const hidden = Array.from(
     new Set(
       [...head.hiddenAbilities, ...body.hiddenAbilities]
-        .map(formatAbility)
+        .map(formatAbilityName)
+        .filter((a) => !standard.includes(a))
+    )
+  );
+  return { standard, hidden };
+}
+
+export function computeTripleAbilities(
+  head: FusionSpecies,
+  body: FusionSpecies,
+  core: FusionSpecies
+): { standard: string[]; hidden: string[] } {
+  const standard = Array.from(
+    new Set([...head.abilities, ...body.abilities, ...core.abilities].map(formatAbilityName))
+  );
+  const hidden = Array.from(
+    new Set(
+      [...head.hiddenAbilities, ...body.hiddenAbilities, ...core.hiddenAbilities]
+        .map(formatAbilityName)
         .filter((a) => !standard.includes(a))
     )
   );

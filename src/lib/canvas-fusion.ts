@@ -2,14 +2,17 @@ import {
   type FusionSpecies,
   TYPE_COLORS,
   fuseSpeciesName,
-  getFallbackPixelSpriteUrl,
+  fuseTripleName,
   getOfficialArtworkUrl,
+  getPixelSpriteUrl,
 } from "./fusion-engine";
 
-export type SynthMode = "splice" | "palette" | "hybrid";
+export type SynthMode = "pixel" | "palette" | "splice" | "hybrid";
 
-const CANVAS_SIZE = 288;
-const MAX_CACHE_ENTRIES = 60;
+const OUTPUT_SIZE = 288;
+const PIXEL_WORK_SIZE = 96;
+const HD_WORK_SIZE = 256;
+const MAX_CACHE_ENTRIES = 120;
 const synthCache = new Map<string, string>();
 
 interface OpaqueBounds {
@@ -20,16 +23,24 @@ interface OpaqueBounds {
   topCenterX: number;
 }
 
-interface HslColor {
-  h: number; // 0..1
-  s: number; // 0..1
-  l: number; // 0..1
+interface RgbCluster {
+  r: number;
+  g: number;
+  b: number;
+  lum: number;
+}
+
+interface HeadCoreBox {
+  cropX: number;
+  cropY: number;
+  cropW: number;
+  cropH: number;
+  neckY: number;
 }
 
 function getCache(key: string): string | undefined {
   const hit = synthCache.get(key);
   if (hit) {
-    // Refresh LRU order
     synthCache.delete(key);
     synthCache.set(key, hit);
   }
@@ -44,34 +55,34 @@ function setCache(key: string, value: string): void {
   synthCache.set(key, value);
 }
 
-function hexToHsl(hex: string): HslColor {
+function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace("#", "");
-  const r = parseInt(clean.slice(0, 2), 16) / 255;
-  const g = parseInt(clean.slice(2, 4), 16) / 255;
-  const b = parseInt(clean.slice(4, 6), 16) / 255;
-  return rgbToHsl(r * 255, g * 255, b * 255);
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
 }
 
-function rgbToHsl(r255: number, g255: number, b255: number): HslColor {
+function relativeLuminance(r: number, g: number, b: number): number {
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+function rgbToHsl(r255: number, g255: number, b255: number): [number, number, number] {
   const r = r255 / 255;
   const g = g255 / 255;
   const b = b255 / 255;
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const l = (max + min) / 2;
-
-  if (max === min) {
-    return { h: 0, s: 0, l };
-  }
-
+  if (max === min) return [0, 0, l];
   const d = max - min;
   const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
   let h = 0;
   if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
   else if (max === g) h = (b - r) / d + 2;
   else h = (r - g) / d + 4;
-  h /= 6;
-  return { h, s, l };
+  return [h / 6, s, l];
 }
 
 function hueToRgb(p: number, q: number, t: number): number {
@@ -91,10 +102,11 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   }
   const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
   const p = 2 * l - q;
-  const r = hueToRgb(p, q, h + 1 / 3);
-  const g = hueToRgb(p, q, h);
-  const b = hueToRgb(p, q, h - 1 / 3);
-  return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+  return [
+    Math.round(hueToRgb(p, q, h + 1 / 3) * 255),
+    Math.round(hueToRgb(p, q, h) * 255),
+    Math.round(hueToRgb(p, q, h - 1 / 3) * 255),
+  ];
 }
 
 function loadCorsImage(url: string, timeoutMs = 8000): Promise<HTMLImageElement | null> {
@@ -129,19 +141,32 @@ function loadCorsImage(url: string, timeoutMs = 8000): Promise<HTMLImageElement 
   });
 }
 
-async function loadSpeciesArtwork(nationalId: number): Promise<HTMLImageElement | null> {
-  const artwork = await loadCorsImage(getOfficialArtworkUrl(nationalId));
-  if (artwork) return artwork;
-  return loadCorsImage(getFallbackPixelSpriteUrl(nationalId));
+async function loadArtworkForMode(
+  nationalId: number,
+  preferPixel: boolean
+): Promise<{ img: HTMLImageElement | null; isPixel: boolean }> {
+  if (preferPixel) {
+    const px = await loadCorsImage(getPixelSpriteUrl(nationalId));
+    if (px) return { img: px, isPixel: true };
+  }
+  const art = await loadCorsImage(getOfficialArtworkUrl(nationalId));
+  if (art) return { img: art, isPixel: false };
+  const pxFallback = await loadCorsImage(getPixelSpriteUrl(nationalId));
+  return { img: pxFallback, isPixel: Boolean(pxFallback) };
 }
 
-function imageToCanvas(img: HTMLImageElement, targetSize = 256): HTMLCanvasElement {
+function imageToCanvas(
+  img: HTMLImageElement,
+  size: number,
+  crispPixel = false
+): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
-  canvas.width = targetSize;
-  canvas.height = targetSize;
+  canvas.width = size;
+  canvas.height = size;
   const ctx = canvas.getContext("2d");
   if (!ctx) return canvas;
-  ctx.drawImage(img, 0, 0, targetSize, targetSize);
+  ctx.imageSmoothingEnabled = !crispPixel;
+  ctx.drawImage(img, 0, 0, size, size);
   return canvas;
 }
 
@@ -165,8 +190,7 @@ function computeOpaqueBounds(canvas: HTMLCanvasElement): OpaqueBounds {
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const a = data[(y * width + x) * 4 + 3];
-      if (a > 24) {
+      if (data[(y * width + x) * 4 + 3] > 24) {
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -178,7 +202,7 @@ function computeOpaqueBounds(canvas: HTMLCanvasElement): OpaqueBounds {
   if (maxX < minX || maxY < minY) return fallback;
 
   const boxH = maxY - minY + 1;
-  const topCutoff = minY + Math.max(8, Math.floor(boxH * 0.24));
+  const topCutoff = minY + Math.max(6, Math.floor(boxH * 0.24));
   let sumX = 0;
   let countX = 0;
   for (let y = minY; y <= topCutoff; y++) {
@@ -199,63 +223,103 @@ function computeOpaqueBounds(canvas: HTMLCanvasElement): OpaqueBounds {
   };
 }
 
-function extractPalette(canvas: HTMLCanvasElement, fallbackType: string): HslColor[] {
-  const fallbackColor = hexToHsl(TYPE_COLORS[fallbackType] ?? "#00f2ff");
+/**
+ * Deterministic 5-cluster K-Means perceptual palette extractor.
+ * Ignores outline black and specular white so clusters capture true Pokémon body colors.
+ */
+function extractKMeansPalette(
+  canvas: HTMLCanvasElement,
+  fallbackType: string,
+  k = 5
+): RgbCluster[] {
+  const [fr, fg, fb] = hexToRgb(TYPE_COLORS[fallbackType] ?? "#00f2ff");
+  const fallbackRamp: RgbCluster[] = [0.55, 0.78, 1.0, 1.15, 1.32].map((mul) => {
+    const r = Math.min(245, Math.round(fr * mul));
+    const g = Math.min(245, Math.round(fg * mul));
+    const b = Math.min(245, Math.round(fb * mul));
+    return { r, g, b, lum: relativeLuminance(r, g, b) };
+  });
+
   const ctx = canvas.getContext("2d");
-  if (!ctx) return [fallbackColor, fallbackColor];
+  if (!ctx) return fallbackRamp;
 
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-  const BINS = 12;
-  const binCounts = new Float64Array(BINS);
-  const binHueSum = new Float64Array(BINS);
-  const binSatSum = new Float64Array(BINS);
-  const binLumSum = new Float64Array(BINS);
+  const samples: Array<[number, number, number]> = [];
+  const stride = canvas.width <= 96 ? 4 : 12;
 
-  // Stride by 4px for crisp speed (~4k pixels sampled per sprite)
-  for (let i = 0; i < data.length; i += 16) {
-    const a = data[i + 3];
-    if (a < 130) continue;
-    const { h, s, l } = rgbToHsl(data[i], data[i + 1], data[i + 2]);
-    if (s < 0.14 || l < 0.16 || l > 0.88) continue;
-
-    const bin = Math.min(BINS - 1, Math.floor(h * BINS));
-    const weight = s * (1 - Math.abs(l - 0.5));
-    binCounts[bin] += weight;
-    binHueSum[bin] += h * weight;
-    binSatSum[bin] += s * weight;
-    binLumSum[bin] += l * weight;
+  for (let i = 0; i < data.length; i += stride) {
+    if (data[i + 3] < 130) continue;
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const [, s, l] = rgbToHsl(r, g, b);
+    if (l < 0.14 || (l > 0.92 && s < 0.14)) continue;
+    samples.push([r, g, b]);
   }
 
-  const ranked = Array.from({ length: BINS }, (_, idx) => ({
-    idx,
-    weight: binCounts[idx],
-    color:
-      binCounts[idx] > 0
-        ? {
-            h: binHueSum[idx] / binCounts[idx],
-            s: binSatSum[idx] / binCounts[idx],
-            l: binLumSum[idx] / binCounts[idx],
-          }
-        : fallbackColor,
-  }))
-    .filter((entry) => entry.weight > 0)
-    .sort((a, b) => b.weight - a.weight);
+  if (samples.length < k) return fallbackRamp;
 
-  if (ranked.length === 0) return [fallbackColor, fallbackColor];
-  const primary = ranked[0].color;
-  const secondary = ranked[1]?.color ?? primary;
-  return [primary, secondary];
+  // Deterministic initialization sorted by luminance so clustering never jitters
+  const sorted = [...samples].sort(
+    (a, b) => relativeLuminance(a[0], a[1], a[2]) - relativeLuminance(b[0], b[1], b[2])
+  );
+  const centroids: Array<[number, number, number]> = Array.from({ length: k }, (_, idx) => {
+    const pick = Math.min(sorted.length - 1, Math.floor(((idx + 0.5) / k) * sorted.length));
+    return [...sorted[pick]] as [number, number, number];
+  });
+
+  const sums = Array.from({ length: k }, () => [0, 0, 0, 0]);
+
+  for (let iter = 0; iter < 6; iter++) {
+    for (let c = 0; c < k; c++) {
+      sums[c][0] = 0;
+      sums[c][1] = 0;
+      sums[c][2] = 0;
+      sums[c][3] = 0;
+    }
+
+    for (const [r, g, b] of sorted) {
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let c = 0; c < k; c++) {
+        const dr = r - centroids[c][0];
+        const dg = g - centroids[c][1];
+        const db = b - centroids[c][2];
+        const dist = dr * dr + dg * dg + db * db;
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = c;
+        }
+      }
+      sums[bestIdx][0] += r;
+      sums[bestIdx][1] += g;
+      sums[bestIdx][2] += b;
+      sums[bestIdx][3] += 1;
+    }
+
+    for (let c = 0; c < k; c++) {
+      if (sums[c][3] > 0) {
+        centroids[c][0] = Math.round(sums[c][0] / sums[c][3]);
+        centroids[c][1] = Math.round(sums[c][1] / sums[c][3]);
+        centroids[c][2] = Math.round(sums[c][2] / sums[c][3]);
+      }
+    }
+  }
+
+  return centroids
+    .map(([r, g, b]) => ({ r, g, b, lum: relativeLuminance(r, g, b) }))
+    .sort((a, b) => a.lum - b.lum);
 }
 
-function circularHueDistance(h1: number, h2: number): number {
-  const d = Math.abs(h1 - h2);
-  return Math.min(d, 1 - d);
-}
-
-function recolorBodyCanvas(
+/**
+ * Maps Body pixels onto Donor K-Means palette ramp while preserving dark ink outlines,
+ * white highlights, and subtle internal shading variance.
+ */
+function recolorCanvasKMeans(
   bodyCanvas: HTMLCanvasElement,
-  headPalette: HslColor[],
-  bodyPalette: HslColor[]
+  donorPalette: RgbCluster[],
+  bodyPalette: RgbCluster[],
+  strength = 0.92
 ): HTMLCanvasElement {
   const copy = document.createElement("canvas");
   copy.width = bodyCanvas.width;
@@ -267,39 +331,255 @@ function recolorBodyCanvas(
   const imgData = ctx.getImageData(0, 0, copy.width, copy.height);
   const d = imgData.data;
 
-  const headPrimary = headPalette[0];
-  const headSecondary = headPalette[1] ?? headPrimary;
-  const bodyPrimaryHue = bodyPalette[0]?.h ?? 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 24) continue;
+    const r = d[i];
+    const g = d[i + 1];
+    const b = d[i + 2];
+    const [, s, l] = rgbToHsl(r, g, b);
+
+    // Preserve ink outlines and eye/highlight whites
+    if (l < 0.14 || (l > 0.92 && s < 0.16)) continue;
+
+    // Nearest cluster in Body's own sorted 5-cluster K-Means ramp
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let c = 0; c < bodyPalette.length; c++) {
+      const dr = r - bodyPalette[c].r;
+      const dg = g - bodyPalette[c].g;
+      const db = b - bodyPalette[c].b;
+      const dist = dr * dr + dg * dg + db * db;
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = c;
+      }
+    }
+
+    const srcCluster = bodyPalette[bestIdx];
+    const dstCluster = donorPalette[Math.min(donorPalette.length - 1, bestIdx)];
+
+    // Preserve intra-cluster shading deltas so form & 3D volume stay crisp
+    const lumRatio = Math.max(0.55, Math.min(1.45, l / Math.max(0.12, srcCluster.lum)));
+    const targetR = Math.min(250, Math.max(12, dstCluster.r * (0.35 + 0.65 * lumRatio)));
+    const targetG = Math.min(250, Math.max(12, dstCluster.g * (0.35 + 0.65 * lumRatio)));
+    const targetB = Math.min(250, Math.max(12, dstCluster.b * (0.35 + 0.65 * lumRatio)));
+
+    d[i] = Math.round(r * (1 - strength) + targetR * strength);
+    d[i + 1] = Math.round(g * (1 - strength) + targetG * strength);
+    d[i + 2] = Math.round(b * (1 - strength) + targetB * strength);
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  return copy;
+}
+
+function applyHueShiftCanvas(canvas: HTMLCanvasElement, hueDeg: number): HTMLCanvasElement {
+  if (hueDeg === 0) return canvas;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = imgData.data;
+  const shift = ((hueDeg % 360) + 360) % 360 / 360;
 
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 24) continue;
-    const { h, s, l } = rgbToHsl(d[i], d[i + 1], d[i + 2]);
-
-    // Preserve ink outlines and pure white highlights
-    if (l < 0.14 || (l > 0.92 && s < 0.15)) continue;
-
-    if (s < 0.11) {
-      // Slightly tint neutral gray surfaces toward Head's primary hue
-      const [nr, ng, nb] = hslToRgb(headPrimary.h, Math.min(0.24, headPrimary.s * 0.35), l);
-      d[i] = nr;
-      d[i + 1] = ng;
-      d[i + 2] = nb;
-      continue;
-    }
-
-    const isMainCluster = circularHueDistance(h, bodyPrimaryHue) <= 0.14;
-    const target = isMainCluster ? headPrimary : headSecondary;
-    const shiftedSat = Math.min(0.95, target.s * 0.65 + s * 0.35);
-    const shiftedLum = Math.max(0.14, Math.min(0.9, l * 0.85 + target.l * 0.15));
-
-    const [nr, ng, nb] = hslToRgb(target.h, shiftedSat, shiftedLum);
+    const [h, s, l] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
+    if (l < 0.14 || s < 0.08 || (l > 0.92 && s < 0.14)) continue;
+    const [nr, ng, nb] = hslToRgb((h + shift) % 1, Math.min(0.95, s * 1.08), l);
     d[i] = nr;
     d[i + 1] = ng;
     d[i + 2] = nb;
   }
 
   ctx.putImageData(imgData, 0, 0);
-  return copy;
+  return canvas;
+}
+
+/**
+ * Wing-safe neck-pinch detector: locates the compact head zone around topCenterX
+ * and rejects wide horizontal protrusions (wings, capes, tails).
+ */
+function detectHeadCore(canvas: HTMLCanvasElement, bounds: OpaqueBounds): HeadCoreBox {
+  const ctx = canvas.getContext("2d");
+  const fallback: HeadCoreBox = {
+    cropX: Math.max(0, Math.round(bounds.topCenterX - bounds.w * 0.28)),
+    cropY: bounds.y,
+    cropW: Math.max(20, Math.round(bounds.w * 0.56)),
+    cropH: Math.max(20, Math.round(bounds.h * 0.42)),
+    neckY: Math.round(bounds.y + bounds.h * 0.4),
+  };
+  if (!ctx) return fallback;
+
+  const { width, height } = canvas;
+  const data = ctx.getImageData(0, 0, width, height).data;
+
+  const searchEndY = Math.min(height - 1, bounds.y + Math.round(bounds.h * 0.48));
+  const minBandY = bounds.y + Math.round(bounds.h * 0.24);
+  const maxBandY = bounds.y + Math.round(bounds.h * 0.44);
+
+  let bestNeckY = Math.round(bounds.y + bounds.h * 0.39);
+  let minRowWidth = Infinity;
+  const maxHalfSpan = Math.max(12, Math.round(bounds.w * 0.31));
+
+  for (let y = bounds.y; y <= searchEndY; y++) {
+    let rowCount = 0;
+    const leftBound = Math.max(0, Math.round(bounds.topCenterX - maxHalfSpan));
+    const rightBound = Math.min(width - 1, Math.round(bounds.topCenterX + maxHalfSpan));
+    for (let x = leftBound; x <= rightBound; x++) {
+      if (data[(y * width + x) * 4 + 3] > 24) rowCount++;
+    }
+    if (y >= minBandY && y <= maxBandY && rowCount > 4 && rowCount < minRowWidth) {
+      minRowWidth = rowCount;
+      bestNeckY = y;
+    }
+  }
+
+  const cropH = Math.max(18, bestNeckY - bounds.y + 4);
+  const cropW = Math.min(bounds.w, Math.max(20, Math.round(maxHalfSpan * 2)));
+  const cropX = Math.max(
+    0,
+    Math.min(width - cropW, Math.round(bounds.topCenterX - cropW / 2))
+  );
+
+  return {
+    cropX,
+    cropY: Math.max(0, bounds.y - 1),
+    cropW,
+    cropH,
+    neckY: bestNeckY,
+  };
+}
+
+function buildCompactHeadStamp(
+  headCanvas: HTMLCanvasElement,
+  coreBox: HeadCoreBox,
+  crispPixel: boolean
+): HTMLCanvasElement {
+  const stamp = document.createElement("canvas");
+  stamp.width = coreBox.cropW;
+  stamp.height = coreBox.cropH;
+  const ctx = stamp.getContext("2d");
+  if (!ctx) return stamp;
+
+  ctx.imageSmoothingEnabled = !crispPixel;
+  ctx.drawImage(
+    headCanvas,
+    coreBox.cropX,
+    coreBox.cropY,
+    coreBox.cropW,
+    coreBox.cropH,
+    0,
+    0,
+    coreBox.cropW,
+    coreBox.cropH
+  );
+
+  // Taper alpha mask: preserves top ears/horns cleanly, softly fades bottom chin & outer edges
+  const imgData = ctx.getImageData(0, 0, stamp.width, stamp.height);
+  const d = imgData.data;
+  const cx = stamp.width / 2;
+  const cy = stamp.height * 0.44;
+  const rx = stamp.width * 0.5;
+  const ry = stamp.height * 0.54;
+
+  for (let y = 0; y < stamp.height; y++) {
+    const ny = (y - cy) / ry;
+    for (let x = 0; x < stamp.width; x++) {
+      const idx = (y * stamp.width + x) * 4;
+      if (d[idx + 3] === 0) continue;
+      const nx = (x - cx) / rx;
+      // More forgiving in upper hemisphere (horns/ears), tighter pinch toward chin
+      const dist = Math.sqrt(nx * nx + (ny > 0 ? ny * ny * 1.15 : ny * ny * 0.8));
+      if (crispPixel) {
+        if (dist > 0.96 || (y > stamp.height - 2 && Math.abs(nx) > 0.45)) {
+          d[idx + 3] = 0;
+        }
+      } else {
+        if (dist > 0.72) {
+          const fade = Math.max(0, 1 - (dist - 0.72) / 0.28);
+          d[idx + 3] = Math.round(d[idx + 3] * fade);
+        }
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  return stamp;
+}
+
+/**
+ * Softly suppresses Body's upper head pixels inside the neck-anchor ellipse so
+ * Body's original eyes/antennas don't collide behind the spliced Head.
+ */
+function suppressBodyHead(
+  bodyCanvas: HTMLCanvasElement,
+  bounds: OpaqueBounds,
+  headZoneScale = 0.34
+): void {
+  const ctx = bodyCanvas.getContext("2d");
+  if (!ctx) return;
+
+  const { width, height } = bodyCanvas;
+  const imgData = ctx.getImageData(0, 0, width, height);
+  const d = imgData.data;
+
+  const cx = bounds.topCenterX;
+  const cy = bounds.y + bounds.h * 0.18;
+  const rx = bounds.w * 0.28;
+  const ry = bounds.h * headZoneScale * 0.55;
+
+  for (let y = Math.max(0, bounds.y - 2); y < Math.min(height, Math.ceil(cy + ry * 1.2)); y++) {
+    const dy = (y - cy) / Math.max(1, ry);
+    for (let x = Math.max(0, Math.floor(cx - rx * 1.2)); x < Math.min(width, Math.ceil(cx + rx * 1.2)); x++) {
+      const dx = (x - cx) / Math.max(1, rx);
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 1.0) {
+        const idx = (y * width + x) * 4;
+        const keep = dist < 0.55 ? 0.08 : (dist - 0.55) / 0.45;
+        d[idx + 3] = Math.round(d[idx + 3] * keep);
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+}
+
+/**
+ * Re-inks crisp 1px dark outline (#181c28) around sprite edges in Pixel Fusion mode.
+ */
+function addPixelOutline(canvas: HTMLCanvasElement): void {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const { width, height } = canvas;
+  const srcData = ctx.getImageData(0, 0, width, height);
+  const dstData = ctx.createImageData(width, height);
+  const s = srcData.data;
+  const d = dstData.data;
+
+  d.set(s);
+
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const idx = (y * width + x) * 4;
+      if (s[idx + 3] > 60) continue;
+
+      const hasOpaqueNeighbor =
+        s[((y - 1) * width + x) * 4 + 3] > 160 ||
+        s[((y + 1) * width + x) * 4 + 3] > 160 ||
+        s[(y * width + (x - 1)) * 4 + 3] > 160 ||
+        s[(y * width + (x + 1)) * 4 + 3] > 160;
+
+      if (hasOpaqueNeighbor) {
+        d[idx] = 24;
+        d[idx + 1] = 28;
+        d[idx + 2] = 40;
+        d[idx + 3] = 235;
+      }
+    }
+  }
+
+  ctx.putImageData(dstData, 0, 0);
 }
 
 function drawTypeAura(
@@ -312,221 +592,299 @@ function drawTypeAura(
   const c2 = TYPE_COLORS[bodyType] ?? c1;
   const center = size / 2;
 
-  const g1 = ctx.createRadialGradient(center * 0.85, center * 0.75, 10, center, center, size * 0.48);
-  g1.addColorStop(0, `${c1}40`);
-  g1.addColorStop(0.55, `${c2}22`);
-  g1.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = g1;
-  ctx.fillRect(0, 0, size, size);
-}
-
-function buildFeatheredHeadStamp(
-  headCanvas: HTMLCanvasElement,
-  bounds: OpaqueBounds,
-  headFraction = 0.45
-): HTMLCanvasElement {
-  const cropW = Math.max(32, Math.round(bounds.w * 0.76));
-  const cropH = Math.max(32, Math.round(bounds.h * headFraction));
-  const cropX = Math.max(
-    0,
-    Math.min(headCanvas.width - cropW, Math.round(bounds.topCenterX - cropW / 2))
-  );
-  const cropY = Math.max(0, bounds.y - 2);
-
-  const stamp = document.createElement("canvas");
-  stamp.width = cropW;
-  stamp.height = cropH;
-  const ctx = stamp.getContext("2d");
-  if (!ctx) return stamp;
-
-  ctx.drawImage(headCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
-
-  // Soft radial alpha mask so chin/neck blends seamlessly into Body
-  ctx.globalCompositeOperation = "destination-in";
   const grad = ctx.createRadialGradient(
-    cropW * 0.5,
-    cropH * 0.44,
-    Math.min(cropW, cropH) * 0.24,
-    cropW * 0.5,
-    cropH * 0.48,
-    Math.max(cropW, cropH) * 0.54
+    center * 0.86,
+    center * 0.78,
+    size * 0.04,
+    center,
+    center,
+    size * 0.48
   );
-  grad.addColorStop(0, "rgba(255,255,255,1)");
-  grad.addColorStop(0.72, "rgba(255,255,255,0.95)");
-  grad.addColorStop(1, "rgba(255,255,255,0)");
+  grad.addColorStop(0, `${c1}42`);
+  grad.addColorStop(0.55, `${c2}22`);
+  grad.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, cropW, cropH);
-  ctx.globalCompositeOperation = "source-over";
-
-  return stamp;
+  ctx.fillRect(0, 0, size, size);
 }
 
 function drawResilientMonogram(
   head: FusionSpecies,
-  body: FusionSpecies
+  body: FusionSpecies,
+  core: FusionSpecies | null
 ): string {
   const canvas = document.createElement("canvas");
-  canvas.width = CANVAS_SIZE;
-  canvas.height = CANVAS_SIZE;
+  canvas.width = OUTPUT_SIZE;
+  canvas.height = OUTPUT_SIZE;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
 
-  drawTypeAura(ctx, CANVAS_SIZE, head.types[0], body.types[0]);
+  drawTypeAura(ctx, OUTPUT_SIZE, head.types[0], core?.types[0] ?? body.types[0]);
   ctx.strokeStyle = TYPE_COLORS[head.types[0]] ?? "#00f2ff";
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.arc(CANVAS_SIZE / 2, CANVAS_SIZE / 2, 92, 0, Math.PI * 2);
+  ctx.arc(OUTPUT_SIZE / 2, OUTPUT_SIZE / 2, 92, 0, Math.PI * 2);
   ctx.stroke();
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 28px sans-serif";
+  ctx.font = "900 26px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(fuseSpeciesName(head.name, body.name), CANVAS_SIZE / 2, CANVAS_SIZE / 2 + 8);
+  const title = core
+    ? fuseTripleName(head.name, body.name, core.name)
+    : fuseSpeciesName(head.name, body.name);
+  ctx.fillText(title, OUTPUT_SIZE / 2, OUTPUT_SIZE / 2 + 8);
   return canvas.toDataURL("image/png");
 }
 
 export async function synthesizeFusionSprite(
   head: FusionSpecies,
   body: FusionSpecies,
-  mode: SynthMode = "splice"
+  mode: SynthMode = "pixel",
+  core: FusionSpecies | null = null,
+  shinyHue = 0
 ): Promise<string> {
-  const cacheKey = `${head.id}:${body.id}:${mode}`;
+  const cacheKey = `${head.id}:${body.id}:${core?.id ?? 0}:${mode}:${shinyHue}`;
   const cached = getCache(cacheKey);
   if (cached) return cached;
 
-  const [headImg, bodyImg] = await Promise.all([
-    loadSpeciesArtwork(head.id),
-    loadSpeciesArtwork(body.id),
+  const isPixelMode = mode === "pixel";
+  const workSize = isPixelMode ? PIXEL_WORK_SIZE : HD_WORK_SIZE;
+
+  const [headRes, bodyRes, coreRes] = await Promise.all([
+    loadArtworkForMode(head.id, isPixelMode),
+    loadArtworkForMode(body.id, isPixelMode),
+    core ? loadArtworkForMode(core.id, isPixelMode) : Promise.resolve({ img: null, isPixel: false }),
   ]);
 
-  if (!headImg || !bodyImg) {
-    return drawResilientMonogram(head, body);
+  if (!headRes.img || !bodyRes.img) {
+    return drawResilientMonogram(head, body, core);
   }
 
-  const headCanvas = imageToCanvas(headImg, 256);
-  const bodyCanvas = imageToCanvas(bodyImg, 256);
+  const headCanvas = imageToCanvas(headRes.img, workSize, isPixelMode);
+  const bodyCanvas = imageToCanvas(bodyRes.img, workSize, isPixelMode);
+  const paletteDonorCanvas = coreRes.img
+    ? imageToCanvas(coreRes.img, workSize, isPixelMode)
+    : headCanvas;
 
   const headBounds = computeOpaqueBounds(headCanvas);
   const bodyBounds = computeOpaqueBounds(bodyCanvas);
 
-  const headPalette = extractPalette(headCanvas, head.types[0]);
-  const bodyPalette = extractPalette(bodyCanvas, body.types[0]);
-  const recoloredBody = recolorBodyCanvas(bodyCanvas, headPalette, bodyPalette);
+  const donorSpecies = core ?? head;
+  const donorPalette = extractKMeansPalette(paletteDonorCanvas, donorSpecies.types[0], 5);
+  const bodyPalette = extractKMeansPalette(bodyCanvas, body.types[0], 5);
+
+  // Recolor Body using 5-cluster K-Means palette from Head (or Core in 3-way fusion!)
+  const recoloredBody = recolorCanvasKMeans(bodyCanvas, donorPalette, bodyPalette, 0.94);
 
   const out = document.createElement("canvas");
-  out.width = CANVAS_SIZE;
-  out.height = CANVAS_SIZE;
-  const ctx = out.getContext("2d");
-  if (!ctx) return drawResilientMonogram(head, body);
+  out.width = OUTPUT_SIZE;
+  out.height = OUTPUT_SIZE;
+  const outCtx = out.getContext("2d");
+  if (!outCtx) return drawResilientMonogram(head, body, core);
 
-  drawTypeAura(ctx, CANVAS_SIZE, head.types[0], body.types[1] ?? body.types[0]);
+  drawTypeAura(outCtx, OUTPUT_SIZE, head.types[0], core?.types[0] ?? body.types[1] ?? body.types[0]);
 
-  if (mode === "palette") {
-    const targetBox = CANVAS_SIZE * 0.82;
-    const scale = Math.min(targetBox / bodyBounds.w, targetBox / bodyBounds.h);
-    const drawW = bodyBounds.w * scale;
-    const drawH = bodyBounds.h * scale;
-    const drawX = (CANVAS_SIZE - drawW) / 2;
-    const drawY = (CANVAS_SIZE - drawH) / 2;
-    ctx.drawImage(
-      recoloredBody,
-      bodyBounds.x,
-      bodyBounds.y,
-      bodyBounds.w,
-      bodyBounds.h,
-      drawX,
-      drawY,
-      drawW,
-      drawH
-    );
-  } else if (mode === "hybrid") {
-    const bodyTarget = CANVAS_SIZE * 0.78;
-    const bScale = Math.min(bodyTarget / bodyBounds.w, bodyTarget / bodyBounds.h);
-    const bw = bodyBounds.w * bScale;
-    const bh = bodyBounds.h * bScale;
-    ctx.save();
-    ctx.globalAlpha = 0.94;
-    ctx.drawImage(
-      recoloredBody,
-      bodyBounds.x,
-      bodyBounds.y,
-      bodyBounds.w,
-      bodyBounds.h,
-      CANVAS_SIZE * 0.54 - bw / 2,
-      CANVAS_SIZE * 0.56 - bh / 2,
-      bw,
-      bh
-    );
-    ctx.restore();
+  if (mode === "pixel") {
+    const workOut = document.createElement("canvas");
+    workOut.width = PIXEL_WORK_SIZE;
+    workOut.height = PIXEL_WORK_SIZE;
+    const wCtx = workOut.getContext("2d");
+    if (wCtx) {
+      wCtx.imageSmoothingEnabled = false;
 
-    // Feathered upper-front Head overlay
-    const hCanvas = document.createElement("canvas");
-    hCanvas.width = CANVAS_SIZE;
-    hCanvas.height = CANVAS_SIZE;
-    const hCtx = hCanvas.getContext("2d");
-    if (hCtx) {
-      const headTarget = CANVAS_SIZE * 0.66;
-      const hScale = Math.min(headTarget / headBounds.w, headTarget / headBounds.h);
-      const hw = headBounds.w * hScale;
-      const hh = headBounds.h * hScale;
-      hCtx.drawImage(
-        headCanvas,
-        headBounds.x,
-        headBounds.y,
-        headBounds.w,
-        headBounds.h,
-        CANVAS_SIZE * 0.42 - hw / 2,
-        CANVAS_SIZE * 0.42 - hh / 2,
-        hw,
-        hh
+      // Recolor Head toward Core as well when in 3-way Triple Fusion mode
+      const workingHead = core
+        ? recolorCanvasKMeans(
+            headCanvas,
+            donorPalette,
+            extractKMeansPalette(headCanvas, head.types[0], 5),
+            0.55
+          )
+        : headCanvas;
+
+      suppressBodyHead(recoloredBody, bodyBounds, 0.32);
+
+      const bScale = Math.min(
+        (PIXEL_WORK_SIZE * 0.78) / bodyBounds.w,
+        (PIXEL_WORK_SIZE * 0.78) / bodyBounds.h
       );
-      hCtx.globalCompositeOperation = "destination-in";
-      const mask = hCtx.createLinearGradient(0, 0, CANVAS_SIZE * 0.85, CANVAS_SIZE * 0.85);
-      mask.addColorStop(0, "rgba(255,255,255,0.96)");
-      mask.addColorStop(0.52, "rgba(255,255,255,0.78)");
-      mask.addColorStop(0.84, "rgba(255,255,255,0)");
-      hCtx.fillStyle = mask;
-      hCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-      ctx.drawImage(hCanvas, 0, 0);
+      const bw = Math.round(bodyBounds.w * bScale);
+      const bh = Math.round(bodyBounds.h * bScale);
+      const bx = Math.round((PIXEL_WORK_SIZE - bw) / 2);
+      const by = Math.round(PIXEL_WORK_SIZE - bh - 5);
+
+      wCtx.drawImage(
+        recoloredBody,
+        bodyBounds.x,
+        bodyBounds.y,
+        bodyBounds.w,
+        bodyBounds.h,
+        bx,
+        by,
+        bw,
+        bh
+      );
+
+      const coreBox = detectHeadCore(workingHead, headBounds);
+      const headStamp = buildCompactHeadStamp(workingHead, coreBox, true);
+      const targetHeadBox = Math.max(26, Math.min(42, Math.round(Math.max(bw, bh) * 0.48)));
+      const hScale = Math.min(targetHeadBox / headStamp.width, targetHeadBox / headStamp.height);
+      const hw = Math.round(headStamp.width * hScale);
+      const hh = Math.round(headStamp.height * hScale);
+
+      const anchorX = bx + (bodyBounds.topCenterX - bodyBounds.x) * bScale;
+      const anchorY = by + bh * 0.14;
+      const hx = Math.max(2, Math.min(PIXEL_WORK_SIZE - hw - 2, Math.round(anchorX - hw / 2)));
+      const hy = Math.max(2, Math.round(anchorY - hh * 0.42));
+
+      wCtx.drawImage(headStamp, hx, hy, hw, hh);
+      addPixelOutline(workOut);
+      if (shinyHue !== 0) applyHueShiftCanvas(workOut, shinyHue);
+
+      outCtx.imageSmoothingEnabled = false;
+      outCtx.drawImage(workOut, 0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+    }
+  } else if (mode === "palette") {
+    const hdOut = document.createElement("canvas");
+    hdOut.width = OUTPUT_SIZE;
+    hdOut.height = OUTPUT_SIZE;
+    const hCtx = hdOut.getContext("2d");
+    if (hCtx) {
+      const targetBox = OUTPUT_SIZE * 0.84;
+      const scale = Math.min(targetBox / bodyBounds.w, targetBox / bodyBounds.h);
+      const dw = bodyBounds.w * scale;
+      const dh = bodyBounds.h * scale;
+      hCtx.drawImage(
+        recoloredBody,
+        bodyBounds.x,
+        bodyBounds.y,
+        bodyBounds.w,
+        bodyBounds.h,
+        (OUTPUT_SIZE - dw) / 2,
+        (OUTPUT_SIZE - dh) / 2,
+        dw,
+        dh
+      );
+      if (shinyHue !== 0) applyHueShiftCanvas(hdOut, shinyHue);
+      outCtx.drawImage(hdOut, 0, 0);
+    }
+  } else if (mode === "hybrid") {
+    const hdOut = document.createElement("canvas");
+    hdOut.width = OUTPUT_SIZE;
+    hdOut.height = OUTPUT_SIZE;
+    const hCtx = hdOut.getContext("2d");
+    if (hCtx) {
+      const bScale = Math.min((OUTPUT_SIZE * 0.78) / bodyBounds.w, (OUTPUT_SIZE * 0.78) / bodyBounds.h);
+      const bw = bodyBounds.w * bScale;
+      const bh = bodyBounds.h * bScale;
+      hCtx.drawImage(
+        recoloredBody,
+        bodyBounds.x,
+        bodyBounds.y,
+        bodyBounds.w,
+        bodyBounds.h,
+        OUTPUT_SIZE * 0.54 - bw / 2,
+        OUTPUT_SIZE * 0.56 - bh / 2,
+        bw,
+        bh
+      );
+
+      const overlay = document.createElement("canvas");
+      overlay.width = OUTPUT_SIZE;
+      overlay.height = OUTPUT_SIZE;
+      const oCtx = overlay.getContext("2d");
+      if (oCtx) {
+        const workingHead = core
+          ? recolorCanvasKMeans(
+              headCanvas,
+              donorPalette,
+              extractKMeansPalette(headCanvas, head.types[0], 5),
+              0.45
+            )
+          : headCanvas;
+        const hScale = Math.min((OUTPUT_SIZE * 0.64) / headBounds.w, (OUTPUT_SIZE * 0.64) / headBounds.h);
+        const hw = headBounds.w * hScale;
+        const hh = headBounds.h * hScale;
+        oCtx.drawImage(
+          workingHead,
+          headBounds.x,
+          headBounds.y,
+          headBounds.w,
+          headBounds.h,
+          OUTPUT_SIZE * 0.42 - hw / 2,
+          OUTPUT_SIZE * 0.4 - hh / 2,
+          hw,
+          hh
+        );
+        oCtx.globalCompositeOperation = "destination-in";
+        const mask = oCtx.createLinearGradient(0, 0, OUTPUT_SIZE * 0.85, OUTPUT_SIZE * 0.85);
+        mask.addColorStop(0, "rgba(255,255,255,0.96)");
+        mask.addColorStop(0.5, "rgba(255,255,255,0.72)");
+        mask.addColorStop(0.84, "rgba(255,255,255,0)");
+        oCtx.fillStyle = mask;
+        oCtx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+        hCtx.drawImage(overlay, 0, 0);
+      }
+      if (shinyHue !== 0) applyHueShiftCanvas(hdOut, shinyHue);
+      outCtx.drawImage(hdOut, 0, 0);
     }
   } else {
-    // "splice": Palette-transferred Body + feathered Head spliced onto Body's upper anchor
-    const bodyTarget = CANVAS_SIZE * 0.74;
-    const bScale = Math.min(bodyTarget / bodyBounds.w, bodyTarget / bodyBounds.h);
-    const bw = bodyBounds.w * bScale;
-    const bh = bodyBounds.h * bScale;
-    const bx = (CANVAS_SIZE - bw) / 2;
-    const by = CANVAS_SIZE - bh - CANVAS_SIZE * 0.08;
+    // "splice": HD K-Means recolored Body + body head suppression + wing-safe neck-pinch Head
+    const hdOut = document.createElement("canvas");
+    hdOut.width = OUTPUT_SIZE;
+    hdOut.height = OUTPUT_SIZE;
+    const hCtx = hdOut.getContext("2d");
+    if (hCtx) {
+      suppressBodyHead(recoloredBody, bodyBounds, 0.34);
 
-    ctx.drawImage(
-      recoloredBody,
-      bodyBounds.x,
-      bodyBounds.y,
-      bodyBounds.w,
-      bodyBounds.h,
-      bx,
-      by,
-      bw,
-      bh
-    );
+      const bScale = Math.min((OUTPUT_SIZE * 0.74) / bodyBounds.w, (OUTPUT_SIZE * 0.74) / bodyBounds.h);
+      const bw = bodyBounds.w * bScale;
+      const bh = bodyBounds.h * bScale;
+      const bx = (OUTPUT_SIZE - bw) / 2;
+      const by = OUTPUT_SIZE - bh - OUTPUT_SIZE * 0.08;
 
-    const headStamp = buildFeatheredHeadStamp(headCanvas, headBounds, 0.46);
-    const targetHeadSize = Math.max(76, Math.min(CANVAS_SIZE * 0.46, Math.max(bw, bh) * 0.52));
-    const hScale = Math.min(targetHeadSize / headStamp.width, targetHeadSize / headStamp.height);
-    const hw = headStamp.width * hScale;
-    const hh = headStamp.height * hScale;
+      hCtx.drawImage(
+        recoloredBody,
+        bodyBounds.x,
+        bodyBounds.y,
+        bodyBounds.w,
+        bodyBounds.h,
+        bx,
+        by,
+        bw,
+        bh
+      );
 
-    const anchorX = bx + (bodyBounds.topCenterX - bodyBounds.x) * bScale;
-    const anchorY = by + bh * 0.14;
-    const hx = Math.max(8, Math.min(CANVAS_SIZE - hw - 8, anchorX - hw / 2));
-    const hy = Math.max(6, anchorY - hh * 0.36);
+      const workingHead = core
+        ? recolorCanvasKMeans(
+            headCanvas,
+            donorPalette,
+            extractKMeansPalette(headCanvas, head.types[0], 5),
+            0.55
+          )
+        : headCanvas;
 
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 4;
-    ctx.drawImage(headStamp, hx, hy, hw, hh);
-    ctx.restore();
+      const coreBox = detectHeadCore(workingHead, headBounds);
+      const headStamp = buildCompactHeadStamp(workingHead, coreBox, false);
+      const targetHead = Math.max(76, Math.min(OUTPUT_SIZE * 0.44, Math.max(bw, bh) * 0.48));
+      const hScale = Math.min(targetHead / headStamp.width, targetHead / headStamp.height);
+      const hw = headStamp.width * hScale;
+      const hh = headStamp.height * hScale;
+
+      const anchorX = bx + (bodyBounds.topCenterX - bodyBounds.x) * bScale;
+      const anchorY = by + bh * 0.14;
+      const hx = Math.max(8, Math.min(OUTPUT_SIZE - hw - 8, anchorX - hw / 2));
+      const hy = Math.max(6, anchorY - hh * 0.4);
+
+      hCtx.save();
+      hCtx.shadowColor = "rgba(0, 0, 0, 0.42)";
+      hCtx.shadowBlur = 8;
+      hCtx.shadowOffsetY = 3;
+      hCtx.drawImage(headStamp, hx, hy, hw, hh);
+      hCtx.restore();
+
+      if (shinyHue !== 0) applyHueShiftCanvas(hdOut, shinyHue);
+      outCtx.drawImage(hdOut, 0, 0);
+    }
   }
 
   try {
@@ -534,6 +892,6 @@ export async function synthesizeFusionSprite(
     setCache(cacheKey, dataUrl);
     return dataUrl;
   } catch {
-    return drawResilientMonogram(head, body);
+    return drawResilientMonogram(head, body, core);
   }
 }

@@ -19,6 +19,8 @@ import {
   Sparkles,
   ChevronDown,
   Wand2,
+  Layers,
+  Grid2x2,
 } from "lucide-react";
 import Link from "next/link";
 import { useLab } from "@/context/LabContext";
@@ -30,14 +32,21 @@ import {
   computeDefensiveMatchups,
   computeFusedStats,
   computeFusedTypes,
+  computeShinyHueShift,
+  computeTripleAbilities,
+  computeTripleStats,
+  computeTripleTypes,
   findSpeciesByName,
   fuseSpeciesName,
+  fuseTripleName,
   getAutogenFusionSpriteUrl,
   getBaseSpriteUrl,
-  getCustomFusionSpriteUrl,
+  getCustomVariantUrl,
   getSpeciesById,
   hasOfficialIfFusion,
   type FusionSpecies,
+  type ShinyMode,
+  type SpriteVariant,
 } from "@/lib/fusion-engine";
 import { synthesizeFusionSprite, type SynthMode } from "@/lib/canvas-fusion";
 
@@ -47,7 +56,7 @@ const jsonLd = [
     "@type": "WebApplication",
     name: "All-1,025 Pokémon Fusion Generator",
     description:
-      "Fuse any two of 1,025 Pokémon across Generations 1–9 with Infinite Fusion custom sprites, real-time Canvas Fusion synthesis, weighted base stats, abilities, and type effectiveness.",
+      "Fuse any two or three of 1,025 Pokémon across Generations 1–9 with Infinite Fusion custom sprites, Pixel K-Means Canvas synthesis, alt variants, shiny mode, batch generator, and weighted base stats.",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "All",
     offers: {
@@ -75,14 +84,26 @@ const jsonLd = [
 
 const DEFAULT_HEAD_ID = 25; // Pikachu
 const DEFAULT_BODY_ID = 6; // Charizard
+const DEFAULT_CORE_ID = 1008; // Miraidon
 const HISTORY_STORAGE_KEY = "lab_fusion_history_v3";
 
 interface HistoryEntry {
   headId: number;
   bodyId: number;
+  coreId?: number;
   name: string;
   types: string[];
   bst: number;
+}
+
+interface BatchFusionItem {
+  head: FusionSpecies;
+  body: FusionSpecies;
+  name: string;
+  types: string[];
+  bst: number;
+  tier: string;
+  hasVault: boolean;
 }
 
 type SpriteStage = "custom" | "autogen" | "synth";
@@ -90,10 +111,47 @@ type DexFilter = "all" | "if" | "legendary" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 type RandomScope = "all" | "if" | "gen9" | "legendary";
 
 const SYNTH_MODE_LABELS: Record<SynthMode, string> = {
-  splice: "Splice + Recolor",
-  palette: "Palette Swap",
-  hybrid: "Hybrid Blend",
+  pixel: "Pixel Fusion",
+  palette: "HD Palette Swap",
+  splice: "HD Splice",
+  hybrid: "HD Hybrid",
 };
+
+const SHINY_MODE_LABELS: Record<ShinyMode, string> = {
+  none: "Normal",
+  head: "Head Shiny",
+  body: "Body Shiny",
+  both: "Both Shiny",
+};
+
+const VARIANT_CACHE = new Map<string, SpriteVariant[]>();
+
+async function probeCustomVariants(headIfId: number, bodyIfId: number): Promise<SpriteVariant[]> {
+  const key = `${headIfId}.${bodyIfId}`;
+  const cached = VARIANT_CACHE.get(key);
+  if (cached) return cached;
+
+  const suffixes: Array<"a" | "b" | "c"> = ["a", "b", "c"];
+  const results = await Promise.all(
+    suffixes.map(async (suffix) => {
+      try {
+        const res = await fetch(getCustomVariantUrl(headIfId, bodyIfId, suffix), {
+          method: "HEAD",
+        });
+        return res.ok ? suffix : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+
+  const available: SpriteVariant[] = [
+    "",
+    ...results.filter((s): s is "a" | "b" | "c" => s !== null),
+  ];
+  VARIANT_CACHE.set(key, available);
+  return available;
+}
 
 function getSpeciesPoolForScope(scope: RandomScope): FusionSpecies[] {
   if (scope === "if") return FUSION_SPECIES.filter((s) => s.ifId !== null);
@@ -102,23 +160,84 @@ function getSpeciesPoolForScope(scope: RandomScope): FusionSpecies[] {
   return FUSION_SPECIES;
 }
 
-function pickRandomId(scope: RandomScope, excludeId?: number): number {
+function pickRandomId(scope: RandomScope, excludeIds: number[] = []): number {
   const pool = getSpeciesPoolForScope(scope);
   if (pool.length === 0) return DEFAULT_HEAD_ID;
+  const blocked = new Set(excludeIds);
   let candidate = pool[Math.floor(Math.random() * pool.length)].id;
-  if (excludeId !== undefined && pool.length > 1) {
-    while (candidate === excludeId) {
+  if (pool.length > blocked.size) {
+    let guard = 0;
+    while (blocked.has(candidate) && guard < 20) {
       candidate = pool[Math.floor(Math.random() * pool.length)].id;
+      guard++;
     }
   }
   return candidate;
 }
 
+const INITIAL_BATCH_PAIRS: Array<[number, number]> = [
+  [25, 6], // Pikachu x Charizard (IF Vault)
+  [6, 1008], // Charizard x Miraidon (Gen 9)
+  [658, 887], // Greninja x Dragapult (Gen 6 x Gen 8)
+  [150, 448], // Mewtwo x Lucario (IF Vault)
+  [384, 888], // Rayquaza x Zacian (Gen 3 x Gen 8)
+  [197, 1007], // Umbreon x Koraidon (Gen 2 x Gen 9)
+];
+
+function buildDeterministicBatch(): BatchFusionItem[] {
+  return INITIAL_BATCH_PAIRS.map(([hId, bId]) => {
+    const head = getSpeciesById(hId) ?? FUSION_SPECIES[0];
+    const body = getSpeciesById(bId) ?? FUSION_SPECIES[5];
+    const stats = computeFusedStats(head, body);
+    return {
+      head,
+      body,
+      name: fuseSpeciesName(head.name, body.name),
+      types: computeFusedTypes(head.types, body.types),
+      bst: stats.bst,
+      tier: stats.tier,
+      hasVault: hasOfficialIfFusion(head, body),
+    };
+  });
+}
+
+function buildBatchPairs(scope: RandomScope, lockedHead?: FusionSpecies): BatchFusionItem[] {
+  const pool = getSpeciesPoolForScope(scope);
+  const items: BatchFusionItem[] = [];
+  const used = new Set<string>();
+
+  for (let i = 0; i < 6 && pool.length >= 2; i++) {
+    let head = lockedHead ?? pool[Math.floor(Math.random() * pool.length)];
+    let body = pool[Math.floor(Math.random() * pool.length)];
+    let guard = 0;
+    while ((head.id === body.id || used.has(`${head.id}-${body.id}`)) && guard < 25) {
+      if (!lockedHead) head = pool[Math.floor(Math.random() * pool.length)];
+      body = pool[Math.floor(Math.random() * pool.length)];
+      guard++;
+    }
+    used.add(`${head.id}-${body.id}`);
+    const stats = computeFusedStats(head, body);
+    items.push({
+      head,
+      body,
+      name: fuseSpeciesName(head.name, body.name),
+      types: computeFusedTypes(head.types, body.types),
+      bst: stats.bst,
+      tier: stats.tier,
+      hasVault: hasOfficialIfFusion(head, body),
+    });
+  }
+  return items;
+}
+
 function FusionSprite({
   head,
   body,
+  core = null,
   synthMode,
   preferSynth,
+  customVariant = "",
+  shinyHue = 0,
   sizeClass = "w-56 h-56",
   compact = false,
   onResolvedUrl,
@@ -126,14 +245,17 @@ function FusionSprite({
 }: {
   head: FusionSpecies;
   body: FusionSpecies;
+  core?: FusionSpecies | null;
   synthMode: SynthMode;
   preferSynth: boolean;
+  customVariant?: SpriteVariant;
+  shinyHue?: number;
   sizeClass?: string;
   compact?: boolean;
   onResolvedUrl?: (url: string | null) => void;
   onStageChange?: (stage: SpriteStage) => void;
 }) {
-  const vaultAvailable = hasOfficialIfFusion(head, body);
+  const vaultAvailable = !core && hasOfficialIfFusion(head, body);
   const [stage, setStage] = useState<SpriteStage>(
     vaultAvailable && !preferSynth ? "custom" : "synth"
   );
@@ -141,7 +263,7 @@ function FusionSprite({
 
   const remoteSrc =
     stage === "custom" && head.ifId && body.ifId
-      ? getCustomFusionSpriteUrl(head.ifId, body.ifId)
+      ? getCustomVariantUrl(head.ifId, body.ifId, customVariant)
       : stage === "autogen" && head.ifId && body.ifId
         ? getAutogenFusionSpriteUrl(head.ifId, body.ifId)
         : null;
@@ -149,7 +271,7 @@ function FusionSprite({
   useEffect(() => {
     if (stage !== "synth") return;
     let active = true;
-    synthesizeFusionSprite(head, body, synthMode)
+    synthesizeFusionSprite(head, body, synthMode, core, shinyHue)
       .then((url) => {
         if (active) setSynthUrl(url);
       })
@@ -159,7 +281,7 @@ function FusionSprite({
     return () => {
       active = false;
     };
-  }, [stage, head, body, synthMode]);
+  }, [stage, head, body, core, synthMode, shinyHue]);
 
   const resolvedSrc = stage === "synth" ? synthUrl : remoteSrc;
 
@@ -179,18 +301,26 @@ function FusionSprite({
     }
   };
 
+  const applyCssHue = stage !== "synth" && shinyHue !== 0;
+
   return (
     <div className="flex flex-col items-center gap-3">
       <div className={`${sizeClass} relative flex items-center justify-center group`}>
         {resolvedSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            key={`${head.id}-${body.id}-${stage}-${synthMode}`}
+            key={`${head.id}-${body.id}-${core?.id ?? 0}-${stage}-${synthMode}-${customVariant}`}
             src={resolvedSrc}
-            alt={`${fuseSpeciesName(head.name, body.name)} fusion sprite (${head.name} + ${body.name})`}
+            alt={`${
+              core ? fuseTripleName(head.name, body.name, core.name) : fuseSpeciesName(head.name, body.name)
+            } fusion sprite`}
             crossOrigin={resolvedSrc.startsWith("data:") ? undefined : "anonymous"}
             onError={handleImageError}
-            className="w-full h-full object-contain drop-shadow-[0_0_32px_rgba(0,242,255,0.28)] group-hover:scale-105 transition-transform duration-500"
+            style={{
+              filter: applyCssHue ? `hue-rotate(${shinyHue}deg)` : undefined,
+              imageRendering: stage === "synth" && synthMode === "pixel" ? "pixelated" : undefined,
+            }}
+            className="w-full h-full object-contain drop-shadow-[0_0_28px_rgba(0,242,255,0.25)] group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
           <div className="flex flex-col items-center justify-center w-full h-full rounded-2xl border border-dashed border-lab-accent/30 bg-white/[0.02] p-4 text-center">
@@ -220,10 +350,14 @@ function FusionSprite({
             <Sparkles className="w-3 h-3" />
           )}
           {stage === "custom"
-            ? "Custom Community Sprite"
+            ? customVariant
+              ? `Custom Community Sprite · Alt ${customVariant.toUpperCase()}`
+              : "Custom Community Sprite"
             : stage === "autogen"
               ? "Autogen Sprite"
-              : `Live Canvas Fusion · ${SYNTH_MODE_LABELS[synthMode]}`}
+              : core
+                ? `Triple Fusion · ${SYNTH_MODE_LABELS[synthMode]}`
+                : `Live Canvas · ${SYNTH_MODE_LABELS[synthMode]}`}
         </span>
       )}
     </div>
@@ -368,7 +502,6 @@ function SpeciesSelector({
             />
           </div>
 
-          {/* Generation / IF Filter Pills */}
           <div className="px-2 py-1.5 border-b border-white/5 flex flex-wrap gap-1 bg-white/[0.02]">
             {DEX_FILTER_OPTIONS.map((opt) => (
               <button
@@ -457,9 +590,9 @@ function SpeciesSelector({
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="font-black text-lg text-lab-text truncate">
+            <p className="font-black text-lg text-lab-text truncate">
               {selected.name}
-            </h3>
+            </p>
             {selected.ifId !== null && (
               <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 IF #{selected.ifId}
@@ -511,83 +644,147 @@ export default function FusionGeneratorPage() {
   const { team: savedTeam } = useLab();
   const [headId, setHeadId] = useState<number>(DEFAULT_HEAD_ID);
   const [bodyId, setBodyId] = useState<number>(DEFAULT_BODY_ID);
+  const [coreId, setCoreId] = useState<number>(DEFAULT_CORE_ID);
+  const [tripleMode, setTripleMode] = useState<boolean>(false);
+
   const [lockHead, setLockHead] = useState(false);
   const [lockBody, setLockBody] = useState(false);
-  const [synthMode, setSynthMode] = useState<SynthMode>("splice");
+  const [lockCore, setLockCore] = useState(false);
+
+  const [synthMode, setSynthMode] = useState<SynthMode>("pixel");
   const [preferSynth, setPreferSynth] = useState(false);
+  const [customVariant, setCustomVariant] = useState<SpriteVariant>("");
+  const [availableVariants, setAvailableVariants] = useState<SpriteVariant[]>([""]);
+  const [shinyMode, setShinyMode] = useState<ShinyMode>("none");
+
   const [activeStage, setActiveStage] = useState<SpriteStage>("custom");
   const [randomScope, setRandomScope] = useState<RandomScope>("all");
   const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [batchFusions, setBatchFusions] = useState<BatchFusionItem[]>(() =>
+    buildDeterministicBatch()
+  );
   const [copiedLink, setCopiedLink] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [activeSpriteUrl, setActiveSpriteUrl] = useState<string | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
-  const head = useMemo(
-    () => getSpeciesById(headId) ?? FUSION_SPECIES[0],
-    [headId]
-  );
-  const body = useMemo(
-    () => getSpeciesById(bodyId) ?? FUSION_SPECIES[5],
-    [bodyId]
-  );
+  const head = useMemo(() => getSpeciesById(headId) ?? FUSION_SPECIES[0], [headId]);
+  const body = useMemo(() => getSpeciesById(bodyId) ?? FUSION_SPECIES[5], [bodyId]);
+  const coreSpecies = useMemo(() => getSpeciesById(coreId) ?? FUSION_SPECIES[1007] ?? FUSION_SPECIES[149], [coreId]);
+  const activeCore = tripleMode ? coreSpecies : null;
 
   const vaultAvailable = useMemo(
-    () => hasOfficialIfFusion(head, body),
-    [head, body]
+    () => !tripleMode && hasOfficialIfFusion(head, body),
+    [tripleMode, head, body]
+  );
+
+  // Probe alternate Infinite Fusion custom variants (a, b, c) when in 2-way Vault mode
+  useEffect(() => {
+    if (tripleMode || !head.ifId || !body.ifId) {
+      let active = true;
+      queueMicrotask(() => {
+        if (active) {
+          setAvailableVariants([""]);
+          setCustomVariant("");
+        }
+      });
+      return () => {
+        active = false;
+      };
+    }
+
+    let active = true;
+    probeCustomVariants(head.ifId, body.ifId).then((variants) => {
+      if (!active) return;
+      setAvailableVariants(variants);
+      setCustomVariant("");
+    });
+    return () => {
+      active = false;
+    };
+  }, [tripleMode, head.ifId, body.ifId]);
+
+  const shinyHue = useMemo(
+    () => computeShinyHueShift(head.id, body.id, shinyMode),
+    [head.id, body.id, shinyMode]
   );
 
   const fusedName = useMemo(
-    () => fuseSpeciesName(head.name, body.name),
-    [head.name, body.name]
-  );
-  const fusedTypes = useMemo(
-    () => computeFusedTypes(head.types, body.types),
-    [head.types, body.types]
-  );
-  const fusedStats = useMemo(() => computeFusedStats(head, body), [head, body]);
-  const battleRole = useMemo(() => computeBattleRole(fusedStats), [fusedStats]);
-  const matchups = useMemo(
-    () => computeDefensiveMatchups(fusedTypes),
-    [fusedTypes]
-  );
-  const abilities = useMemo(
-    () => computeCombinedAbilities(head, body),
-    [head, body]
+    () =>
+      activeCore
+        ? fuseTripleName(head.name, body.name, activeCore.name)
+        : fuseSpeciesName(head.name, body.name),
+    [head.name, body.name, activeCore]
   );
 
-  const reverseName = useMemo(
-    () => fuseSpeciesName(body.name, head.name),
-    [head.name, body.name]
+  const fusedTypes = useMemo(
+    () =>
+      activeCore
+        ? computeTripleTypes(head.types, body.types, activeCore.types)
+        : computeFusedTypes(head.types, body.types),
+    [head.types, body.types, activeCore]
   );
-  const reverseTypes = useMemo(
-    () => computeFusedTypes(body.types, head.types),
-    [head.types, body.types]
+
+  const fusedStats = useMemo(
+    () =>
+      activeCore
+        ? computeTripleStats(head, body, activeCore)
+        : computeFusedStats(head, body),
+    [head, body, activeCore]
   );
+
+  const battleRole = useMemo(() => computeBattleRole(fusedStats), [fusedStats]);
+  const matchups = useMemo(() => computeDefensiveMatchups(fusedTypes), [fusedTypes]);
+  const abilities = useMemo(
+    () =>
+      activeCore
+        ? computeTripleAbilities(head, body, activeCore)
+        : computeCombinedAbilities(head, body),
+    [head, body, activeCore]
+  );
+
+  const reverseName = useMemo(() => fuseSpeciesName(body.name, head.name), [head.name, body.name]);
+  const reverseTypes = useMemo(() => computeFusedTypes(body.types, head.types), [head.types, body.types]);
   const reverseStats = useMemo(() => computeFusedStats(body, head), [head, body]);
 
-  const recordHistory = useCallback((nextHead: FusionSpecies, nextBody: FusionSpecies) => {
-    const entry: HistoryEntry = {
-      headId: nextHead.id,
-      bodyId: nextBody.id,
-      name: fuseSpeciesName(nextHead.name, nextBody.name),
-      types: computeFusedTypes(nextHead.types, nextBody.types),
-      bst: computeFusedStats(nextHead, nextBody).bst,
-    };
-    setHistory((prev) => {
-      const deduped = prev.filter(
-        (h) => !(h.headId === entry.headId && h.bodyId === entry.bodyId)
-      );
-      const next = [entry, ...deduped].slice(0, 6);
-      try {
-        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage quota errors
-      }
-      return next;
-    });
-  }, []);
+  const recordHistory = useCallback(
+    (nextHead: FusionSpecies, nextBody: FusionSpecies, nextCore?: FusionSpecies) => {
+      const entry: HistoryEntry = {
+        headId: nextHead.id,
+        bodyId: nextBody.id,
+        coreId: nextCore?.id,
+        name: nextCore
+          ? fuseTripleName(nextHead.name, nextBody.name, nextCore.name)
+          : fuseSpeciesName(nextHead.name, nextBody.name),
+        types: nextCore
+          ? computeTripleTypes(nextHead.types, nextBody.types, nextCore.types)
+          : computeFusedTypes(nextHead.types, nextBody.types),
+        bst: nextCore
+          ? computeTripleStats(nextHead, nextBody, nextCore).bst
+          : computeFusedStats(nextHead, nextBody).bst,
+      };
+      setHistory((prev) => {
+        const deduped = prev.filter(
+          (h) =>
+            !(
+              h.headId === entry.headId &&
+              h.bodyId === entry.bodyId &&
+              h.coreId === entry.coreId
+            )
+        );
+        const next = [entry, ...deduped].slice(0, 6);
+        try {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage quota errors
+        }
+        return next;
+      });
+    },
+    []
+  );
 
-  // Hydrate URL query params (?head=&body=) & localStorage history after mount
+  // Hydrate URL query params (?head=&body=&core=) & localStorage history after mount
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
@@ -595,9 +792,14 @@ export default function FusionGeneratorPage() {
       const params = new URLSearchParams(window.location.search);
       const qHead = Number(params.get("head"));
       const qBody = Number(params.get("body"));
+      const qCore = Number(params.get("core"));
       if (getSpeciesById(qHead) && getSpeciesById(qBody)) {
         setHeadId(qHead);
         setBodyId(qBody);
+      }
+      if (getSpeciesById(qCore)) {
+        setCoreId(qCore);
+        setTripleMode(true);
       }
 
       try {
@@ -625,23 +827,36 @@ export default function FusionGeneratorPage() {
   }, []);
 
   const applyFusion = useCallback(
-    (nextHeadId: number, nextBodyId: number) => {
+    (nextHeadId: number, nextBodyId: number, nextCoreId?: number) => {
       const h = getSpeciesById(nextHeadId);
       const b = getSpeciesById(nextBodyId);
       if (!h || !b) return;
+      const c = nextCoreId ? getSpeciesById(nextCoreId) : tripleMode ? coreSpecies : undefined;
       setHeadId(h.id);
       setBodyId(b.id);
-      recordHistory(h, b);
+      if (nextCoreId && c) {
+        setCoreId(c.id);
+        setTripleMode(true);
+      }
+      recordHistory(h, b, tripleMode || nextCoreId ? c : undefined);
     },
-    [recordHistory]
+    [recordHistory, tripleMode, coreSpecies]
   );
 
   const handleRandomize = () => {
     const nextHeadId = lockHead
       ? head.id
-      : pickRandomId(randomScope, lockBody ? body.id : undefined);
-    const nextBodyId = lockBody ? body.id : pickRandomId(randomScope, nextHeadId);
-    applyFusion(nextHeadId, nextBodyId);
+      : pickRandomId(randomScope, lockBody ? [body.id] : []);
+    const nextBodyId = lockBody
+      ? body.id
+      : pickRandomId(randomScope, [nextHeadId]);
+    const nextCoreId = tripleMode
+      ? lockCore
+        ? coreSpecies.id
+        : pickRandomId(randomScope, [nextHeadId, nextBodyId])
+      : undefined;
+
+    applyFusion(nextHeadId, nextBodyId, nextCoreId);
   };
 
   const handleSwap = () => {
@@ -649,13 +864,16 @@ export default function FusionGeneratorPage() {
   };
 
   const handleCopyShareLink = async () => {
-    const url = `${window.location.origin}/tools/fusion-generator?head=${head.id}&body=${body.id}`;
+    const query = activeCore
+      ? `?head=${head.id}&body=${body.id}&core=${activeCore.id}`
+      : `?head=${head.id}&body=${body.id}`;
+    const url = `${window.location.origin}/tools/fusion-generator${query}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
-      window.history.replaceState(null, "", `?head=${head.id}&body=${body.id}`);
+      window.history.replaceState(null, "", query);
     }
   };
 
@@ -689,18 +907,28 @@ export default function FusionGeneratorPage() {
           img.src = activeSpriteUrl;
         });
         if (img.complete && img.naturalWidth > 0) {
+          ctx.save();
+          if (activeStage !== "synth" && shinyHue !== 0) {
+            ctx.filter = `hue-rotate(${shinyHue}deg)`;
+          }
           ctx.drawImage(img, 56, 86, 260, 260);
+          ctx.restore();
         }
       }
 
-      const idTag =
-        head.ifId && body.ifId
-          ? `DEX #${head.id}×#${body.id} · IF #${head.ifId}.${body.ifId}`
+      const idTag = activeCore
+        ? `TRIPLE #${head.id}×#${body.id}×#${activeCore.id}`
+        : head.ifId && body.ifId
+          ? `DEX #${head.id}×#${body.id} · IF #${head.ifId}.${body.ifId}${customVariant}`
           : `DEX #${head.id} × #${body.id} · GEN ${head.gen}/${body.gen}`;
+
+      const parentsLabel = activeCore
+        ? `${head.name} + ${body.name} + ${activeCore.name}`
+        : `${head.name} + ${body.name}`;
 
       ctx.fillStyle = "#00f2ff";
       ctx.font = "bold 13px sans-serif";
-      ctx.fillText(`${idTag} // ${head.name.toUpperCase()} + ${body.name.toUpperCase()}`, 348, 74);
+      ctx.fillText(`${idTag} // ${parentsLabel.toUpperCase()}`, 348, 74);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 42px sans-serif";
@@ -747,15 +975,16 @@ export default function FusionGeneratorPage() {
     }
   };
 
-  // Match any 2 saved Lab Team Pokémon across all 1,025 species by National ID or name
-  const labTeamPair = useMemo(() => {
-    const matched = savedTeam
-      .map((p) => getSpeciesById(p.id) ?? findSpeciesByName(p.name))
-      .filter((s): s is FusionSpecies => Boolean(s));
-    return matched.length >= 2 ? [matched[0], matched[1]] : null;
-  }, [savedTeam]);
+  // Match any 2 (or 3) saved Lab Team Pokémon across all 1,025 species
+  const labTeamMatched = useMemo(
+    () =>
+      savedTeam
+        .map((p) => getSpeciesById(p.id) ?? findSpeciesByName(p.name))
+        .filter((s): s is FusionSpecies => Boolean(s)),
+    [savedTeam]
+  );
 
-  const showSynthControls = !vaultAvailable || preferSynth || activeStage === "synth";
+  const showSynthControls = tripleMode || !vaultAvailable || preferSynth || activeStage === "synth";
 
   return (
     <div className="w-full pb-32">
@@ -779,7 +1008,7 @@ export default function FusionGeneratorPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-lab-accent/30 bg-lab-accent/5 mb-5">
             <Zap className="w-3.5 h-3.5 text-lab-accent animate-pulse" />
             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-lab-accent">
-              All 1,025 Pokémon · Gen 1–9 · 1,050,625 Fusions
+              All 1,025 Pokémon · Gen 1–9 · 2-Way &amp; 3-Way Triple Fusions
             </span>
           </div>
 
@@ -788,23 +1017,54 @@ export default function FusionGeneratorPage() {
           </h1>
 
           <p className="text-lab-text-muted font-medium text-base md:text-lg max-w-2xl leading-relaxed">
-            Fuse any two Pokémon from Kanto (#1) to Paldea (#1025) with Infinite Fusion
-            vault sprites, real-time procedural Canvas fusion, weighted stats, abilities,
-            and full defensive type matchups.
+            Fuse any 2 or 3 Pokémon from Kanto (#1) to Paldea (#1025) with Infinite Fusion custom variants, Pixel K-Means fusion synthesis, Shiny mode, and 6-at-once multi-generation batch rolling.
           </p>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 max-w-5xl space-y-10">
+      <div className="container mx-auto px-4 max-w-6xl space-y-10">
+        {/* Fusion Mode Switcher: 2-Way vs 3-Way Triple Fusion */}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="inline-flex rounded-2xl bg-white/5 p-1 border border-white/10">
+            <button
+              type="button"
+              onClick={() => setTripleMode(false)}
+              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-colors ${
+                !tripleMode
+                  ? "bg-lab-accent text-lab-bg"
+                  : "text-slate-300 hover:text-lab-text"
+              }`}
+            >
+              <Dna className="w-3.5 h-3.5" />
+              2-Pokémon Fusion
+            </button>
+            <button
+              type="button"
+              onClick={() => setTripleMode(true)}
+              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-colors ${
+                tripleMode
+                  ? "bg-violet-400 text-lab-bg"
+                  : "text-slate-300 hover:text-lab-text"
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              3-Pokémon Triple Fusion
+            </button>
+          </div>
+        </div>
+
         {/* Iconic Presets & Lab Team Quick Action */}
         <div className="flex flex-wrap items-center justify-center gap-2">
           {ICONIC_PRESETS.map((preset) => (
             <button
               key={preset.label}
               type="button"
-              onClick={() => applyFusion(preset.headId, preset.bodyId)}
+              onClick={() => {
+                setTripleMode(false);
+                applyFusion(preset.headId, preset.bodyId);
+              }}
               className={`px-3.5 py-2 rounded-xl text-[11px] font-bold border transition-all ${
-                head.id === preset.headId && body.id === preset.bodyId
+                !tripleMode && head.id === preset.headId && body.id === preset.bodyId
                   ? "bg-lab-accent text-lab-bg border-lab-accent font-black"
                   : "bg-white/5 text-lab-text-muted border-white/10 hover:border-lab-accent/40 hover:text-lab-text"
               }`}
@@ -812,85 +1072,116 @@ export default function FusionGeneratorPage() {
               {preset.label}
             </button>
           ))}
-          {labTeamPair && (
+          {labTeamMatched.length >= 2 && (
             <button
               type="button"
-              onClick={() => applyFusion(labTeamPair[0].id, labTeamPair[1].id)}
+              onClick={() =>
+                labTeamMatched.length >= 3
+                  ? applyFusion(labTeamMatched[0].id, labTeamMatched[1].id, labTeamMatched[2].id)
+                  : applyFusion(labTeamMatched[0].id, labTeamMatched[1].id)
+              }
               className="px-3.5 py-2 rounded-xl text-[11px] font-black border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-all"
             >
-              Lab Team: {labTeamPair[0].name} × {labTeamPair[1].name}
+              Lab Team:{" "}
+              {labTeamMatched.length >= 3
+                ? `${labTeamMatched[0].name} × ${labTeamMatched[1].name} × ${labTeamMatched[2].name}`
+                : `${labTeamMatched[0].name} × ${labTeamMatched[1].name}`}
             </button>
           )}
         </div>
 
         {/* Selectors & Controls */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4">
-          <SpeciesSelector
-            label="Head Pokémon"
-            roleHint="Governs Primary Type, Palette, HP, Sp. Atk & Sp. Def"
-            selected={head}
-            locked={lockHead}
-            onToggleLock={() => setLockHead((v) => !v)}
-            onSelect={(s) => applyFusion(s.id, body.id)}
-          />
+        <div className="space-y-4">
+          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4">
+            <SpeciesSelector
+              label="Head Pokémon"
+              roleHint={
+                tripleMode
+                  ? "Governs Primary Type, Head Shape, HP, Sp. Atk & Sp. Def"
+                  : "Governs Primary Type, Palette, HP, Sp. Atk & Sp. Def"
+              }
+              selected={head}
+              locked={lockHead}
+              onToggleLock={() => setLockHead((v) => !v)}
+              onSelect={(s) => applyFusion(s.id, body.id)}
+            />
 
-          <div className="flex flex-col items-center justify-center gap-2.5 py-1">
-            <button
-              type="button"
-              onClick={handleSwap}
-              aria-label="Swap Head and Body Pokémon"
-              className="p-3.5 rounded-2xl bg-white/5 border border-lab-border text-lab-accent hover:bg-lab-accent hover:text-lab-bg transition-all active:scale-95"
-              title="Swap Head & Body"
-            >
-              <ArrowLeftRight className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleRandomize}
-              aria-label="Generate Random Pokémon Fusion"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-lab-accent text-lab-bg font-black rounded-2xl hover:shadow-[0_0_30px_rgba(0,242,255,0.4)] transition-all active:scale-95 text-xs uppercase tracking-[0.15em]"
-            >
-              <RefreshCw className="w-4 h-4" />
-              Fuse Random
-            </button>
+            <div className="flex flex-col items-center justify-center gap-2.5 py-1">
+              <button
+                type="button"
+                onClick={handleSwap}
+                aria-label="Swap Head and Body Pokémon"
+                className="p-3.5 rounded-2xl bg-white/5 border border-lab-border text-lab-accent hover:bg-lab-accent hover:text-lab-bg transition-all active:scale-95"
+                title="Swap Head & Body"
+              >
+                <ArrowLeftRight className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleRandomize}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-lab-accent text-lab-bg font-black rounded-2xl hover:shadow-[0_0_30px_rgba(0,242,255,0.4)] transition-all active:scale-95 text-xs uppercase tracking-[0.15em]"
+              >
+                <RefreshCw className="w-4 h-4" />
+                {tripleMode ? "Triple Random" : "Fuse Random"}
+              </button>
 
-            {/* Randomizer Scope */}
-            <div className="flex flex-wrap justify-center gap-1 max-w-[190px]">
-              {RANDOM_SCOPE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setRandomScope(opt.id)}
-                  className={`px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider border transition-colors ${
-                    randomScope === opt.id
-                      ? "bg-lab-accent/20 text-lab-accent border-lab-accent/50"
-                      : "bg-white/5 text-lab-text-muted border-white/10 hover:text-lab-text"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              <div className="flex flex-wrap justify-center gap-1 max-w-[190px]">
+                {RANDOM_SCOPE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setRandomScope(opt.id)}
+                    className={`px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider border transition-colors ${
+                      randomScope === opt.id
+                        ? "bg-lab-accent/20 text-lab-accent border-lab-accent/50"
+                        : "bg-white/5 text-lab-text-muted border-white/10 hover:text-lab-text"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
+
+            <SpeciesSelector
+              label="Body Pokémon"
+              roleHint="Governs Secondary Type, Body Silhouette, Atk, Def & Speed"
+              selected={body}
+              locked={lockBody}
+              onToggleLock={() => setLockBody((v) => !v)}
+              onSelect={(s) => applyFusion(head.id, s.id)}
+            />
           </div>
 
-          <SpeciesSelector
-            label="Body Pokémon"
-            roleHint="Governs Secondary Type, Form, Attack, Defense & Speed"
-            selected={body}
-            locked={lockBody}
-            onToggleLock={() => setLockBody((v) => !v)}
-            onSelect={(s) => applyFusion(head.id, s.id)}
-          />
+          {tripleMode && (
+            <div className="max-w-xl mx-auto">
+              <SpeciesSelector
+                label="Core / Palette Donor (3rd Pokémon)"
+                roleHint="Governs Unified Color Palette, Triple Stat Synergy & Ability Pool"
+                selected={coreSpecies}
+                locked={lockCore}
+                onToggleLock={() => setLockCore((v) => !v)}
+                onSelect={(s) => {
+                  setCoreId(s.id);
+                  recordHistory(head, body, s);
+                }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Primary Fusion Output Card */}
-        <div className="glass-card p-6 md:p-10 relative overflow-hidden bg-gradient-to-br from-lab-accent/[0.06] to-transparent border-lab-accent/30 shadow-[0_0_60px_rgba(0,242,255,0.12)]">
+        <div
+          ref={stageRef}
+          className="glass-card p-6 md:p-10 relative overflow-hidden bg-gradient-to-br from-lab-accent/[0.06] to-transparent border-lab-accent/30 shadow-[0_0_60px_rgba(0,242,255,0.12)]"
+        >
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-white/10">
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-lab-accent">
               <Dna className="w-4 h-4" />
               <span>
-                Dex #{head.id} × #{body.id}
-                {head.ifId && body.ifId ? ` · IF #${head.ifId}.${body.ifId}` : ""}
+                {activeCore
+                  ? `Triple Dex #${head.id} × #${body.id} × #${activeCore.id}`
+                  : `Dex #${head.id} × #${body.id}${head.ifId && body.ifId ? ` · IF #${head.ifId}.${body.ifId}${customVariant}` : ""}`}
               </span>
             </div>
 
@@ -928,18 +1219,21 @@ export default function FusionGeneratorPage() {
             {/* Left: Sprite & Identity */}
             <div className="lg:col-span-5 flex flex-col items-center text-center">
               <FusionSprite
-                key={`${head.id}-${body.id}-${synthMode}-${preferSynth}`}
+                key={`${head.id}-${body.id}-${activeCore?.id ?? 0}-${synthMode}-${preferSynth}-${customVariant}-${shinyHue}`}
                 head={head}
                 body={body}
+                core={activeCore}
                 synthMode={synthMode}
                 preferSynth={preferSynth}
+                customVariant={customVariant}
+                shinyHue={shinyHue}
                 sizeClass="w-56 h-56 md:w-64 md:h-64"
                 onResolvedUrl={setActiveSpriteUrl}
                 onStageChange={setActiveStage}
               />
 
-              {/* Renderer Engine & Synthesis Mode Controls */}
-              <div className="mt-4 flex flex-col items-center gap-2">
+              {/* Renderer Engine, Variant & Shiny Controls */}
+              <div className="mt-4 flex flex-col items-center gap-2.5 w-full">
                 {vaultAvailable && (
                   <div className="inline-flex rounded-xl bg-white/5 p-1 border border-white/10">
                     <button
@@ -967,9 +1261,29 @@ export default function FusionGeneratorPage() {
                   </div>
                 )}
 
+                {/* Alternate Custom Sprite Variants (Main / Alt A / B / C) */}
+                {activeStage === "custom" && availableVariants.length > 1 && !preferSynth && !tripleMode && (
+                  <div className="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-emerald-500/5 p-1 border border-emerald-500/20">
+                    {availableVariants.map((variant) => (
+                      <button
+                        key={variant || "main"}
+                        type="button"
+                        onClick={() => setCustomVariant(variant)}
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors ${
+                          customVariant === variant
+                            ? "bg-emerald-400 text-lab-bg"
+                            : "text-emerald-200/80 hover:text-emerald-100"
+                        }`}
+                      >
+                        {variant === "" ? "Main" : `Alt ${variant.toUpperCase()}`}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 {showSynthControls && (
                   <div className="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-white/[0.03] p-1 border border-white/10">
-                    {(["splice", "palette", "hybrid"] as SynthMode[]).map((mode) => (
+                    {(["pixel", "palette", "splice", "hybrid"] as SynthMode[]).map((mode) => (
                       <button
                         key={mode}
                         type="button"
@@ -985,6 +1299,24 @@ export default function FusionGeneratorPage() {
                     ))}
                   </div>
                 )}
+
+                {/* Shiny Fusion Selector */}
+                <div className="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-white/[0.03] p-1 border border-white/10">
+                  {(["none", "head", "body", "both"] as ShinyMode[]).map((sm) => (
+                    <button
+                      key={sm}
+                      type="button"
+                      onClick={() => setShinyMode(sm)}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors ${
+                        shinyMode === sm
+                          ? "bg-amber-400/25 text-amber-200 border border-amber-400/50"
+                          : "text-lab-text-muted hover:text-lab-text"
+                      }`}
+                    >
+                      {sm === "none" ? "Normal" : `★ ${SHINY_MODE_LABELS[sm]}`}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <h2 className="text-4xl md:text-5xl font-black mt-5 mb-3 text-lab-text tracking-tighter italic text-glow">
@@ -1027,14 +1359,14 @@ export default function FusionGeneratorPage() {
 
             {/* Right: Stats + Abilities + Reverse Preview */}
             <div className="lg:col-span-7 space-y-6">
-              {/* Weighted Stats */}
               <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
                   <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-lab-accent">
-                    Weighted Fusion Base Stats
+                    {activeCore ? "Triple Synergy Base Stats (+4%)" : "Weighted Fusion Base Stats"}
                   </h3>
                   <span className="text-[10px] font-mono text-lab-text-muted">
                     {head.name} ({fusedStats.headBst}) + {body.name} ({fusedStats.bodyBst})
+                    {activeCore ? ` + ${activeCore.name}` : ""}
                   </span>
                 </div>
                 <div className="space-y-3">
@@ -1090,11 +1422,12 @@ export default function FusionGeneratorPage() {
               <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
                   <FusionSprite
-                    key={`rev-${body.id}-${head.id}-${synthMode}-${preferSynth}`}
+                    key={`rev-${body.id}-${head.id}-${synthMode}-${preferSynth}-${shinyHue}`}
                     head={body}
                     body={head}
                     synthMode={synthMode}
                     preferSynth={preferSynth}
+                    shinyHue={shinyHue}
                     sizeClass="w-16 h-16"
                     compact
                   />
@@ -1131,6 +1464,82 @@ export default function FusionGeneratorPage() {
             </div>
           </div>
         </div>
+
+        {/* Multi-Fusion Batch Lab (6-at-Once Generator) */}
+        <section className="glass-card p-6 md:p-8 border-lab-accent/25">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-lab-accent flex items-center gap-2">
+                <Grid2x2 className="w-3.5 h-3.5" /> Batch Multi-Fusion Lab
+              </p>
+              <h2 className="text-xl md:text-2xl font-black text-lab-text tracking-tight">
+                Generate 6 Multi-Generation Fusions at Once
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setBatchFusions(buildBatchPairs(randomScope))}
+                className="lab-button lab-button-primary px-4 py-2.5 text-xs uppercase tracking-wider"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Roll 6 Multi-Gen Fusions</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setBatchFusions(buildBatchPairs(randomScope, head))}
+                className="lab-button lab-button-outline px-4 py-2.5 text-xs uppercase tracking-wider"
+              >
+                <Dna className="w-3.5 h-3.5" />
+                <span>Fuse {head.name} × 6 Partners</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {batchFusions.map((item) => (
+              <button
+                key={`batch-${item.head.id}-${item.body.id}`}
+                type="button"
+                onClick={() => {
+                  setTripleMode(false);
+                  applyFusion(item.head.id, item.body.id);
+                  stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="glass-card glass-card-hover p-4 flex flex-col items-center text-center border-white/10"
+              >
+                <FusionSprite
+                  key={`b-${item.head.id}-${item.body.id}-${synthMode}`}
+                  head={item.head}
+                  body={item.body}
+                  synthMode={synthMode}
+                  preferSynth={false}
+                  sizeClass="w-28 h-28"
+                  compact
+                />
+                <span className="text-sm font-black text-lab-text mt-2 truncate w-full">
+                  {item.name}
+                </span>
+                <span className="text-[10px] text-slate-300 truncate w-full mb-2">
+                  {item.head.name} × {item.body.name}
+                </span>
+                <div className="flex flex-wrap items-center justify-center gap-1">
+                  {item.types.map((t) => (
+                    <span
+                      key={t}
+                      className={`text-[8px] font-black uppercase text-white px-2 py-0.5 rounded bg-type-${t}`}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                  <span className="text-[10px] font-mono text-lab-accent ml-1">
+                    {item.tier} · {item.bst}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
 
         {/* Defensive Type Matchups */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1182,7 +1591,7 @@ export default function FusionGeneratorPage() {
           <div className="glass-card p-6 border-white/10">
             <h3 className="text-xs font-black uppercase tracking-[0.2em] text-emerald-300 mb-4 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4" />
-              Resistances & Immunities
+              Resistances &amp; Immunities
             </h3>
             <div className="space-y-4">
               {matchups.immune.length > 0 && (
@@ -1254,9 +1663,9 @@ export default function FusionGeneratorPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
               {history.map((h) => (
                 <button
-                  key={`${h.headId}-${h.bodyId}`}
+                  key={`${h.headId}-${h.bodyId}-${h.coreId ?? 0}`}
                   type="button"
-                  onClick={() => applyFusion(h.headId, h.bodyId)}
+                  onClick={() => applyFusion(h.headId, h.bodyId, h.coreId)}
                   className="glass-card glass-card-hover p-4 text-center border-white/10 flex flex-col items-center"
                 >
                   <div className="flex gap-2 justify-center mb-2">
@@ -1297,7 +1706,7 @@ export default function FusionGeneratorPage() {
               How the All-1,025 Pokémon Fusion Engine Works
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              This fusion generator supports all 1,025 National Pokédex species (1,050,625 Head × Body combinations) across Generations 1–9. Pairs included in Infinite Fusion load hand-crafted custom community sprites or autogen sprites from our R2 sprite vault, while every cross-generation pair (including Gen 6–9 stars like Greninja, Dragapult, Zacian, Koraidon, Miraidon, and Pecharunt) renders in real time via our client-side Canvas Fusion synthesizer.
+              This fusion generator supports all 1,025 National Pokédex species (1,050,625 two-way and over 1 billion three-way combinations) across Generations 1–9. Pairs in Infinite Fusion load hand-crafted custom sprites (plus alternate community variants A/B/C) and autogen fallbacks from our R2 sprite vault, while cross-generation Gen 5–9 pairs and 3-way Triple Fusions synthesize live using our 5-cluster K-Means Pixel Fusion &amp; HD Canvas engine.
             </p>
           </div>
 
@@ -1307,7 +1716,7 @@ export default function FusionGeneratorPage() {
                 Weighted Stats &amp; Type Inheritance
               </h3>
               <p>
-                Following Infinite Fusion standards, the Head Pokémon sets the primary type and accounts for 2/3 of HP, Sp. Atk, and Sp. Def. The Body Pokémon sets the secondary type and governs 2/3 of Attack, Defense, and Speed.
+                In 2-way fusion, the Head Pokémon sets the primary type and accounts for 2/3 of HP, Sp. Atk, and Sp. Def, while Body sets the secondary type and governs 2/3 of Attack, Defense, and Speed. In 3-way Triple Fusion, the 3rd Core Pokémon donates the unified color palette and balances all 6 base stats with a +4% synergy boost.
               </p>
             </div>
             <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
