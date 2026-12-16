@@ -11,17 +11,22 @@ async function fetchText(url) {
 const indexRes = await fetchText(`${ORIGIN}/sitemap.xml`);
 if (indexRes.status !== 200) throw new Error(`sitemap.xml status=${indexRes.status}`);
 
-const childSitemaps = [...indexRes.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-console.log("Live child sitemaps:", childSitemaps.length, childSitemaps);
-
 const allUrls = new Set();
-for (const smUrl of childSitemaps) {
-  const sm = await fetchText(smUrl);
-  if (sm.status !== 200) throw new Error(`${smUrl} status=${sm.status}`);
-  const locs = [...sm.text.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+if (indexRes.text.includes("<sitemapindex")) {
+  const childSitemaps = [...indexRes.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  console.log("Live child sitemaps:", childSitemaps.length, childSitemaps);
+  for (const smUrl of childSitemaps) {
+    const sm = await fetchText(smUrl);
+    if (sm.status !== 200) throw new Error(`${smUrl} status=${sm.status}`);
+    const locs = [...sm.text.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    locs.forEach((u) => allUrls.add(u));
+  }
+} else {
+  const locs = [...indexRes.text.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   locs.forEach((u) => allUrls.add(u));
 }
 console.log("Total live unique sitemap URLs:", allUrls.size);
+if (allUrls.size === 0) throw new Error("No URLs parsed from sitemap.xml");
 
 const liveRows = [];
 let issues = 0;

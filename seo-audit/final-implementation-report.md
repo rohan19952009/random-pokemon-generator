@@ -1,13 +1,13 @@
 # Final SEO Engineering Implementation Report — https://randompokemongenerator.info
 
 - **Date:** 2026-12-16
-- **Branch / Checkpoint Tag:** `seo/intl-architecture-v2` (tagged from `pre-intl-v2-2026-12-16` @ `137d35a`)
-- **Release Gate Status:** **AWAITING OWNER APPROVAL** (Phases 1–8 completed and verified locally on branch; `main` untouched and no unapproved production deploy executed)
+- **Branch / Checkpoint Tag:** `main` (`e52e561`, merged from `seo/intl-architecture-v2` @ `8c65ca7`; tagged at `pre-intl-v2-2026-12-16`)
+- **Live Production Deployment:** `https://randompokemongenerator.info/` (`https://65c109e2.pokemon-generator-hub.pages.dev`)
 
 ## Completion Levels
-- **Level 1 (Code Fixed & Locally Verified):** **COMPLETE** — all TypeScript, ESLint, data/formula unit tests, Next.js static export (`126/126` routes / `123` canonical URLs), SEO CLI gate (`0` issues), Playwright + WCAG 2.2 AA axe-core (`0` violations across `23` routes and `320px–1440px` viewports), and `seo-audit` reports passed after final edits.
-- **Level 2 (Live Production Verified):** Baseline live measurements verified on prior deployment (`5ca68450`); re-verification of `seo/intl-architecture-v2` on `https://randompokemongenerator.info/` is queued immediately after owner approves deployment.
-- **Level 3 (Google Verified):** Search Console / GA4 API credentials are unconfigured (`unavailable` in workspace); submit unified `https://randompokemongenerator.info/sitemap.xml` in GSC after deploy to initiate Google recrawl and inspect indexing.
+- **Level 1 (Code Fixed & Locally Verified):** **COMPLETE** — all TypeScript, ESLint, data/formula unit tests, Next.js static export (`126/126` routes / `123` canonical URLs), SEO CLI gate (`0` issues), Playwright + WCAG 2.2 AA axe-core (`0` violations across `23` routes and `320px–1440px` viewports), and `seo-audit` reports passed.
+- **Level 2 (Live Production Verified):** **COMPLETE** — `seo-audit/verify-live-production.mjs` verified all `123/123` live sitemap URLs return HTTP `200` with matching canonicals and single `<h1>` (`0` issues), `/invalid-pokemon-slug-regression-404` returns HTTP `404`, all `http://` & `www.` variants 1-hop `301` redirect to `https://randompokemongenerator.info/`, `/sitemap.xml` serves `application/xml; charset=utf-8`, `Content-Security-Policy-Report-Only` is active, and `65c109e2.pokemon-generator-hub.pages.dev` serves `X-Robots-Tag: noindex, nofollow`.
+- **Level 3 (Google Verified):** **PENDING OWNER ACTION** — Search Console / GA4 API credentials are unconfigured (`unavailable` in workspace); submit unified `https://randompokemongenerator.info/sitemap.xml` in GSC to initiate Google recrawl and inspect indexing.
 
 ## Key Engineering Improvements Completed
 1. **Canonical, Title, Semantic & Hype Fixes:**

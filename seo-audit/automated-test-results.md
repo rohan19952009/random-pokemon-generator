@@ -1,8 +1,9 @@
 # Automated SEO, Build, Unit & Accessibility Verification Results
 
-- **Branch:** `seo/intl-architecture-v2`
+- **Branch:** `main` (merged from `seo/intl-architecture-v2` @ `8c65ca7`)
 - **Checkpoint Tag:** `pre-intl-v2-2026-12-16`
-- **Completion Status:** Level 1 (Code Fixed & Locally Verified) complete; Level 2 (Live Deploy) awaiting explicit owner approval; Level 3 (GSC Verification) unconfigured locally.
+- **Live Deployment:** `https://randompokemongenerator.info/` (`https://65c109e2.pokemon-generator-hub.pages.dev`)
+- **Completion Status:** Level 1 (Code Fixed & Locally Verified) complete; Level 2 (Live Production Verified) complete; Level 3 (GSC Verification) unconfigured locally.
 
 ## 1. Unified Local CI Gate (`npm run check:all`)
 Executed on current branch head (`tsc --noEmit && eslint && node scripts/unit-math-tests.mjs && npm run build && node scripts/seo-cli.mjs test`):

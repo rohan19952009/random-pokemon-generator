@@ -8,6 +8,6 @@
 - [x] `npm run build` exits `0` (`126/126` static routes built in `out/`, unified `public/sitemap.xml` with `123` URLs + `llms.txt`)
 - [x] `node scripts/seo-cli.mjs test` exits `0` across all `123` indexable static pages (`0` issues, `8,755` links checked, `1,075` static `<img>` tags, `0` orphans)
 - [x] `node scripts/e2e-axe-verify.mjs` exits `0` (`23` routes, `320px–1440px`, `0` WCAG 2.2 AA violations, `0` overflow, `0` runtime/404 errors)
-- [ ] **Owner Approval Required (Phase 9 Gate):** Merge/push to `main` and deploy `out/` via Cloudflare Pages (`npx wrangler pages deploy out --project-name pokemon-generator-hub --branch main`)
-- [ ] **Level 2 Post-Deploy Live Verification:** Confirm HTTP `200`/`301`/`404`, `*.pages.dev` `X-Robots-Tag: noindex, nofollow`, CSP-Report-Only headers, and live Lighthouse Desktop/Mobile on production
-- [ ] **Level 3 Google Search Console:** Submit `https://randompokemongenerator.info/sitemap.xml` and run URL Inspection
+- [x] **Owner Approval Received (Phase 9 Gate):** Merged `seo/intl-architecture-v2` into `main` (`e52e561`), pushed `origin/main`, and deployed `out/` + `functions/` via Cloudflare Pages (`https://65c109e2.pokemon-generator-hub.pages.dev`)
+- [x] **Level 2 Post-Deploy Live Verification:** Verified `123/123` canonical URLs HTTP `200` (`0` issues), `404` on invalid slug, 1-hop `301` redirects from `http://` & `www.`, `application/xml; charset=utf-8` on `/sitemap.xml`, `Content-Security-Policy-Report-Only`, and `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`
+- [ ] **Level 3 Google Search Console:** Submit `https://randompokemongenerator.info/sitemap.xml` and run URL Inspection in Search Console (GSC API not configured locally)
