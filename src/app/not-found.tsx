@@ -23,6 +23,7 @@ export default function NotFound() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-black uppercase tracking-wider">
           <Link
             href="/"
+            prefetch={false}
             className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-lab-accent text-lab-bg hover:shadow-[0_0_25px_rgba(0,242,255,0.4)] transition-all"
           >
             <Sparkles className="w-4 h-4" />
@@ -30,6 +31,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/tools/fusion-generator"
+            prefetch={false}
             className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 border border-lab-accent/30 text-lab-accent hover:bg-lab-accent/10 transition-all"
           >
             <Dna className="w-4 h-4" />
@@ -37,6 +39,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/tools"
+            prefetch={false}
             className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-lab-text hover:border-lab-accent/40 transition-all"
           >
             <Wrench className="w-4 h-4" />
@@ -44,6 +47,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/games"
+            prefetch={false}
             className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-lab-text hover:border-lab-accent/40 transition-all"
           >
             <Gamepad2 className="w-4 h-4" />

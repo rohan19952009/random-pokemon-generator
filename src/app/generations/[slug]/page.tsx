@@ -130,7 +130,7 @@ export default async function GenerationHubPage({
             {starters.map((s) => (
               <Link
                 key={s.id}
-                href={`/tools/fusion-generator?head=${s.id}&body=6`}
+                href={`/tools/fusion-generator#head=${s.id}&body=6`}
                 prefetch={false}
                 className="glass-card glass-card-hover p-6 flex items-center gap-4"
               >
@@ -177,7 +177,7 @@ export default async function GenerationHubPage({
             {data.top12.map((s) => (
               <Link
                 key={s.id}
-                href={`/tools/fusion-generator?head=${s.id}&body=${starters[0]?.id ?? 6}`}
+                href={`/tools/fusion-generator#head=${s.id}&body=${starters[0]?.id ?? 6}`}
                 prefetch={false}
                 className="glass-card glass-card-hover p-4 flex items-center gap-4"
               >

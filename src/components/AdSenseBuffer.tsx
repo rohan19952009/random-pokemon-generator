@@ -20,7 +20,8 @@ export function AdSenseBuffer({
   label = "Sponsored Lab Signature",
 }: AdSenseBufferProps) {
   return (
-    <div
+    <aside
+      aria-label={label}
       className={`relative w-full overflow-hidden glass-card border-lab-accent/10 my-12 ${className}`}
       style={{ minHeight: height }}
     >
@@ -43,6 +44,6 @@ export function AdSenseBuffer({
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -33,8 +33,27 @@ const games = [
 ];
 
 export default function ToolsPage() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Random Pokémon Tools — Calculators, Fusion & Team Planner",
+      url: "https://randompokemongenerator.info/tools",
+      description:
+        "Complete directory of browser-based Pokémon team builders, IV/Catch Rate/Shiny Odds/Type Weakness calculators, and fusion utilities.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://randompokemongenerator.info/" },
+        { "@type": "ListItem", position: 2, name: "Pokémon Tools", item: "https://randompokemongenerator.info/tools" },
+      ],
+    },
+  ];
   return (
     <div className="w-full pb-32">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Header section */}
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">

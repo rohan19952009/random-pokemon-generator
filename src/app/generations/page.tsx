@@ -123,7 +123,7 @@ export default function GenerationsIndexPage() {
             </p>
           </div>
           <Link
-            href="/tools/fusion-generator?head=6&body=1008"
+            href="/fusion/charizard/miraidon"
             prefetch={false}
             className="lab-button lab-button-primary flex-shrink-0 text-xs uppercase tracking-widest"
           >

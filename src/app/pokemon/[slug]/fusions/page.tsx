@@ -94,7 +94,7 @@ export default async function ParentPokemonFusionHubPage({
     const bSlug = asHead ? partnerSlug : canonicalSlug;
     const curated = getPilotPairBySlugs(hSlug, bSlug);
     if (curated) return curated.route;
-    return `/tools/fusion-generator?head=${asHead ? species.id : partnerId}&body=${asHead ? partnerId : species.id}`;
+    return `/tools/fusion-generator#head=${asHead ? species.id : partnerId}&body=${asHead ? partnerId : species.id}`;
   };
 
   const otherHubs = getPilotParentEntries()
@@ -171,7 +171,7 @@ export default async function ParentPokemonFusionHubPage({
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href={`/tools/fusion-generator?head=${species.id}&body=${species.id === 6 ? 25 : 6}`}
+                  href={`/tools/fusion-generator#head=${species.id}&body=${species.id === 6 ? 25 : 6}`}
                   prefetch={false}
                   className="lab-button lab-button-primary text-xs uppercase tracking-wider"
                 >

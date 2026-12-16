@@ -103,7 +103,7 @@ export default function ComparePage() {
       />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
-          <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
+          <Link href="/tools" prefetch={false} className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-3">⚖️ Pokémon <span className="text-poke-red italic">Compare</span></h1>
           <p className="text-slate-500 max-w-md mx-auto">Compare the base stats of any two Pokémon side-by-side. Find out who wins each stat!</p>
         </div>

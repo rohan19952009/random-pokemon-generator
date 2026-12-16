@@ -117,61 +117,61 @@ export default function CatchRateCalculatorPage() {
   const probability = calcCatchRate(catchRate, selectedBall.multiplier, hpPercent, STATUS_MULTIPLIERS[status]);
   const shakesNeeded = Math.max(1, Math.ceil(100 / probability));
 
-  const getColor = (p: number) => p >= 80 ? "text-green-500" : p >= 50 ? "text-yellow-500" : p >= 25 ? "text-orange-500" : "text-red-500";
-  const getBg = (p: number) => p >= 80 ? "bg-green-500" : p >= 50 ? "bg-yellow-400" : p >= 25 ? "bg-orange-500" : "bg-red-500";
+  const getColor = (p: number) => p >= 80 ? "text-green-700" : p >= 50 ? "text-amber-700" : p >= 25 ? "text-orange-700" : "text-red-700";
+  const getBg = (p: number) => p >= 80 ? "bg-green-700" : p >= 50 ? "bg-amber-600" : p >= 25 ? "bg-orange-700" : "bg-red-700";
 
   return (
-    <div className="w-full pb-20">
+    <div className="w-full min-h-screen bg-white text-slate-900 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="py-8 md:py-12 bg-[#F8FAFC] border-b border-slate-100">
-        <div className="container mx-auto px-6 text-center">
-          <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
-          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-3">🎯 Catch Rate <span className="text-poke-red italic">Calculator</span></h1>
-          <p className="text-slate-500 max-w-md mx-auto">Find the exact catch probability for any Pokémon with any Poké Ball and status condition.</p>
+        <div className="container mx-auto px-4 sm:px-6 text-center">
+          <Link href="/tools" prefetch={false} className="text-xs text-slate-600 hover:text-red-700 font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
+          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-3">🎯 Catch Rate <span className="text-red-700 italic">Calculator</span></h1>
+          <p className="text-slate-600 max-w-md mx-auto">Find the exact catch probability for any Pokémon with any Poké Ball and status condition.</p>
         </div>
       </section>
 
       <div className="container mx-auto px-4 py-10 max-w-2xl">
         {/* Pokémon search */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 mb-6">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6">
           <h2 className="font-black text-slate-900 mb-3 text-sm uppercase tracking-wider">Search Pokémon</h2>
           <div className="flex gap-2">
-            <input type="text" placeholder="Enter Pokémon name (e.g. pikachu, mewtwo)"
+            <input type="text" aria-label="Search Pokémon name" placeholder="Enter Pokémon name (e.g. pikachu, mewtwo)"
               value={pokemonInput} onChange={e => setPokemonInput(e.target.value)}
               onKeyDown={e => e.key === "Enter" && fetchPokemon()}
-              className="flex-1 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 outline-none focus:border-poke-red"
+              className="flex-1 min-w-0 w-full border border-slate-300 rounded-xl px-3 sm:px-4 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-red-700"
             />
-            <button onClick={fetchPokemon} disabled={loading} className="px-5 py-2.5 bg-poke-red text-white font-black rounded-xl hover:bg-red-600 text-sm disabled:opacity-60">
+            <button onClick={fetchPokemon} disabled={loading} className="px-4 sm:px-5 py-2.5 bg-red-700 text-white font-black rounded-xl hover:bg-red-800 text-sm disabled:opacity-60 shrink-0">
               {loading ? "..." : "Search"}
             </button>
           </div>
-          <div className="mt-2 flex items-center gap-3">
-            <p className="text-xs text-slate-500">Base catch rate: <span className="font-black text-slate-800">{catchRate}/255</span> for <span className="font-black capitalize">{pokemonName}</span></p>
-            {catchRate < 10 && <span className="text-[9px] bg-red-100 text-red-600 font-black px-2 py-0.5 rounded-full uppercase">LEGENDARY - Very Hard!</span>}
-            {catchRate >= 200 && <span className="text-[9px] bg-green-100 text-green-600 font-black px-2 py-0.5 rounded-full uppercase">Common - Easy Catch!</span>}
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <p className="text-xs text-slate-600">Base catch rate: <span className="font-black text-slate-800">{catchRate}/255</span> for <span className="font-black capitalize">{pokemonName}</span></p>
+            {catchRate < 10 && <span className="text-[9px] bg-red-100 text-red-700 font-black px-2 py-0.5 rounded-full uppercase">LEGENDARY - Very Hard!</span>}
+            {catchRate >= 200 && <span className="text-[9px] bg-green-100 text-green-700 font-black px-2 py-0.5 rounded-full uppercase">Common - Easy Catch!</span>}
           </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-4 mb-6">
           {/* HP */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4">
-            <h3 className="font-black text-slate-900 mb-2 text-xs uppercase tracking-wider">❤️ HP Remaining</h3>
-            <input type="range" min={1} max={100} value={hpPercent} onChange={e => setHpPercent(Number(e.target.value))}
-              className="w-full accent-poke-red" />
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 min-w-0">
+            <label htmlFor="catch-hp-range" className="font-black text-slate-900 mb-2 text-xs uppercase tracking-wider block">❤️ HP Remaining</label>
+            <input id="catch-hp-range" type="range" min={1} max={100} value={hpPercent} onChange={e => setHpPercent(Number(e.target.value))}
+              className="w-full accent-red-700" />
             <p className="text-center text-2xl font-black text-slate-800 mt-1">{hpPercent}%</p>
-            <p className="text-[10px] text-center text-slate-400">Lower HP = higher catch chance</p>
+            <p className="text-[10px] text-center text-slate-600">Lower HP = higher catch chance</p>
           </div>
 
           {/* Status */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 min-w-0">
             <h3 className="font-black text-slate-900 mb-2 text-xs uppercase tracking-wider">💤 Status</h3>
             <div className="space-y-1.5">
               {Object.keys(STATUS_MULTIPLIERS).map(s => (
                 <button key={s} onClick={() => setStatus(s)}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-black capitalize transition-colors ${status === s ? "bg-poke-red text-white" : "bg-slate-50 text-slate-600 hover:bg-slate-100"}`}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-black capitalize transition-colors ${status === s ? "bg-red-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
                 >
                   {s === "none" ? "No Status" : s} {STATUS_MULTIPLIERS[s] > 1 ? `(×${STATUS_MULTIPLIERS[s]})` : ""}
                 </button>
@@ -180,16 +180,16 @@ export default function CatchRateCalculatorPage() {
           </div>
 
           {/* Ball selector */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 min-w-0">
             <h3 className="font-black text-slate-900 mb-2 text-xs uppercase tracking-wider">⚾ Poké Ball</h3>
             <div className="space-y-1.5 max-h-48 overflow-y-auto">
               {POKEBALLS.map(ball => (
                 <button key={ball.name} onClick={() => setSelectedBall(ball)}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-black transition-colors flex items-center gap-2 ${selectedBall.name === ball.name ? "bg-poke-red text-white" : "bg-slate-50 text-slate-600 hover:bg-slate-100"}`}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-black transition-colors flex items-center gap-2 ${selectedBall.name === ball.name ? "bg-red-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
                 >
                   <span>{ball.emoji}</span>
                   <span>{ball.name}</span>
-                  {ball.note && <span className="text-[8px] opacity-70 ml-auto">{ball.note}</span>}
+                  {ball.note && <span className={`text-[8px] ml-auto ${selectedBall.name === ball.name ? "text-white/90" : "text-slate-600"}`}>{ball.note}</span>}
                 </button>
               ))}
             </div>
@@ -197,39 +197,39 @@ export default function CatchRateCalculatorPage() {
         </div>
 
         {/* Result */}
-        <div className="bg-white border-2 border-slate-200 rounded-3xl p-8 text-center shadow-lg">
-          <p className="text-xs font-black uppercase tracking-widest text-slate-400 mb-4">Catch Probability</p>
-          <div className={`text-7xl font-black mb-2 ${getColor(probability)}`}>
+        <div className="bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-8 text-center shadow-lg">
+          <p className="text-xs font-black uppercase tracking-widest text-slate-600 mb-4">Catch Probability</p>
+          <div className={`text-5xl sm:text-7xl font-black mb-2 ${getColor(probability)}`}>
             {probability.toFixed(1)}%
           </div>
           <div className="w-full h-4 bg-slate-100 rounded-full overflow-hidden mb-4">
             <div className={`h-full rounded-full transition-all duration-500 ${getBg(probability)}`} style={{width:`${probability}%`}} />
           </div>
-          <div className="grid grid-cols-3 gap-4 text-center">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
             <div>
-              <p className="text-2xl font-black text-slate-800">~{shakesNeeded}</p>
-              <p className="text-[10px] text-slate-400 font-black uppercase">Avg. tries needed</p>
+              <p className="text-xl sm:text-2xl font-black text-slate-800">~{shakesNeeded}</p>
+              <p className="text-[10px] text-slate-600 font-black uppercase">Avg. tries needed</p>
             </div>
             <div>
-              <p className="text-2xl font-black text-slate-800">{selectedBall.emoji}</p>
-              <p className="text-[10px] text-slate-400 font-black uppercase">{selectedBall.name}</p>
+              <p className="text-xl sm:text-2xl font-black text-slate-800">{selectedBall.emoji}</p>
+              <p className="text-[10px] text-slate-600 font-black uppercase">{selectedBall.name}</p>
             </div>
             <div>
-              <p className="text-2xl font-black" style={{color: probability >= 50 ? "#22c55e" : "#ef4444"}}>
+              <p className="text-xl sm:text-2xl font-black" style={{color: probability >= 50 ? "#15803d" : "#b91c1c"}}>
                 {probability >= 100 ? "✅ Sure" : probability >= 80 ? "😊 Easy" : probability >= 50 ? "😐 Fair" : probability >= 25 ? "😰 Hard" : "😱 Rare"}
               </p>
-              <p className="text-[10px] text-slate-400 font-black uppercase">Difficulty</p>
+              <p className="text-[10px] text-slate-600 font-black uppercase">Difficulty</p>
             </div>
           </div>
-          <p className="text-[10px] text-slate-300 mt-4 flex items-center justify-center gap-1">
-            <Info className="w-3 h-3" /> Using simplified Gen 7+ formula. Actual results may vary.
+          <p className="text-[10px] text-slate-600 mt-4 flex items-center justify-center gap-1">
+            <Info className="w-3 h-3 shrink-0" /> Using simplified Gen 7+ formula. Actual results may vary.
           </p>
         </div>
 
         {/* Tips */}
         <div className="mt-6 bg-blue-50 border border-blue-200 rounded-2xl p-5">
-          <h3 className="font-black text-blue-800 mb-3 text-sm">💡 Pro Tips to Maximize Catch Rate</h3>
-          <ul className="space-y-1.5 text-xs text-blue-700 font-medium">
+          <h2 className="font-black text-blue-900 mb-3 text-sm">💡 Pro Tips to Maximize Catch Rate</h2>
+          <ul className="space-y-1.5 text-xs text-blue-800 font-medium">
             <li>• Inflict <strong>Sleep or Freeze</strong> status for a 2.5× catch boost</li>
             <li>• Reduce HP to <strong>1–10%</strong> (red zone) for a massive probability increase</li>
             <li>• Use <strong>Quick Ball</strong> on turn 1 — it has 5× multiplier!</li>

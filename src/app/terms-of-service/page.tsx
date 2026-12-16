@@ -17,7 +17,7 @@ export default function TermsOfService() {
     { name: "Terms of Service", path: "/terms-of-service" },
   ]);
   return (
-    <main className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
+    <div className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="flex items-center gap-3 mb-10">
         <div className="w-10 h-[1px] bg-lab-accent" />
@@ -81,12 +81,12 @@ export default function TermsOfService() {
           </section>
 
           <section className="pt-10 border-t border-lab-border flex justify-center">
-            <Link href="/" className="text-xs font-black uppercase tracking-[0.4em] text-lab-text hover:text-lab-accent transition-colors">
+            <Link href="/" prefetch={false} className="text-xs font-black uppercase tracking-[0.4em] text-lab-text hover:text-lab-accent transition-colors">
               [ RETURN TO GENERATOR ]
             </Link>
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

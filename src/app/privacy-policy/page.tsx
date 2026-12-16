@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
     { name: "Privacy Policy", path: "/privacy-policy" },
   ]);
   return (
-    <main className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
+    <div className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="flex items-center gap-3 mb-10">
         <div className="w-10 h-[1px] bg-lab-accent" />
@@ -82,6 +82,6 @@ export default function PrivacyPolicy() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

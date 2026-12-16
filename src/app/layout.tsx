@@ -21,21 +21,20 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Random Pokemon Generator | Official #1 Pokémon Discovery Tool",
+    default: "Random Pokémon Generator — Gen 1–9 Team & Nuzlocke Picker",
     template: "%s | Random Pokemon Generator",
   },
   description:
-    "Generate random Pokémon across all 9 generations (#0001–#1025), fuse any two species across 1,050,625 combos, calculate IVs & catch rates, and build teams.",
+    "Generate random Pokémon across all 9 generations (#0001–#1025), roll Nuzlocke & balanced teams, check IVs & type weaknesses, and play browser Pokémon games.",
   keywords: [
     "random pokemon generator",
-    "pokemon generator",
-    "nuzlocke pokemon generator",
     "random pokemon picker",
-    "pokemon team builder",
-    "pokemon fusion generator",
+    "random pokemon team generator",
+    "nuzlocke pokemon generator",
     "pokemon stats database",
+    "pokemon type calculator",
   ],
-  authors: [{ name: "Random Pokemon Generator Team" }],
+  authors: [{ name: "Random Pokemon Generator" }],
   creator: "Random Pokemon Generator",
   publisher: "Random Pokemon Generator",
   formatDetection: {
@@ -44,14 +43,11 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://randompokemongenerator.info"),
-  alternates: {
-    canonical: "https://randompokemongenerator.info/",
-  },
   openGraph: {
-    title: "Advanced Random Pokemon Generator",
+    title: "Random Pokémon Generator — Gen 1–9 Team & Nuzlocke Picker",
     description:
-      "The ultimate tool for generating random Pokémon across Gen 1–9. Perfect for Nuzlockes, teambuilding, fusions, and discovery.",
-    url: "https://randompokemongenerator.info",
+      "Roll random Pokémon from Kanto (#1) to Paldea (#1025) by region, elemental type, starter, or legendary filters, and plan balanced teams.",
+    url: "https://randompokemongenerator.info/",
     siteName: "Random Pokemon Generator",
     images: [
       {
@@ -66,8 +62,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Advanced Random Pokemon Generator",
-    description: "The most advanced Random Pokemon Generator covering all 1,025 species.",
+    title: "Random Pokémon Generator — Gen 1–9 Team & Nuzlocke Picker",
+    description:
+      "Free browser Random Pokémon Generator covering all 1,025 Gen 1–9 species, Nuzlocke runs, and Pokédex tools.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -88,35 +85,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Random Pokemon Generator",
-    url: "https://randompokemongenerator.info",
-    logo: "https://randompokemongenerator.info/logo-v2.webp",
-  };
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link
-          rel="preconnect"
-          href="https://sprites.pokemon-fusion-generator.org"
-          crossOrigin="anonymous"
-        />
-        <link rel="dns-prefetch" href="https://sprites.pokemon-fusion-generator.org" />
         <link rel="preconnect" href="https://raw.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://pokeapi.co" />
+        <link rel="dns-prefetch" href="https://sprites.pokemon-fusion-generator.org" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <link
           rel="sitemap"
           type="application/xml"
           href="https://randompokemongenerator.info/sitemap.xml"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className={`${outfit.variable} font-sans antialiased`}>

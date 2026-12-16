@@ -20,14 +20,6 @@ const TYPES = [
   "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"
 ];
 
-const TYPE_COLORS: Record<string, string> = {
-  normal: "#A8A77A", fire: "#EE8130", water: "#6390F0", electric: "#F7D02C",
-  grass: "#7AC74C", ice: "#96D9D6", fighting: "#C22E28", poison: "#A33EA1",
-  ground: "#E2BF65", flying: "#A98FF3", psychic: "#F95587", bug: "#A6B91A",
-  rock: "#B6A136", ghost: "#735797", dragon: "#6F35FC", dark: "#705746",
-  steel: "#B7B7CE", fairy: "#D685AD"
-};
-
 // Defensive Type Chart (Multipliers for damage taken)
 const TYPE_CHART: Record<string, Record<string, number>> = {
   normal: { fighting: 2, ghost: 0 },
@@ -121,19 +113,19 @@ export default function TypeWeaknessPage() {
   };
 
   return (
-    <div className="w-full pb-20">
+    <div className="w-full min-h-screen bg-white text-slate-900 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Hero Section */}
       <section className="py-12 bg-gradient-to-b from-[#F8FAFC] to-white border-b border-slate-100">
-        <div className="container mx-auto px-6 text-center">
-          <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-black uppercase tracking-widest mb-4 inline-block transition-colors">← All Tools</Link>
-          <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-4 tracking-tight">
-            🛡️ Type Weakness <span className="text-poke-red italic">Calculator</span>
+        <div className="container mx-auto px-4 sm:px-6 text-center">
+          <Link href="/tools" prefetch={false} className="text-xs text-slate-600 hover:text-red-700 font-black uppercase tracking-widest mb-4 inline-block transition-colors">← All Tools</Link>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-slate-900 mb-4 tracking-tight">
+            🛡️ Type Weakness <span className="text-red-700 italic">Calculator</span>
           </h1>
-          <p className="text-slate-500 max-w-2xl mx-auto text-lg">
+          <p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
             Instantly analyze any Pokémon&apos;s defensive profile. Find weaknesses, resistances, and immunities for battle success.
           </p>
         </div>
@@ -142,25 +134,26 @@ export default function TypeWeaknessPage() {
       <div className="container mx-auto px-4 py-10 max-w-4xl">
         <div className="grid lg:grid-cols-12 gap-8">
           {/* Left: Input Panel */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-6 min-w-0">
             {/* Search */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-              <h3 className="font-black text-slate-900 mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
-                <Search className="w-4 h-4 text-poke-red" /> Load Pokémon Data
-              </h3>
+            <div className="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm">
+              <h2 className="font-black text-slate-900 mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+                <Search className="w-4 h-4 text-red-700" /> Load Pokémon Data
+              </h2>
               <div className="flex gap-2">
                 <input
                   type="text"
+                  aria-label="Search Pokémon name to load types"
                   placeholder="Enter name (e.g. charizard)"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   onKeyDown={e => e.key === "Enter" && fetchPokemon()}
-                  className="flex-1 border-2 border-slate-100 rounded-2xl px-4 py-3 text-sm font-bold text-slate-700 outline-none focus:border-poke-red transition-all"
+                  className="flex-1 min-w-0 w-full border-2 border-slate-200 rounded-2xl px-3 sm:px-4 py-3 text-sm font-bold text-slate-800 outline-none focus:border-red-700 transition-all"
                 />
                 <button
                   onClick={fetchPokemon}
                   disabled={loading}
-                  className="px-6 py-3 bg-slate-900 text-white font-black rounded-2xl hover:bg-slate-700 transition-all active:scale-95 disabled:opacity-50"
+                  className="px-4 sm:px-6 py-3 bg-slate-900 text-white font-black rounded-2xl hover:bg-slate-700 transition-all active:scale-95 disabled:opacity-50 shrink-0"
                 >
                   {loading ? "..." : "Load"}
                 </button>
@@ -168,32 +161,35 @@ export default function TypeWeaknessPage() {
             </div>
 
             {/* Manual Selection */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+            <div className="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="font-black text-slate-900 text-sm uppercase tracking-wider">Select Types</h3>
-                <button onClick={reset} className="text-[10px] font-black text-slate-300 hover:text-poke-red uppercase tracking-widest">Reset</button>
+                <h2 className="font-black text-slate-900 text-sm uppercase tracking-wider">Select Types</h2>
+                <button onClick={reset} className="text-[10px] font-black text-slate-600 hover:text-red-700 uppercase tracking-widest">Reset</button>
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                {TYPES.map(t => (
-                  <button
-                    key={t}
-                    onClick={() => toggleType(t)}
-                    style={{
-                      backgroundColor: (type1 === t || type2 === t) ? TYPE_COLORS[t] : "white",
-                      borderColor: (type1 === t || type2 === t) ? TYPE_COLORS[t] : "#e2e8f0",
-                      color: (type1 === t || type2 === t) ? "white" : "#64748b"
-                    }}
-                    className={`py-2.5 rounded-xl border-2 text-[10px] font-black uppercase tracking-wider transition-all hover:scale-105 active:scale-95`}
-                  >
-                    {t}
-                  </button>
-                ))}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {TYPES.map(t => {
+                  const selected = type1 === t || type2 === t;
+                  return (
+                    <button
+                      key={t}
+                      onClick={() => toggleType(t)}
+                      aria-pressed={selected}
+                      className={`py-2.5 px-2 rounded-xl border-2 text-[10px] font-black uppercase tracking-wider transition-all hover:scale-105 active:scale-95 ${
+                        selected
+                          ? `bg-type-${t} border-slate-900 text-white shadow-sm`
+                          : "bg-white border-slate-200 text-slate-700 hover:border-slate-400"
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Active Profile */}
             <div className="bg-slate-900 rounded-3xl p-6 text-white text-center">
-              <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Defensive Profile</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-slate-300 mb-3">Defensive Profile</p>
               {pokemonInfo && (
                 <div className="mb-4">
                   <Image
@@ -203,44 +199,44 @@ export default function TypeWeaknessPage() {
                   <h2 className="text-xl font-black capitalize mt-2">{pokemonInfo.name}</h2>
                 </div>
               )}
-              <div className="flex gap-2 justify-center">
-                <div className="px-4 py-2 rounded-xl text-xs font-black uppercase" style={{ backgroundColor: TYPE_COLORS[type1] }}>{type1}</div>
-                {type2 && <div className="px-4 py-2 rounded-xl text-xs font-black uppercase" style={{ backgroundColor: TYPE_COLORS[type2] }}>{type2}</div>}
+              <div className="flex flex-wrap gap-2 justify-center">
+                <div className={`px-4 py-2 rounded-xl text-xs font-black uppercase text-white bg-type-${type1}`}>{type1}</div>
+                {type2 && <div className={`px-4 py-2 rounded-xl text-xs font-black uppercase text-white bg-type-${type2}`}>{type2}</div>}
               </div>
             </div>
           </div>
 
           {/* Right: Results Panel */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 min-w-0">
             {/* Summary Cards */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-red-50 border border-red-100 rounded-3xl p-5 text-center">
-                <ShieldAlert className="w-6 h-6 text-red-500 mx-auto mb-2" />
-                <p className="text-2xl font-black text-red-600">{ (sortedByMult[4]?.length || 0) + (sortedByMult[2]?.length || 0) }</p>
-                <p className="text-[10px] font-black uppercase text-red-400 tracking-wider">Weaknesses</p>
+              <div className="bg-red-50 border border-red-200 rounded-3xl p-4 sm:p-5 text-center">
+                <ShieldAlert className="w-6 h-6 text-red-700 mx-auto mb-2" />
+                <p className="text-2xl font-black text-red-700">{ (sortedByMult[4]?.length || 0) + (sortedByMult[2]?.length || 0) }</p>
+                <p className="text-[10px] font-black uppercase text-red-700 tracking-wider">Weaknesses</p>
               </div>
-              <div className="bg-green-50 border border-green-100 rounded-3xl p-5 text-center">
-                <ShieldCheck className="w-6 h-6 text-green-500 mx-auto mb-2" />
-                <p className="text-2xl font-black text-green-600">{ (sortedByMult[0.5]?.length || 0) + (sortedByMult[0.25]?.length || 0) + (sortedByMult[0]?.length || 0) }</p>
-                <p className="text-[10px] font-black uppercase text-green-400 tracking-wider">Resistances</p>
+              <div className="bg-green-50 border border-green-200 rounded-3xl p-4 sm:p-5 text-center">
+                <ShieldCheck className="w-6 h-6 text-green-700 mx-auto mb-2" />
+                <p className="text-2xl font-black text-green-700">{ (sortedByMult[0.5]?.length || 0) + (sortedByMult[0.25]?.length || 0) + (sortedByMult[0]?.length || 0) }</p>
+                <p className="text-[10px] font-black uppercase text-green-700 tracking-wider">Resistances</p>
               </div>
             </div>
 
             {/* Detailed Breakdown */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-md">
-              <h3 className="font-black text-slate-900 mb-6 text-sm uppercase tracking-wider flex items-center gap-2">
-                <Info className="w-4 h-4 text-blue-500" /> Type Multipliers
-              </h3>
+            <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-md">
+              <h2 className="font-black text-slate-900 mb-6 text-sm uppercase tracking-wider flex items-center gap-2">
+                <Info className="w-4 h-4 text-blue-700" /> Type Multipliers
+              </h2>
 
               <div className="space-y-6">
                 {/* 4x Weak */}
                 {sortedByMult[4] && (
                   <div>
-                    <p className="text-[10px] font-black text-red-500 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                      <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" /> 4× Ultra Weak
+                    <p className="text-[10px] font-black text-red-700 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                      <span className="w-2 h-2 bg-red-700 rounded-full animate-pulse" /> 4× Ultra Weak
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {sortedByMult[4].map(t => <span key={t} className="px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase" style={{ backgroundColor: TYPE_COLORS[t] }}>{t}</span>)}
+                      {sortedByMult[4].map(t => <span key={t} className={`px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase bg-type-${t}`}>{t}</span>)}
                     </div>
                   </div>
                 )}
@@ -248,27 +244,27 @@ export default function TypeWeaknessPage() {
                 {/* 2x Weak */}
                 {sortedByMult[2] && (
                   <div>
-                    <p className="text-[10px] font-black text-orange-500 uppercase tracking-widest mb-2">2× Weakness</p>
+                    <p className="text-[10px] font-black text-orange-700 uppercase tracking-widest mb-2">2× Weakness</p>
                     <div className="flex flex-wrap gap-2">
-                      {sortedByMult[2].map(t => <span key={t} className="px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase" style={{ backgroundColor: TYPE_COLORS[t] }}>{t}</span>)}
+                      {sortedByMult[2].map(t => <span key={t} className={`px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase bg-type-${t}`}>{t}</span>)}
                     </div>
                   </div>
                 )}
 
                 {/* Neutral */}
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">1× Neutral Damage</p>
-                  <div className="flex flex-wrap gap-1.5 opacity-60">
-                    {sortedByMult[1]?.map(t => <span key={t} className="px-2 py-1 rounded-md text-white text-[9px] font-black uppercase" style={{ backgroundColor: TYPE_COLORS[t] }}>{t}</span>)}
+                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-2">1× Neutral Damage</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {sortedByMult[1]?.map(t => <span key={t} className={`px-2 py-1 rounded-md text-white text-[9px] font-black uppercase bg-type-${t}`}>{t}</span>)}
                   </div>
                 </div>
 
                 {/* 0.5x Resistant */}
                 {sortedByMult[0.5] && (
                   <div>
-                    <p className="text-[10px] font-black text-green-500 uppercase tracking-widest mb-2">0.5× Resistant</p>
+                    <p className="text-[10px] font-black text-green-700 uppercase tracking-widest mb-2">0.5× Resistant</p>
                     <div className="flex flex-wrap gap-2">
-                      {sortedByMult[0.5].map(t => <span key={t} className="px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase" style={{ backgroundColor: TYPE_COLORS[t] }}>{t}</span>)}
+                      {sortedByMult[0.5].map(t => <span key={t} className={`px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase bg-type-${t}`}>{t}</span>)}
                     </div>
                   </div>
                 )}
@@ -276,11 +272,11 @@ export default function TypeWeaknessPage() {
                 {/* 0.25x Resistant */}
                 {sortedByMult[0.25] && (
                   <div>
-                    <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                       <span className="w-2 h-2 bg-emerald-500 rounded-full" /> 0.25× Super Resistant
+                    <p className="text-[10px] font-black text-emerald-700 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                       <span className="w-2 h-2 bg-emerald-700 rounded-full" /> 0.25× Super Resistant
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {sortedByMult[0.25].map(t => <span key={t} className="px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase" style={{ backgroundColor: TYPE_COLORS[t] }}>{t}</span>)}
+                      {sortedByMult[0.25].map(t => <span key={t} className={`px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase bg-type-${t}`}>{t}</span>)}
                     </div>
                   </div>
                 )}
@@ -288,9 +284,9 @@ export default function TypeWeaknessPage() {
                 {/* 0x Immune */}
                 {sortedByMult[0] && (
                   <div>
-                    <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2">0× Immune</p>
+                    <p className="text-[10px] font-black text-blue-700 uppercase tracking-widest mb-2">0× Immune</p>
                     <div className="flex flex-wrap gap-2">
-                      {sortedByMult[0].map(t => <span key={t} className="px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase" style={{ backgroundColor: TYPE_COLORS[t] }}>{t}</span>)}
+                      {sortedByMult[0].map(t => <span key={t} className={`px-3 py-1.5 rounded-lg text-white text-[10px] font-black uppercase bg-type-${t}`}>{t}</span>)}
                     </div>
                   </div>
                 )}
@@ -301,15 +297,15 @@ export default function TypeWeaknessPage() {
 
         {/* SEO Content Section */}
         <div className="mt-16 prose prose-slate max-w-none">
-          <h2 className="text-3xl font-black text-slate-900 mb-6 underline decoration-poke-red decoration-4 transition-all hover:decoration-slate-900">How to Use the Pokémon Type Calculator</h2>
-          <div className="grid md:grid-cols-2 gap-10 text-slate-600 leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-6 underline decoration-red-700 decoration-4 transition-all hover:decoration-slate-900">How to Use the Pokémon Type Calculator</h2>
+          <div className="grid md:grid-cols-2 gap-10 text-slate-700 leading-relaxed">
             <div>
               <p className="mb-4">Our Pokémon Type Weakness Calculator is built for competitive trainers and casual players alike. To find any Pokémon&apos;s weaknesses, simply type its name in the search bar or manually select up to two types from the grid.</p>
               <p>Knowing your immunities (0× damage) is the key to safe switching in battles. For example, a <strong>Ground</strong> type is completely immune to <strong>Electric</strong> attacks, giving you a free turn to set up or attack.</p>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <h4 className="font-black text-slate-900 mb-3 uppercase tracking-wider text-xs">💡 Pro Tip for Trainers</h4>
-              <p className="text-sm italic">&ldquo;Always be wary of 4× weaknesses! Pokémon like Charizard (Fire/Flying) take quadruple damage from Rock moves like Stealth Rock. Use our <strong>Catch Rate Calculator</strong> to secure these heavy hitters during your journey.&rdquo;</p>
+              <h3 className="font-black text-slate-900 mb-3 uppercase tracking-wider text-xs">💡 Pro Tip for Trainers</h3>
+              <p className="text-sm italic text-slate-700">&ldquo;Always be wary of 4× weaknesses! Pokémon like Charizard (Fire/Flying) take quadruple damage from Rock moves like Stealth Rock. Use our <strong>Catch Rate Calculator</strong> to secure these heavy hitters during your journey.&rdquo;</p>
             </div>
           </div>
         </div>

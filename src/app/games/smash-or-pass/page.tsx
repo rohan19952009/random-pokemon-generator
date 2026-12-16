@@ -85,7 +85,7 @@ export default function SmashOrPassPage() {
       />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
-          <Link href="/games" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
+          <Link href="/games" prefetch={false} className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">🔥 Smash <span className="text-poke-red italic">or Pass</span></h1>
           <p className="text-slate-500 max-w-md mx-auto">Would you add this Pokémon to your team? Smash (yes) or Pass (no)! Use arrow keys too.</p>
         </div>

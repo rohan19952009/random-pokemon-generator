@@ -5,7 +5,6 @@ import { Swords, RefreshCw, Shield, Zap, Activity, Monitor, Cpu, Download, Termi
 import Image from "next/image";
 import Link from "next/link";
 import { useLab } from "@/context/LabContext";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface MiniPokemon {
   id: number;
@@ -81,7 +80,7 @@ export default function TeamPlannerPage() {
       
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">
-            <Link href="/tools" className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-lab-text-muted hover:text-lab-accent transition-colors mb-8">
+            <Link href="/tools" prefetch={false} className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-lab-text-muted hover:text-lab-accent transition-colors mb-8">
               <Terminal className="w-3 h-3 group-hover:-translate-x-1 transition-transform" />
               Return to Manifest
             </Link>
@@ -126,49 +125,33 @@ export default function TeamPlannerPage() {
           )}
         </div>
 
-        <AnimatePresence mode="wait">
+        <div>
           {team.length === 0 && !loading && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center py-32 glass-card border-dashed border-white/10"
-            >
+            <div className="text-center py-32 glass-card border-dashed border-white/10 transition-opacity duration-200">
               <Swords className="w-20 h-20 mx-auto mb-6 text-lab-accent/20" />
               <p className="font-black text-xl text-lab-text-muted uppercase tracking-widest italic">Awaiting Module Initialization</p>
-            </motion.div>
+            </div>
           )}
 
           {(loading || analyzing) && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="grid grid-cols-2 lg:grid-cols-3 gap-6 mb-16"
-            >
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
               {Array.from({length: 6}).map((_, i) => (
                 <div key={i} className="glass-card animate-pulse h-56 flex flex-col items-center justify-center gap-4">
                   <div className="w-24 h-24 rounded-full bg-white/5" />
                   <div className="w-20 h-3 bg-white/5 rounded-full" />
                 </div>
               ))}
-            </motion.div>
+            </div>
           )}
 
           {team.length === 6 && !loading && !analyzing && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-12"
-            >
+            <div className="space-y-12">
               {/* Team Grid */}
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
                 {team.map((p, i) => (
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.1 }}
+                  <div 
                     key={p.id} 
-                    className="group glass-card glass-card-hover p-6 flex flex-col items-center text-center relative overflow-hidden"
+                    className="group glass-card glass-card-hover p-6 flex flex-col items-center text-center relative overflow-hidden transition-transform duration-200"
                   >
                     <div className="absolute top-2 right-4 text-[10px] font-mono text-white/5">0{i+1}</div>
                     <div className="relative w-32 h-32 mb-4 group-hover:scale-110 transition-transform duration-500">
@@ -188,7 +171,7 @@ export default function TeamPlannerPage() {
                         </span>
                       ))}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -226,9 +209,9 @@ export default function TeamPlannerPage() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
+        </div>
       </div>
     </div>
   );

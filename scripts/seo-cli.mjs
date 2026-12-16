@@ -68,10 +68,14 @@ function checkMetadataAndCanonical(pages) {
     const robots =
       (html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i) || [])[1] || "";
     const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+    const mainCount = (html.match(/<main[\s>]/gi) || []).length;
 
     if (!title) errors.push(`${page.route}: missing <title>`);
     if (title.includes("Random Pokemon Generator | Random Pokemon Generator")) {
       errors.push(`${page.route}: double-branded title "${title}"`);
+    }
+    if (title.includes("Official #1") || title.includes("Official Pokémon")) {
+      errors.push(`${page.route}: misleading superlative/trademark claim in title "${title}"`);
     }
     if (title.length > 85) errors.push(`${page.route}: title too long (${title.length})`);
 
@@ -80,15 +84,27 @@ function checkMetadataAndCanonical(pages) {
       errors.push(`${page.route}: description length ${desc.length} out of [75..175]`);
     }
 
-    const expected = page.route === "/" ? ORIGIN : `${ORIGIN}${page.route}`;
-    if (canon !== expected && !(page.route === "/" && canon === `${ORIGIN}/`)) {
+    const expected = page.route === "/" ? `${ORIGIN}/` : `${ORIGIN}${page.route}`;
+    if (canon !== expected && !(page.route === "/" && canon === ORIGIN)) {
       errors.push(`${page.route}: canonical mismatch got="${canon}" expected="${expected}"`);
+    }
+    if (page.route !== "/" && (canon === ORIGIN || canon === `${ORIGIN}/`)) {
+      errors.push(`${page.route}: child page inherited homepage canonical`);
     }
     if (robots.includes("noindex")) {
       errors.push(`${page.route}: unexpected noindex directive in production build`);
     }
     if (h1Count !== 1) {
       errors.push(`${page.route}: expected exactly 1 <h1>, found ${h1Count}`);
+    }
+    if (mainCount !== 1) {
+      errors.push(`${page.route}: expected exactly 1 <main> landmark, found ${mainCount}`);
+    }
+    if (/\?head=/.test(html)) {
+      errors.push(`${page.route}: found parameterized ?head= crawl link in static HTML`);
+    }
+    if (/(file|globe|next|vercel|window)\.svg|temp-random-pokemon-generator\.webp/.test(html)) {
+      errors.push(`${page.route}: found deleted leftover starter asset reference`);
     }
 
     const badGrammar = html.match(
@@ -127,7 +143,11 @@ function checkSchemas(pages) {
     for (const m of blocks) {
       try {
         const parsed = JSON.parse(m[1]);
-        const items = Array.isArray(parsed) ? parsed : [parsed];
+        const items = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed["@graph"])
+            ? parsed["@graph"]
+            : [parsed];
         for (const item of items) {
           if (!item["@type"]) errors.push(`${page.route}: JSON-LD missing @type`);
           if (item["@type"] === "AggregateRating") {
@@ -213,37 +233,25 @@ function checkSitemaps(pages) {
     pages.map((p) => (p.route === "/" ? `${ORIGIN}/` : `${ORIGIN}${p.route}`))
   );
   const errors = [];
-  const indexPath = path.join(PUBLIC_DIR, "sitemap.xml");
-  if (!fs.existsSync(indexPath)) return { errors: ["public/sitemap.xml missing"], urlCount: 0 };
+  const smPath = path.join(PUBLIC_DIR, "sitemap.xml");
+  if (!fs.existsSync(smPath)) return { errors: ["public/sitemap.xml missing"], urlCount: 0, childCount: 0 };
 
-  const indexXml = fs.readFileSync(indexPath, "utf8");
-  const childLocs = [...indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (childLocs.length === 0) errors.push("sitemap.xml contains 0 child sitemaps");
+  const xml = fs.readFileSync(smPath, "utf8");
+  if (Buffer.byteLength(xml, "utf8") > 50 * 1024 * 1024) errors.push("sitemap.xml exceeds 50MB limit");
+  if (/<priority>|<changefreq>/.test(xml)) errors.push("sitemap.xml contains deprecated <priority> or <changefreq> tags");
+
+  const locs = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locs.length === 0) errors.push("sitemap.xml contains 0 URLs");
+  if (locs.length > 50000) errors.push("sitemap.xml exceeds 50,000 URL limit");
 
   const seenUrls = new Set();
-  for (const childUrl of childLocs) {
-    const relPath = childUrl.replace(ORIGIN, "").replace(/^\//, "");
-    const localFile = path.join(PUBLIC_DIR, relPath);
-    if (!fs.existsSync(localFile)) {
-      errors.push(`Child sitemap missing on disk: ${relPath}`);
-      continue;
-    }
-    const xml = fs.readFileSync(localFile, "utf8");
-    const bytes = Buffer.byteLength(xml, "utf8");
-    if (bytes > 50 * 1024 * 1024) errors.push(`${relPath}: exceeds 50MB limit`);
-    const locs = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    if (locs.length > 50000) errors.push(`${relPath}: exceeds 50,000 URLs`);
-
-    for (const loc of locs) {
-      if (!loc.startsWith(`${ORIGIN}/`)) errors.push(`${relPath}: invalid host in loc ${loc}`);
-      if (!validUrls.has(loc)) errors.push(`${relPath}: URL not found in built HTML ${loc}`);
-      if (!relPath.endsWith("images.xml")) {
-        if (seenUrls.has(loc)) errors.push(`Duplicate URL across sitemaps: ${loc}`);
-        seenUrls.add(loc);
-      }
-    }
+  for (const loc of locs) {
+    if (!loc.startsWith(`${ORIGIN}/`)) errors.push(`sitemap.xml: invalid host in loc ${loc}`);
+    if (!validUrls.has(loc)) errors.push(`sitemap.xml: URL not found in built HTML ${loc}`);
+    if (seenUrls.has(loc)) errors.push(`Duplicate URL in sitemap.xml: ${loc}`);
+    seenUrls.add(loc);
   }
-  return { errors, urlCount: seenUrls.size, childCount: childLocs.length };
+  return { errors, urlCount: seenUrls.size, childCount: 1 };
 }
 
 function checkDataAndRegressionTests() {
@@ -301,6 +309,10 @@ function checkDataAndRegressionTests() {
     "/how-it-works",
     "/credits",
     "/contact",
+    "/nuzlocke-generator",
+    "/legendary-pokemon-generator",
+    "/starter-pokemon-generator",
+    "/shiny-pokemon-generator",
   ];
   for (const r of requiredRoutes) {
     const fp = path.join(OUT_DIR, `${r.slice(1)}.html`);

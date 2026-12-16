@@ -17,11 +17,11 @@ export default function About() {
     { name: "About", path: "/about" },
   ]);
   return (
-    <main className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
+    <div className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="flex items-center gap-3 mb-10">
         <div className="w-10 h-[1px] bg-lab-accent" />
-        <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic">About <span className="text-lab-accent text-glow">Our Mission</span></h1>
+        <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic">About <span className="text-lab-accent text-glow">Pokédex Lab</span></h1>
       </div>
 
       <div className="space-y-16">
@@ -30,7 +30,7 @@ export default function About() {
             <Info className="w-24 h-24" />
           </div>
           <p className="text-xl text-lab-text font-medium leading-relaxed italic border-l-2 border-lab-accent/30 pl-8">
-            &ldquo;Welcome to the world&apos;s most advanced and fastest Random Pokemon Generator. Our goal is to provide accurate and high-quality Pokémon data for every fan and player.&rdquo;
+            &ldquo;Random Pokemon Generator is a fast, client-side utility built to deliver verifiable Gen 1–9 Pokédex data, team rolling tools, and calculators for every trainer and challenge runner.&rdquo;
           </p>
         </section>
         
@@ -51,7 +51,7 @@ export default function About() {
               Technical Excellence
             </h2>
             <p className="text-lab-text-muted leading-relaxed">
-              As long-time fans of the franchise, we found existing generators to be slow or outdated. We utilized Next.js and the official Pokémon database (PokéAPI) to build a platform that isn&apos;t just a utility, but a premium hub for the modern era.
+              Built with Next.js static generation and PokéAPI v2 datasets, this platform keeps teams, saved picks, and calculations fast directly in your browser without mandatory sign-ups.
             </p>
           </section>
 
@@ -72,13 +72,13 @@ export default function About() {
             </h2>
             <p className="text-lab-text-muted leading-relaxed">
               We continually refine our tools based on trainer feedback. Review our{" "}
-              <Link href="/how-it-works" className="text-lab-accent underline hover:text-lab-text">fusion formula methodology</Link>,{" "}
-              <Link href="/credits" className="text-lab-accent underline hover:text-lab-text">sprite credits &amp; fan-site disclosure</Link>, or reach us via our{" "}
-              <Link href="/contact" className="text-lab-accent underline hover:text-lab-text">contact page</Link>.
+              <Link href="/how-it-works" prefetch={false} className="text-lab-accent underline hover:text-lab-text">fusion formula methodology</Link>,{" "}
+              <Link href="/credits" prefetch={false} className="text-lab-accent underline hover:text-lab-text">sprite credits &amp; fan-site disclosure</Link>, or reach us via our{" "}
+              <Link href="/contact" prefetch={false} className="text-lab-accent underline hover:text-lab-text">contact page</Link>.
             </p>
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

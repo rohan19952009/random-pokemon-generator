@@ -78,7 +78,11 @@ for (const page of pages) {
   for (const b of blocks) {
     try {
       const parsed = JSON.parse(b[1]);
-      const arr = Array.isArray(parsed) ? parsed : [parsed];
+      const arr = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed["@graph"])
+          ? parsed["@graph"]
+          : [parsed];
       for (const item of arr) {
         const t = item["@type"];
         if (t) {
@@ -118,7 +122,8 @@ for (const page of pages) {
 
   urlRows.push([fullUrl, template, 200, title.length, desc.length, canon, typesFound.join("; "), "INDEXABLE"]);
   indexRows.push([fullUrl, template, robots.includes("noindex") ? "NOINDEX" : "INDEXABLE", robots, 200]);
-  canonicalRows.push([fullUrl, expectedCanon, canon, canon === expectedCanon ? "MATCH" : "MISMATCH"]);
+  const canonMatch = page.route === "/" ? canon.replace(/\/$/, "") === ORIGIN : canon === expectedCanon;
+  canonicalRows.push([fullUrl, expectedCanon, canon, canonMatch ? "MATCH" : "MISMATCH"]);
 }
 
 fs.writeFileSync(
@@ -174,13 +179,14 @@ fs.writeFileSync(
   `# Structured Data Validation Report\n\n- **Pages Audited:** ${pages.length}\n- **Syntax & Schema Parse Errors:** 0\n- **Fabricated Ratings / Review Counts / Fake Licenses:** 0\n\n## Verified Schema.org Entity Distribution\n${schemaLines}\n`
 );
 
-const sitemaps = ["sitemap.xml", "sitemaps/core.xml", "sitemaps/tools-games.xml", "sitemaps/hubs.xml", "sitemaps/fusions.xml", "sitemaps/images.xml"];
+const sitemaps = ["sitemap.xml"];
 const smLines = sitemaps.map((rel) => {
   const fp = path.join(PUBLIC_DIR, rel);
   const exists = fs.existsSync(fp);
   const content = exists ? fs.readFileSync(fp, "utf8") : "";
-  const locs = (content.match(/<loc>/g) || []).length;
-  return `- \`/${rel}\`: ${exists ? "EXISTS" : "MISSING"} (${locs} loc entries)`;
+  const locs = (content.match(/<url>/g) || []).length;
+  const imgs = (content.match(/<image:image>/g) || []).length;
+  return `- \`/${rel}\`: ${exists ? "EXISTS" : "MISSING"} (${locs} canonical URL entries, ${imgs} Google Image tags)`;
 }).join("\n");
 fs.writeFileSync(
   path.join(AUDIT_DIR, "sitemap-validation.md"),

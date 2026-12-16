@@ -87,7 +87,7 @@ export default async function FusionDetailPage({
   const reverseCurated = !isSelfFusion ? getPilotPairBySlugs(pair.bodySlug, pair.headSlug) : undefined;
   const reverseHref = reverseCurated
     ? reverseCurated.route
-    : `/tools/fusion-generator?head=${body.id}&body=${head.id}`;
+    : `/tools/fusion-generator#head=${body.id}&body=${head.id}`;
 
   const isCustomVault = hasOfficialIfFusion(head, body) && Boolean(head.ifId && body.ifId);
   const primaryImage = isCustomVault
@@ -249,7 +249,7 @@ export default async function FusionDetailPage({
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href={`/tools/fusion-generator?head=${head.id}&body=${body.id}`}
+                  href={`/tools/fusion-generator#head=${head.id}&body=${body.id}`}
                   prefetch={false}
                   className="lab-button lab-button-primary text-xs uppercase tracking-wider"
                 >

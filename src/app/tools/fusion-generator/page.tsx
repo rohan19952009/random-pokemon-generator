@@ -830,12 +830,14 @@ export default function FusionGeneratorPage() {
     []
   );
 
-  // Hydrate URL query params (?head=&body=&core=) & localStorage history after mount
+  // Hydrate URL params (#head=&body=&core= or ?head=&body=&core=) & localStorage history after mount
   useEffect(() => {
     let active = true;
-    queueMicrotask(() => {
+    const applyParams = () => {
       if (!active) return;
-      const params = new URLSearchParams(window.location.search);
+      const hashStr = window.location.hash.replace(/^#/, "");
+      const searchStr = window.location.search.replace(/^\?/, "");
+      const params = new URLSearchParams(hashStr || searchStr);
       const qHead = Number(params.get("head"));
       const qBody = Number(params.get("body"));
       const qCore = Number(params.get("core"));
@@ -865,7 +867,9 @@ export default function FusionGeneratorPage() {
           invertPalette,
         });
       }
-
+    };
+    queueMicrotask(() => {
+      applyParams();
       try {
         const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
         if (raw) {
@@ -885,8 +889,10 @@ export default function FusionGeneratorPage() {
         // Ignore malformed local history
       }
     });
+    window.addEventListener("hashchange", applyParams);
     return () => {
       active = false;
+      window.removeEventListener("hashchange", applyParams);
     };
   }, []);
 

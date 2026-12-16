@@ -1,19 +1,29 @@
 # Final SEO Engineering Implementation Report — https://randompokemongenerator.info
 
-- **Completion Date:** 2026-12-16
-- **Live Deployment:** `https://randompokemongenerator.info/` (`5ca68450.pokemon-generator-hub.pages.dev`)
-- **Checkpoint Tag:** `pre-intl-seo-audit-2026-12-16`
+- **Date:** 2026-12-16
+- **Branch / Checkpoint Tag:** `seo/intl-architecture-v2` (tagged from `pre-intl-v2-2026-12-16` @ `137d35a`)
+- **Release Gate Status:** **AWAITING OWNER APPROVAL** (Phases 1–8 completed and verified locally on branch; `main` untouched and no unapproved production deploy executed)
 
-## Key Accomplishments
-1. **Resolved Critical Technical & Indexing Bugs:** Fixed broken homepage canonical inheritance on `/tools/type-weakness`, eliminated double-branded `<title>` tags across `/tools`, `/games`, `/about`, `/privacy-policy`, `/terms-of-service`, trimmed overlong titles/descriptions across all 48 baseline URLs, updated `Who's That Pokémon?` from `898` to all `1,025` species, and added structured JSON-LD + accessible labels where missing.
-2. **Engineered Quality-Controlled Programmatic Architecture (`119` Indexable URLs, `0` Orphans):**
-   - Added `/pokemon` (all 1,025 Gen 1–9 Pokémon directory grouped by era).
-   - Launched `24` pilot `/pokemon/[slug]/fusions` parent strategy hubs with Base Stats, Head/Body mechanics, Highest BST & Fastest partner links.
-   - Launched `43` curated directional `/fusion/[head]/[body]` detail pages preserving directional identity (`pikachu/charizard` vs `charizard/pikachu`, `umbreon/espeon` vs `espeon/umbreon`), static IF Vault / official artwork `<img>` previews, `ImageObject` schema, grammar-safe `a/an` phrasing, and side-by-side reverse comparisons.
-   - Launched Trust & Documentation routes: `/how-it-works`, `/credits`, and `/contact`.
-3. **Upgraded Modular XML & Image Sitemaps + Automated CI Gates:** Split flat `sitemap.xml` into `sitemap.xml` index + `core.xml`, `tools-games.xml`, `hubs.xml`, `fusions.xml`, and `images.xml` (`xmlns:image`), added 10 `npm run seo:*` CLI validation commands + `.github/workflows/seo-ci.yml`.
-4. **Improved Mobile Speed & CWV:** Cut `/tools/fusion-generator` Mobile TBT by **81.6%** (`11,570ms → 2,130ms`) and Speed Index from `10.9s → 3.1s` via lazy Canvas import and viewport batch deferral.
+## Completion Levels
+- **Level 1 (Code Fixed & Locally Verified):** **COMPLETE** — all TypeScript, ESLint, data/formula unit tests, Next.js static export (`126/126` routes / `123` canonical URLs), SEO CLI gate (`0` issues), Playwright + WCAG 2.2 AA axe-core (`0` violations across `23` routes and `320px–1440px` viewports), and `seo-audit` reports passed after final edits.
+- **Level 2 (Live Production Verified):** Baseline live measurements verified on prior deployment (`5ca68450`); re-verification of `seo/intl-architecture-v2` on `https://randompokemongenerator.info/` is queued immediately after owner approves deployment.
+- **Level 3 (Google Verified):** Search Console / GA4 API credentials are unconfigured (`unavailable` in workspace); submit unified `https://randompokemongenerator.info/sitemap.xml` in GSC after deploy to initiate Google recrawl and inspect indexing.
 
-## Remaining Non-Blocking Notes & Blockers
-- **GSC / GA4 Private Reporting APIs:** Credentials are not present in workspace; Search Console indexation confirmation (`Level 3`) requires submitting `https://randompokemongenerator.info/sitemap.xml` inside your Google Search Console account.
-- **Minor Client-Side Link Prefetch Notice:** Next.js `<Link href="/tools">` without `prefetch={false}` on `/tools/type-weakness` requested an optional static `.txt?_rsc` payload returning 404 in browser background prefetch without affecting page navigation or initial HTML.
+## Key Engineering Improvements Completed
+1. **Canonical, Title, Semantic & Hype Fixes:**
+   - Removed root `alternates.canonical` from `src/app/layout.tsx` and moved explicit canonical metadata + unified `@graph` JSON-LD (`Organization` + `WebSite` + `WebApplication`) to `src/app/page.tsx`.
+   - Removed `"Official #1"`, `"world's most advanced"`, and double-branded `| Random Pokemon Generator` title suffixes across core/tool/trust templates.
+   - Eliminated duplicate nested `<main>` landmarks across `about`, `privacy-policy`, `terms-of-service`, `how-it-works`, `credits`, and `contact`; wrapped `AdSenseBuffer` in `<aside>`.
+2. **Portfolio Positioning & Tier-2 Preset Hubs (`4` New Indexable Preset Hubs -> `123` Total Canonical URLs):**
+   - Built `src/components/PresetRollerClient.tsx` and launched `/nuzlocke-generator`, `/starter-pokemon-generator`, `/legendary-pokemon-generator`, and `/shiny-pokemon-generator`, integrated into `seo-registry.ts`, homepage Challenge Run cards, `GlobalHeader`, and `GlobalFooter`.
+   - Added `CollectionPage` + `BreadcrumbList` JSON-LD on `/tools`.
+3. **Eliminated Query Crawl Traps (`?head=&body=`) & Static Asset Prefetch 404s:**
+   - Converted `/types/[type]`, `/generations/[slug]`, `/generations`, `/pokemon`, `/pokemon/[slug]/fusions`, `/fusion/[head]/[body]`, and `ScopedGeneratorWidget` cards from `?head=&body=` query links to `#head=&body=` hash deep links (supported alongside `?head=` backward compatibility inside `/tools/fusion-generator`).
+   - Added `prefetch={false}` on remaining `<Link>` components (`not-found.tsx`, `about`, `games`, `terms-of-service`), eliminating all Next.js static `_rsc` prefetch 404 console errors.
+   - Removed unused starter SVGs/temp image from `/public/` (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`, `temp-random-pokemon-generator.webp`).
+4. **Unified Sitemap, Git-Driven `lastmod`, Preview Noindex & Edge Security:**
+   - Refactored `scripts/generate-seo-assets.mjs` to output one canonical `public/sitemap.xml` (`123` URLs, `<image:image>` tags, Git commit `lastmod` dates, zero `<priority>`/`<changefreq>`) and removed redundant `sitemap_index.xml` and `/sitemaps/*`.
+   - Added `functions/_middleware.ts` to emit `X-Robots-Tag: noindex, nofollow` on `*.pages.dev` and `preview.*` hosts; updated `public/_headers` with `Content-Type` rules and AdSense-compatible `Content-Security-Policy-Report-Only`.
+5. **Bundle Weight Reduction & Full WCAG 2.2 AA Accessibility Remediation:**
+   - Removed `framer-motion` from `/tools/team-planner` and uninstalled the dependency.
+   - Fixed root backgrounds, type/stat/clue contrast ratios (`>= 4.5:1`), `<label>`/`aria-label` associations, and `320px/375px` responsive grids across `/tools/type-weakness`, `/tools/iv-calculator`, `/tools/catch-rate`, `/tools/shiny-odds`, `/games/whos-that-pokemon`, and `/games/pokemon-wordle`.
