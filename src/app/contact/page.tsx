@@ -18,7 +18,7 @@ export default function ContactPage() {
   ]);
 
   return (
-    <main className="container mx-auto px-4 md:px-8 py-16 md:py-24 max-w-4xl min-h-[80vh]">
+    <div className="container mx-auto px-4 md:px-8 py-16 md:py-24 max-w-4xl min-h-[80vh]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -80,6 +80,6 @@ export default function ContactPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

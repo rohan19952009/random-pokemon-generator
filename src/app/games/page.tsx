@@ -53,7 +53,7 @@ export default function GamesPage() {
       <div className="container mx-auto px-4 md:px-8 max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {games.map((g) => (
-            <Link key={g.href} href={g.href} className="group glass-card glass-card-hover p-8 flex flex-col h-full active:scale-95 transition-all">
+            <Link key={g.href} href={g.href} prefetch={false} className="group glass-card glass-card-hover p-8 flex flex-col h-full active:scale-95 transition-all">
               <div className="flex justify-between items-start mb-6">
                 <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-4xl group-hover:scale-110 group-hover:bg-lab-accent/10 transition-all duration-300 border border-white/10 group-hover:border-lab-accent/30 shadow-inner">
                   {g.emoji}
@@ -86,7 +86,7 @@ export default function GamesPage() {
         </div>
         
         <div className="mt-20 text-center">
-          <Link href="/tools" className="group inline-flex items-center gap-3 text-xs font-black text-lab-text-muted hover:text-lab-accent transition-colors uppercase tracking-[0.3em] font-mono">
+          <Link href="/tools" prefetch={false} className="group inline-flex items-center gap-3 text-xs font-black text-lab-text-muted hover:text-lab-accent transition-colors uppercase tracking-[0.3em] font-mono">
            <Terminal className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
            &lt;&lt; View Pokémon Tools
           </Link>

@@ -101,11 +101,11 @@ function getClue(guess: PokemonData, target: PokemonData): GuessResult["clues"] 
 }
 
 const CLUE_STYLE: Record<string, string> = {
-  correct: "bg-green-500 text-white",
-  partial: "bg-yellow-400 text-white",
-  wrong: "bg-slate-200 text-slate-500",
-  higher: "bg-blue-400 text-white",
-  lower: "bg-orange-400 text-white",
+  correct: "bg-green-700 text-white",
+  partial: "bg-amber-300 text-slate-950",
+  wrong: "bg-slate-200 text-slate-800",
+  higher: "bg-blue-700 text-white",
+  lower: "bg-orange-700 text-white",
 };
 const CLUE_ICON: Record<string, string> = {
   correct:"✅", partial:"🟡", wrong:"❌", higher:"⬆️", lower:"⬇️"
@@ -149,31 +149,31 @@ export default function PokemonWordlePage() {
   };
 
   return (
-    <div className="w-full pb-20" key={key}>
+    <div className="w-full min-h-screen bg-white text-slate-900 pb-20" key={key}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
-        <div className="container mx-auto px-6 text-center">
-          <Link href="/games" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
-          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">🟩 Pokémon <span className="text-poke-red italic">Wordle</span></h1>
-          <p className="text-slate-500 max-w-md mx-auto">Guess the secret Pokémon in 6 attempts. Color clues show how close you are!</p>
+        <div className="container mx-auto px-4 sm:px-6 text-center">
+          <Link href="/games" prefetch={false} className="text-xs text-slate-600 hover:text-red-700 font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
+          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">🟩 Pokémon <span className="text-red-700 italic">Wordle</span></h1>
+          <p className="text-slate-600 max-w-md mx-auto">Guess the secret Pokémon in 6 attempts. Color clues show how close you are!</p>
         </div>
       </section>
 
       <div className="container mx-auto px-4 py-8 max-w-xl">
         {/* Legend */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 mb-6 flex flex-wrap gap-3 text-[10px] font-black uppercase tracking-wider">
-          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-green-500 rounded inline-block" /> Correct</span>
-          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-yellow-400 rounded inline-block" /> Partial match</span>
-          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-blue-400 rounded inline-block" /> ⬆️ Higher</span>
-          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-orange-400 rounded inline-block" /> ⬇️ Lower</span>
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 mb-6 flex flex-wrap gap-3 text-[10px] font-black uppercase tracking-wider text-slate-800">
+          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-green-700 rounded inline-block" /> Correct</span>
+          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-amber-300 rounded inline-block" /> Partial match</span>
+          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-blue-700 rounded inline-block" /> ⬆️ Higher</span>
+          <span className="flex items-center gap-1"><span className="w-4 h-4 bg-orange-700 rounded inline-block" /> ⬇️ Lower</span>
           <span className="flex items-center gap-1"><span className="w-4 h-4 bg-slate-200 rounded inline-block" /> Wrong</span>
         </div>
 
         {/* Column headers */}
-        <div className="grid grid-cols-5 gap-2 mb-3 text-[9px] font-black uppercase text-slate-400 text-center tracking-wider">
+        <div className="grid grid-cols-5 gap-2 mb-3 text-[9px] font-black uppercase text-slate-600 text-center tracking-wider">
           <span>Name</span><span>Type 1</span><span>Type 2</span><span>Gen</span><span>Legend?</span>
         </div>
 
@@ -204,8 +204,8 @@ export default function PokemonWordlePage() {
 
         {/* Hints */}
         {guesses.length > 0 && !gameOver && (
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-xs text-slate-500 font-medium">
-            💡 Try: <span className="font-black text-slate-700">{POKEMON_LIST.filter(p=>!guesses.find(g=>g.name===p.name)).map(p=>p.name).slice(0,8).join(", ")}</span>...
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-xs text-slate-700 font-medium">
+            💡 Try: <span className="font-black text-slate-900">{POKEMON_LIST.filter(p=>!guesses.find(g=>g.name===p.name)).map(p=>p.name).slice(0,8).join(", ")}</span>...
           </div>
         )}
 
@@ -215,22 +215,23 @@ export default function PokemonWordlePage() {
             <div className="flex gap-2 mb-2">
               <input
                 type="text"
+                aria-label="Guess a Pokémon name"
                 list="pokemon-list"
                 placeholder={`Guess ${guesses.length + 1} of 6...`}
                 value={inputName}
                 onChange={e => { setInputName(e.target.value); setError(""); }}
                 onKeyDown={e => e.key === "Enter" && inputName && submitGuess()}
-                className="flex-1 border-2 border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold text-slate-700 outline-none focus:border-poke-red placeholder:text-slate-300"
+                className="flex-1 min-w-0 w-full border-2 border-slate-300 rounded-xl px-3 sm:px-4 py-3.5 text-sm font-bold text-slate-800 outline-none focus:border-red-700 placeholder:text-slate-500"
               />
-              <button onClick={submitGuess} disabled={!inputName} className="px-6 py-3.5 bg-poke-red text-white font-black rounded-xl hover:bg-red-600 transition-colors active:scale-95 disabled:opacity-40">
+              <button onClick={submitGuess} disabled={!inputName} className="px-4 sm:px-6 py-3.5 bg-red-700 text-white font-black rounded-xl hover:bg-red-800 transition-colors active:scale-95 disabled:opacity-40 shrink-0">
                 Guess
               </button>
             </div>
             <datalist id="pokemon-list">
               {POKEMON_LIST.map(p => <option key={p.id} value={p.name} />)}
             </datalist>
-            {error && <p className="text-xs text-poke-red font-bold">{error}</p>}
-            <p className="text-[10px] text-slate-300 mt-1">Pick from the dropdown or type a Pokémon name</p>
+            {error && <p className="text-xs text-red-700 font-bold">{error}</p>}
+            <p className="text-[10px] text-slate-600 mt-1 font-medium">Pick from the dropdown or type a Pokémon name</p>
           </div>
         ) : (
           <div className="text-center">
@@ -238,10 +239,10 @@ export default function PokemonWordlePage() {
             <h2 className="text-2xl font-black text-slate-900 mb-1">
               {won ? `Got it in ${guesses.length}!` : "Better luck next time!"}
             </h2>
-            <p className="text-slate-500 text-sm mb-5">
-              The Pokémon was: <span className="font-black text-slate-800 capitalize">{current.name}</span> (Gen {current.generation}, {current.legendary?"Legendary":"Normal"})
+            <p className="text-slate-600 text-sm mb-5">
+              The Pokémon was: <span className="font-black text-slate-900 capitalize">{current.name}</span> (Gen {current.generation}, {current.legendary?"Legendary":"Normal"})
             </p>
-            <button onClick={restart} className="inline-flex items-center gap-2 px-8 py-3.5 bg-poke-red text-white font-black rounded-2xl hover:bg-red-600 transition-colors active:scale-95 text-sm uppercase tracking-wider">
+            <button onClick={restart} className="inline-flex items-center gap-2 px-8 py-3.5 bg-red-700 text-white font-black rounded-2xl hover:bg-red-800 transition-colors active:scale-95 text-sm uppercase tracking-wider">
               <RefreshCw className="w-4 h-4" /> Play Again
             </button>
           </div>
@@ -249,7 +250,7 @@ export default function PokemonWordlePage() {
 
         {/* Attempts counter */}
         {!gameOver && (
-          <div className="mt-4 text-center text-xs text-slate-400 font-black">
+          <div className="mt-4 text-center text-xs text-slate-600 font-black">
             {6 - guesses.length} attempts remaining
           </div>
         )}

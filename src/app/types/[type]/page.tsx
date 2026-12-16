@@ -275,7 +275,7 @@ export default async function TypeHubPage({
               return (
                 <Link
                   key={s.id}
-                  href={`/tools/fusion-generator?head=${s.id}&body=6`}
+                  href={`/tools/fusion-generator#head=${s.id}&body=6`}
                   prefetch={false}
                   className="glass-card glass-card-hover p-4 flex items-center gap-4"
                 >
@@ -325,7 +325,7 @@ export default async function TypeHubPage({
             {data.recommendedFusions.map((f) => (
               <Link
                 key={`${f.head.id}-${f.body.id}`}
-                href={`/tools/fusion-generator?head=${f.head.id}&body=${f.body.id}`}
+                href={`/tools/fusion-generator#head=${f.head.id}&body=${f.body.id}`}
                 prefetch={false}
                 className="glass-card glass-card-hover p-6 flex flex-col justify-between gap-4"
               >

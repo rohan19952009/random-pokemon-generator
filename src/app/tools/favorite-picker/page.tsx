@@ -73,7 +73,7 @@ export default function FavoritePickerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
-          <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
+          <Link href="/tools" prefetch={false} className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-3">❤️ Favorite <span className="text-poke-red italic">Picker</span></h1>
           <p className="text-slate-500 max-w-md mx-auto">Swipe through 50 random Pokémon and pick your favorites. Fast, fun, and addictive!</p>
         </div>

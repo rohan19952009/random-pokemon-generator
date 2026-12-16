@@ -1,23 +1,880 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://randompokemongenerator.info/sitemaps/core.xml</loc>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://randompokemongenerator.info/</loc>
     <lastmod>2026-12-16</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://randompokemongenerator.info/sitemaps/tools-games.xml</loc>
+    <image:image>
+      <image:loc>https://randompokemongenerator.info/og-image.png</image:loc>
+      <image:title>Random Pokémon Generator — Gen 1–9 Team &amp; Nuzlocke Picker</image:title>
+      <image:caption>Random Pokémon Generator supporting all 1,025 Gen 1–9 species.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/nuzlocke-generator</loc>
     <lastmod>2026-12-16</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://randompokemongenerator.info/sitemaps/hubs.xml</loc>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/legendary-pokemon-generator</loc>
     <lastmod>2026-12-16</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://randompokemongenerator.info/sitemaps/fusions.xml</loc>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/starter-pokemon-generator</loc>
     <lastmod>2026-12-16</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://randompokemongenerator.info/sitemaps/images.xml</loc>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/shiny-pokemon-generator</loc>
     <lastmod>2026-12-16</lastmod>
-  </sitemap>
-</sitemapindex>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/games</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/about</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/credits</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/contact</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/how-it-works</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/privacy-policy</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/terms-of-service</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/team-planner</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/type-weakness</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/compare</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/iv-calculator</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/catch-rate</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/shiny-odds</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/fusion-generator</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/nickname-generator</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/tools/favorite-picker</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/games/whos-that-pokemon</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/games/pokemon-wordle</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/games/smash-or-pass</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/normal</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/fire</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/water</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/electric</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/grass</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/ice</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/fighting</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/poison</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/ground</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/flying</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/psychic</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/bug</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/rock</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/ghost</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/dragon</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/dark</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/steel</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/types/fairy</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-1-kanto</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png</image:loc>
+      <image:title>Generation 1 (Kanto #0001–#0151) Artwork</image:title>
+      <image:caption>Generation 1 (Kanto #0001–#0151) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-2-johto</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/152.png</image:loc>
+      <image:title>Generation 2 (Johto #0152–#0251) Artwork</image:title>
+      <image:caption>Generation 2 (Johto #0152–#0251) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-3-hoenn</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/252.png</image:loc>
+      <image:title>Generation 3 (Hoenn #0252–#0386) Artwork</image:title>
+      <image:caption>Generation 3 (Hoenn #0252–#0386) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-4-sinnoh</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/387.png</image:loc>
+      <image:title>Generation 4 (Sinnoh #0387–#0493) Artwork</image:title>
+      <image:caption>Generation 4 (Sinnoh #0387–#0493) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-5-unova</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/495.png</image:loc>
+      <image:title>Generation 5 (Unova #0494–#0649) Artwork</image:title>
+      <image:caption>Generation 5 (Unova #0494–#0649) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-6-kalos</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png</image:loc>
+      <image:title>Generation 6 (Kalos #0650–#0721) Artwork</image:title>
+      <image:caption>Generation 6 (Kalos #0650–#0721) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-7-alola</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/722.png</image:loc>
+      <image:title>Generation 7 (Alola #0722–#0809) Artwork</image:title>
+      <image:caption>Generation 7 (Alola #0722–#0809) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-8-galar</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/810.png</image:loc>
+      <image:title>Generation 8 (Galar &amp; Hisui #0810–#0905) Artwork</image:title>
+      <image:caption>Generation 8 (Galar &amp; Hisui #0810–#0905) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/generations/gen-9-paldea</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/906.png</image:loc>
+      <image:title>Generation 9 (Paldea &amp; Kitakami #0906–#1025) Artwork</image:title>
+      <image:caption>Generation 9 (Paldea &amp; Kitakami #0906–#1025) starter preview artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/pikachu/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png</image:loc>
+      <image:title>Pikachu Artwork</image:title>
+      <image:caption>Pikachu (#0025) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/charizard/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png</image:loc>
+      <image:title>Charizard Artwork</image:title>
+      <image:caption>Charizard (#0006) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/mewtwo/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png</image:loc>
+      <image:title>Mewtwo Artwork</image:title>
+      <image:caption>Mewtwo (#0150) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/gengar/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png</image:loc>
+      <image:title>Gengar Artwork</image:title>
+      <image:caption>Gengar (#0094) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/eevee/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png</image:loc>
+      <image:title>Eevee Artwork</image:title>
+      <image:caption>Eevee (#0133) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/umbreon/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png</image:loc>
+      <image:title>Umbreon Artwork</image:title>
+      <image:caption>Umbreon (#0197) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/espeon/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/196.png</image:loc>
+      <image:title>Espeon Artwork</image:title>
+      <image:caption>Espeon (#0196) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/dragonite/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png</image:loc>
+      <image:title>Dragonite Artwork</image:title>
+      <image:caption>Dragonite (#0149) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/gyarados/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png</image:loc>
+      <image:title>Gyarados Artwork</image:title>
+      <image:caption>Gyarados (#0130) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/snorlax/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png</image:loc>
+      <image:title>Snorlax Artwork</image:title>
+      <image:caption>Snorlax (#0143) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/blastoise/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png</image:loc>
+      <image:title>Blastoise Artwork</image:title>
+      <image:caption>Blastoise (#0009) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/venusaur/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png</image:loc>
+      <image:title>Venusaur Artwork</image:title>
+      <image:caption>Venusaur (#0003) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/tyranitar/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/248.png</image:loc>
+      <image:title>Tyranitar Artwork</image:title>
+      <image:caption>Tyranitar (#0248) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/rayquaza/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png</image:loc>
+      <image:title>Rayquaza Artwork</image:title>
+      <image:caption>Rayquaza (#0384) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/gardevoir/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/282.png</image:loc>
+      <image:title>Gardevoir Artwork</image:title>
+      <image:caption>Gardevoir (#0282) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/lucario/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png</image:loc>
+      <image:title>Lucario Artwork</image:title>
+      <image:caption>Lucario (#0448) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/garchomp/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png</image:loc>
+      <image:title>Garchomp Artwork</image:title>
+      <image:caption>Garchomp (#0445) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/arceus/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/493.png</image:loc>
+      <image:title>Arceus Artwork</image:title>
+      <image:caption>Arceus (#0493) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/greninja/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png</image:loc>
+      <image:title>Greninja Artwork</image:title>
+      <image:caption>Greninja (#0658) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/mimikyu/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/778.png</image:loc>
+      <image:title>Mimikyu Artwork</image:title>
+      <image:caption>Mimikyu (#0778) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/dragapult/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/887.png</image:loc>
+      <image:title>Dragapult Artwork</image:title>
+      <image:caption>Dragapult (#0887) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/tinkaton/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/959.png</image:loc>
+      <image:title>Tinkaton Artwork</image:title>
+      <image:caption>Tinkaton (#0959) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/miraidon/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1008.png</image:loc>
+      <image:title>Miraidon Artwork</image:title>
+      <image:caption>Miraidon (#1008) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/pokemon/mr-mime/fusions</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png</image:loc>
+      <image:title>Mr. Mime Artwork</image:title>
+      <image:caption>Mr. Mime (#0122) official artwork.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/pikachu/charizard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/25.6.png</image:loc>
+      <image:title>Pikachu + Charizard Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Pikachu head and Charizard body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/charizard/pikachu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/6.25.png</image:loc>
+      <image:title>Charizard + Pikachu Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Charizard head and Pikachu body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/umbreon/espeon</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/197.196.png</image:loc>
+      <image:title>Umbreon + Espeon Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Umbreon head and Espeon body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/espeon/umbreon</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/196.197.png</image:loc>
+      <image:title>Espeon + Umbreon Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Espeon head and Umbreon body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/mewtwo/charizard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/150.6.png</image:loc>
+      <image:title>Mewtwo + Charizard Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Mewtwo head and Charizard body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/charizard/mewtwo</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/6.150.png</image:loc>
+      <image:title>Charizard + Mewtwo Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Charizard head and Mewtwo body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/lucario/greninja</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/296.487.png</image:loc>
+      <image:title>Lucario + Greninja Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Lucario head and Greninja body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/greninja/lucario</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/487.296.png</image:loc>
+      <image:title>Greninja + Lucario Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Greninja head and Lucario body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/gengar/charizard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/94.6.png</image:loc>
+      <image:title>Gengar + Charizard Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Gengar head and Charizard body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/charizard/gengar</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/6.94.png</image:loc>
+      <image:title>Charizard + Gengar Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Charizard head and Gengar body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/pikachu/eevee</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/25.133.png</image:loc>
+      <image:title>Pikachu + Eevee Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Pikachu head and Eevee body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/eevee/pikachu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/133.25.png</image:loc>
+      <image:title>Eevee + Pikachu Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Eevee head and Pikachu body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/rayquaza/charizard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/342.6.png</image:loc>
+      <image:title>Rayquaza + Charizard Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Rayquaza head and Charizard body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/charizard/rayquaza</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/6.342.png</image:loc>
+      <image:title>Charizard + Rayquaza Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Charizard head and Rayquaza body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/miraidon/charizard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1008.png</image:loc>
+      <image:title>Miraidon + Charizard Fusion</image:title>
+      <image:caption>Miraidon + Charizard combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/ditto/chingling</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png</image:loc>
+      <image:title>Ditto + Chingling Fusion</image:title>
+      <image:caption>Ditto + Chingling combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/mr-mime/gengar</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/122.94.png</image:loc>
+      <image:title>Mr. Mime + Gengar Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Mr. Mime head and Gengar body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/nidoran-f/pikachu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/29.25.png</image:loc>
+      <image:title>Nidoran♀ + Pikachu Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Nidoran♀ head and Pikachu body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/flabebe/gardevoir</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/669.png</image:loc>
+      <image:title>Flabébé + Gardevoir Fusion</image:title>
+      <image:caption>Flabébé + Gardevoir combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/pikachu/pikachu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/25.25.png</image:loc>
+      <image:title>Pikachu + Pikachu Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Pikachu head and Pikachu body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/mewtwo/lucario</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/150.296.png</image:loc>
+      <image:title>Mewtwo + Lucario Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Mewtwo head and Lucario body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/rayquaza/zacian</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png</image:loc>
+      <image:title>Rayquaza + Zacian Fusion</image:title>
+      <image:caption>Rayquaza + Zacian combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/garchomp/scizor</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/299.212.png</image:loc>
+      <image:title>Garchomp + Scizor Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Garchomp head and Scizor body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/hydreigon/dialga</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/377.343.png</image:loc>
+      <image:title>Hydreigon + Dialga Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Hydreigon head and Dialga body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/kyogre/palkia</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/340.344.png</image:loc>
+      <image:title>Kyogre + Palkia Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Kyogre head and Palkia body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/tyranitar/excadrill</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/248.png</image:loc>
+      <image:title>Tyranitar + Excadrill Fusion</image:title>
+      <image:caption>Tyranitar + Excadrill combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/gengar/gardevoir</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/94.287.png</image:loc>
+      <image:title>Gengar + Gardevoir Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Gengar head and Gardevoir body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/dragonite/tyranitar</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/149.248.png</image:loc>
+      <image:title>Dragonite + Tyranitar Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Dragonite head and Tyranitar body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/umbreon/rayquaza</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/197.342.png</image:loc>
+      <image:title>Umbreon + Rayquaza Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Umbreon head and Rayquaza body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/bulbasaur/squirtle</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/1.7.png</image:loc>
+      <image:title>Bulbasaur + Squirtle Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Bulbasaur head and Squirtle body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/gyarados/electivire</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/130.267.png</image:loc>
+      <image:title>Gyarados + Electivire Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Gyarados head and Electivire body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/charizard/miraidon</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png</image:loc>
+      <image:title>Charizard + Miraidon Fusion</image:title>
+      <image:caption>Charizard + Miraidon combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/umbreon/koraidon</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png</image:loc>
+      <image:title>Umbreon + Koraidon Fusion</image:title>
+      <image:caption>Umbreon + Koraidon combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/greninja/dragapult</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png</image:loc>
+      <image:title>Greninja + Dragapult Fusion</image:title>
+      <image:caption>Greninja + Dragapult combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/tinkaton/flutter-mane</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/959.png</image:loc>
+      <image:title>Tinkaton + Flutter Mane Fusion</image:title>
+      <image:caption>Tinkaton + Flutter Mane combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/ceruledge/charizard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/937.png</image:loc>
+      <image:title>Ceruledge + Charizard Fusion</image:title>
+      <image:caption>Ceruledge + Charizard combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/roaring-moon/iron-valiant</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1005.png</image:loc>
+      <image:title>Roaring Moon + Iron Valiant Fusion</image:title>
+      <image:caption>Roaring Moon + Iron Valiant combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/shedinja/sableye</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/289.421.png</image:loc>
+      <image:title>Shedinja + Sableye Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Shedinja head and Sableye body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/swampert/corviknight</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/260.png</image:loc>
+      <image:title>Swampert + Corviknight Fusion</image:title>
+      <image:caption>Swampert + Corviknight combination preview.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/rotom/empoleon</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/358.324.png</image:loc>
+      <image:title>Rotom + Empoleon Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Rotom head and Empoleon body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/snorlax/gengar</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/143.94.png</image:loc>
+      <image:title>Snorlax + Gengar Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Snorlax head and Gengar body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/scizor/magnezone</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/212.263.png</image:loc>
+      <image:title>Scizor + Magnezone Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Scizor head and Magnezone body.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://randompokemongenerator.info/fusion/spiritomb/forretress</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://sprites.pokemon-fusion-generator.org/custom/295.205.png</image:loc>
+      <image:title>Spiritomb + Forretress Fusion</image:title>
+      <image:caption>Custom pixel fusion sprite combining Spiritomb head and Forretress body.</image:caption>
+    </image:image>
+  </url>
+</urlset>

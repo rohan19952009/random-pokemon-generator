@@ -70,7 +70,7 @@ export default function ScopedGeneratorWidget({
 
           {fusePair && (
             <Link
-              href={`/tools/fusion-generator?head=${fusePair.head.id}&body=${fusePair.body.id}`}
+              href={`/tools/fusion-generator#head=${fusePair.head.id}&body=${fusePair.body.id}`}
               prefetch={false}
               className="lab-button lab-button-outline px-4 py-2.5 text-xs uppercase tracking-wider"
             >
@@ -86,7 +86,7 @@ export default function ScopedGeneratorWidget({
         {picks.map((p) => (
           <Link
             key={p.id}
-            href={`/tools/fusion-generator?head=${p.id}&body=${fusePair?.body.id ?? p.id}`}
+            href={`/tools/fusion-generator#head=${p.id}&body=${fusePair?.body.id ?? p.id}`}
             prefetch={false}
             className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-lab-accent/50 p-4 flex flex-col items-center text-center transition-colors group"
           >

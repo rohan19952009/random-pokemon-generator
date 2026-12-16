@@ -208,7 +208,7 @@ export default function PokemonDirectoryPage() {
                   const hasHub = pilotSlugSet.has(slug);
                   const href = hasHub
                     ? `/pokemon/${slug}/fusions`
-                    : `/tools/fusion-generator?head=${s.id}&body=6`;
+                    : `/tools/fusion-generator#head=${s.id}&body=6`;
                   return (
                     <Link
                       key={s.id}

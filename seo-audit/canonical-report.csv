@@ -1,5 +1,5 @@
 url,expected_canonical,rendered_canonical,result
-https://randompokemongenerator.info/,https://randompokemongenerator.info/,https://randompokemongenerator.info,MISMATCH
+https://randompokemongenerator.info/,https://randompokemongenerator.info/,https://randompokemongenerator.info,MATCH
 https://randompokemongenerator.info/about,https://randompokemongenerator.info/about,https://randompokemongenerator.info/about,MATCH
 https://randompokemongenerator.info/contact,https://randompokemongenerator.info/contact,https://randompokemongenerator.info/contact,MATCH
 https://randompokemongenerator.info/credits,https://randompokemongenerator.info/credits,https://randompokemongenerator.info/credits,MATCH
@@ -62,6 +62,8 @@ https://randompokemongenerator.info/generations/gen-7-alola,https://randompokemo
 https://randompokemongenerator.info/generations/gen-8-galar,https://randompokemongenerator.info/generations/gen-8-galar,https://randompokemongenerator.info/generations/gen-8-galar,MATCH
 https://randompokemongenerator.info/generations/gen-9-paldea,https://randompokemongenerator.info/generations/gen-9-paldea,https://randompokemongenerator.info/generations/gen-9-paldea,MATCH
 https://randompokemongenerator.info/how-it-works,https://randompokemongenerator.info/how-it-works,https://randompokemongenerator.info/how-it-works,MATCH
+https://randompokemongenerator.info/legendary-pokemon-generator,https://randompokemongenerator.info/legendary-pokemon-generator,https://randompokemongenerator.info/legendary-pokemon-generator,MATCH
+https://randompokemongenerator.info/nuzlocke-generator,https://randompokemongenerator.info/nuzlocke-generator,https://randompokemongenerator.info/nuzlocke-generator,MATCH
 https://randompokemongenerator.info/pokemon,https://randompokemongenerator.info/pokemon,https://randompokemongenerator.info/pokemon,MATCH
 https://randompokemongenerator.info/pokemon/arceus/fusions,https://randompokemongenerator.info/pokemon/arceus/fusions,https://randompokemongenerator.info/pokemon/arceus/fusions,MATCH
 https://randompokemongenerator.info/pokemon/blastoise/fusions,https://randompokemongenerator.info/pokemon/blastoise/fusions,https://randompokemongenerator.info/pokemon/blastoise/fusions,MATCH
@@ -88,6 +90,8 @@ https://randompokemongenerator.info/pokemon/tyranitar/fusions,https://randompoke
 https://randompokemongenerator.info/pokemon/umbreon/fusions,https://randompokemongenerator.info/pokemon/umbreon/fusions,https://randompokemongenerator.info/pokemon/umbreon/fusions,MATCH
 https://randompokemongenerator.info/pokemon/venusaur/fusions,https://randompokemongenerator.info/pokemon/venusaur/fusions,https://randompokemongenerator.info/pokemon/venusaur/fusions,MATCH
 https://randompokemongenerator.info/privacy-policy,https://randompokemongenerator.info/privacy-policy,https://randompokemongenerator.info/privacy-policy,MATCH
+https://randompokemongenerator.info/shiny-pokemon-generator,https://randompokemongenerator.info/shiny-pokemon-generator,https://randompokemongenerator.info/shiny-pokemon-generator,MATCH
+https://randompokemongenerator.info/starter-pokemon-generator,https://randompokemongenerator.info/starter-pokemon-generator,https://randompokemongenerator.info/starter-pokemon-generator,MATCH
 https://randompokemongenerator.info/terms-of-service,https://randompokemongenerator.info/terms-of-service,https://randompokemongenerator.info/terms-of-service,MATCH
 https://randompokemongenerator.info/tools,https://randompokemongenerator.info/tools,https://randompokemongenerator.info/tools,MATCH
 https://randompokemongenerator.info/tools/catch-rate,https://randompokemongenerator.info/tools/catch-rate,https://randompokemongenerator.info/tools/catch-rate,MATCH

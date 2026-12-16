@@ -40,10 +40,14 @@ const TOOLS = [
 ];
 
 const HUBS = [
-  { href: "/pokemon", label: "All 1,025 Pokémon Hub", icon: Sparkles, desc: "Browse Gen 1–9 directory & fusion hubs" },
-  { href: "/fusions", label: "Fusion Encyclopedia", icon: Dna, desc: "Top Gen 1–9 pairings & formulas" },
-  { href: "/types", label: "All 18 Pokémon Types", icon: Layers, desc: "Type charts, top stats & fusions" },
+  { href: "/nuzlocke-generator", label: "Nuzlocke Generator", icon: ShieldCheck, desc: "Challenge encounters & rules" },
+  { href: "/starter-pokemon-generator", label: "Starter Roller", icon: Zap, desc: "All 27 regional starters" },
+  { href: "/legendary-pokemon-generator", label: "Legendary Roller", icon: Star, desc: "Legendaries & Mythicals Gen 1–9" },
+  { href: "/shiny-pokemon-generator", label: "Shiny Roller", icon: Sparkles, desc: "Official shiny artwork targets" },
+  { href: "/pokemon", label: "All 1,025 Pokémon Hub", icon: Sparkles, desc: "Browse Gen 1–9 directory & hubs" },
+  { href: "/types", label: "All 18 Pokémon Types", icon: Layers, desc: "Type charts, top stats & hubs" },
   { href: "/generations", label: "All 9 Generations", icon: Globe, desc: "Kanto through Paldea hubs" },
+  { href: "/fusions", label: "Fusion Encyclopedia", icon: Dna, desc: "Top pairings & formulas" },
 ];
 
 const GAMES = [

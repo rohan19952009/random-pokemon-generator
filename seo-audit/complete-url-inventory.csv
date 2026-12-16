@@ -1,120 +1,124 @@
 url,template,status,title_len,desc_len,canonical,json_ld_types,index_status
-https://randompokemongenerator.info/,Home,200,61,159,https://randompokemongenerator.info,Organization; WebSite; WebApplication,INDEXABLE
-https://randompokemongenerator.info/about,Core / Trust,200,55,159,https://randompokemongenerator.info/about,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/contact,Core / Trust,200,47,141,https://randompokemongenerator.info/contact,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/credits,Core / Trust,200,48,150,https://randompokemongenerator.info/credits,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/fusion/bulbasaur/squirtle,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/bulbasaur/squirtle,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/ceruledge/charizard,Directional Fusion,200,61,136,https://randompokemongenerator.info/fusion/ceruledge/charizard,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/charizard/gengar,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/charizard/gengar,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/charizard/mewtwo,Directional Fusion,200,56,130,https://randompokemongenerator.info/fusion/charizard/mewtwo,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/charizard/miraidon,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/charizard/miraidon,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/charizard/pikachu,Directional Fusion,200,58,134,https://randompokemongenerator.info/fusion/charizard/pikachu,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/charizard/rayquaza,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/charizard/rayquaza,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/ditto/chingling,Directional Fusion,200,55,131,https://randompokemongenerator.info/fusion/ditto/chingling,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/dragonite/tyranitar,Directional Fusion,200,61,136,https://randompokemongenerator.info/fusion/dragonite/tyranitar,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/eevee/pikachu,Directional Fusion,200,52,128,https://randompokemongenerator.info/fusion/eevee/pikachu,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/espeon/umbreon,Directional Fusion,200,53,126,https://randompokemongenerator.info/fusion/espeon/umbreon,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/flabebe/gardevoir,Directional Fusion,200,57,132,https://randompokemongenerator.info/fusion/flabebe/gardevoir,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/garchomp/scizor,Directional Fusion,200,54,127,https://randompokemongenerator.info/fusion/garchomp/scizor,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/gengar/charizard,Directional Fusion,200,56,130,https://randompokemongenerator.info/fusion/gengar/charizard,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/gengar/gardevoir,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/gengar/gardevoir,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/greninja/dragapult,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/greninja/dragapult,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/greninja/lucario,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/greninja/lucario,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/gyarados/electivire,Directional Fusion,200,60,137,https://randompokemongenerator.info/fusion/gyarados/electivire,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/hydreigon/dialga,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/hydreigon/dialga,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/kyogre/palkia,Directional Fusion,200,51,123,https://randompokemongenerator.info/fusion/kyogre/palkia,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/lucario/greninja,Directional Fusion,200,56,131,https://randompokemongenerator.info/fusion/lucario/greninja,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/mewtwo/charizard,Directional Fusion,200,56,132,https://randompokemongenerator.info/fusion/mewtwo/charizard,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/mewtwo/lucario,Directional Fusion,200,53,127,https://randompokemongenerator.info/fusion/mewtwo/lucario,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/miraidon/charizard,Directional Fusion,200,59,138,https://randompokemongenerator.info/fusion/miraidon/charizard,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/mr-mime/gengar,Directional Fusion,200,53,127,https://randompokemongenerator.info/fusion/mr-mime/gengar,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/nidoran-f/pikachu,Directional Fusion,200,56,133,https://randompokemongenerator.info/fusion/nidoran-f/pikachu,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/pikachu/charizard,Directional Fusion,200,58,137,https://randompokemongenerator.info/fusion/pikachu/charizard,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/pikachu/eevee,Directional Fusion,200,52,129,https://randompokemongenerator.info/fusion/pikachu/eevee,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/pikachu/pikachu,Directional Fusion,200,55,124,https://randompokemongenerator.info/fusion/pikachu/pikachu,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/rayquaza/charizard,Directional Fusion,200,59,135,https://randompokemongenerator.info/fusion/rayquaza/charizard,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/rayquaza/zacian,Directional Fusion,200,54,127,https://randompokemongenerator.info/fusion/rayquaza/zacian,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/roaring-moon/iron-valiant,Directional Fusion,200,69,150,https://randompokemongenerator.info/fusion/roaring-moon/iron-valiant,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/rotom/empoleon,Directional Fusion,200,53,129,https://randompokemongenerator.info/fusion/rotom/empoleon,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/scizor/magnezone,Directional Fusion,200,56,127,https://randompokemongenerator.info/fusion/scizor/magnezone,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/shedinja/sableye,Directional Fusion,200,56,127,https://randompokemongenerator.info/fusion/shedinja/sableye,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/snorlax/gengar,Directional Fusion,200,53,127,https://randompokemongenerator.info/fusion/snorlax/gengar,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/spiritomb/forretress,Directional Fusion,200,62,137,https://randompokemongenerator.info/fusion/spiritomb/forretress,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/swampert/corviknight,Directional Fusion,200,62,137,https://randompokemongenerator.info/fusion/swampert/corviknight,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/tinkaton/flutter-mane,Directional Fusion,200,63,138,https://randompokemongenerator.info/fusion/tinkaton/flutter-mane,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/tyranitar/excadrill,Directional Fusion,200,61,135,https://randompokemongenerator.info/fusion/tyranitar/excadrill,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/umbreon/espeon,Directional Fusion,200,53,126,https://randompokemongenerator.info/fusion/umbreon/espeon,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/umbreon/koraidon,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/umbreon/koraidon,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusion/umbreon/rayquaza,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/umbreon/rayquaza,Organization; WebPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/fusions,Core / Trust,200,48,134,https://randompokemongenerator.info/fusions,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/games,Core / Trust,200,50,135,https://randompokemongenerator.info/games,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/games/pokemon-wordle,Game,200,45,115,https://randompokemongenerator.info/games/pokemon-wordle,Organization; SoftwareApplication,INDEXABLE
-https://randompokemongenerator.info/games/smash-or-pass,Game,200,49,121,https://randompokemongenerator.info/games/smash-or-pass,Organization; SoftwareApplication,INDEXABLE
-https://randompokemongenerator.info/games/whos-that-pokemon,Game,200,51,115,https://randompokemongenerator.info/games/whos-that-pokemon,Organization; SoftwareApplication,INDEXABLE
-https://randompokemongenerator.info/generations,Core / Trust,200,48,129,https://randompokemongenerator.info/generations,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-1-kanto,Generation Hub,200,49,123,https://randompokemongenerator.info/generations/gen-1-kanto,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-2-johto,Generation Hub,200,49,127,https://randompokemongenerator.info/generations/gen-2-johto,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-3-hoenn,Generation Hub,200,49,129,https://randompokemongenerator.info/generations/gen-3-hoenn,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-4-sinnoh,Generation Hub,200,50,131,https://randompokemongenerator.info/generations/gen-4-sinnoh,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-5-unova,Generation Hub,200,49,136,https://randompokemongenerator.info/generations/gen-5-unova,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-6-kalos,Generation Hub,200,48,110,https://randompokemongenerator.info/generations/gen-6-kalos,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-7-alola,Generation Hub,200,48,138,https://randompokemongenerator.info/generations/gen-7-alola,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-8-galar,Generation Hub,200,60,148,https://randompokemongenerator.info/generations/gen-8-galar,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/generations/gen-9-paldea,Generation Hub,200,65,174,https://randompokemongenerator.info/generations/gen-9-paldea,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/how-it-works,Core / Trust,200,55,155,https://randompokemongenerator.info/how-it-works,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/pokemon,Core / Trust,200,62,148,https://randompokemongenerator.info/pokemon,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/pokemon/arceus/fusions,Parent Hub,200,51,123,https://randompokemongenerator.info/pokemon/arceus/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/blastoise/fusions,Parent Hub,200,54,125,https://randompokemongenerator.info/pokemon/blastoise/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/charizard/fusions,Parent Hub,200,54,131,https://randompokemongenerator.info/pokemon/charizard/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/dragapult/fusions,Parent Hub,200,54,132,https://randompokemongenerator.info/pokemon/dragapult/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/dragonite/fusions,Parent Hub,200,54,133,https://randompokemongenerator.info/pokemon/dragonite/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/eevee/fusions,Parent Hub,200,50,122,https://randompokemongenerator.info/pokemon/eevee/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/espeon/fusions,Parent Hub,200,51,124,https://randompokemongenerator.info/pokemon/espeon/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/garchomp/fusions,Parent Hub,200,53,132,https://randompokemongenerator.info/pokemon/garchomp/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/gardevoir/fusions,Parent Hub,200,54,133,https://randompokemongenerator.info/pokemon/gardevoir/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/gengar/fusions,Parent Hub,200,51,129,https://randompokemongenerator.info/pokemon/gengar/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/greninja/fusions,Parent Hub,200,53,129,https://randompokemongenerator.info/pokemon/greninja/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/gyarados/fusions,Parent Hub,200,53,131,https://randompokemongenerator.info/pokemon/gyarados/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/lucario/fusions,Parent Hub,200,52,132,https://randompokemongenerator.info/pokemon/lucario/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/mewtwo/fusions,Parent Hub,200,51,124,https://randompokemongenerator.info/pokemon/mewtwo/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/mimikyu/fusions,Parent Hub,200,52,129,https://randompokemongenerator.info/pokemon/mimikyu/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/miraidon/fusions,Parent Hub,200,53,134,https://randompokemongenerator.info/pokemon/miraidon/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/mr-mime/fusions,Parent Hub,200,53,132,https://randompokemongenerator.info/pokemon/mr-mime/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/pikachu/fusions,Parent Hub,200,52,126,https://randompokemongenerator.info/pokemon/pikachu/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/rayquaza/fusions,Parent Hub,200,53,132,https://randompokemongenerator.info/pokemon/rayquaza/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/snorlax/fusions,Parent Hub,200,52,124,https://randompokemongenerator.info/pokemon/snorlax/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/tinkaton/fusions,Parent Hub,200,53,130,https://randompokemongenerator.info/pokemon/tinkaton/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/tyranitar/fusions,Parent Hub,200,54,129,https://randompokemongenerator.info/pokemon/tyranitar/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/umbreon/fusions,Parent Hub,200,52,122,https://randompokemongenerator.info/pokemon/umbreon/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/pokemon/venusaur/fusions,Parent Hub,200,53,131,https://randompokemongenerator.info/pokemon/venusaur/fusions,Organization; CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
-https://randompokemongenerator.info/privacy-policy,Core / Trust,200,41,135,https://randompokemongenerator.info/privacy-policy,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/terms-of-service,Core / Trust,200,50,128,https://randompokemongenerator.info/terms-of-service,Organization; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/tools,Core / Trust,200,61,127,https://randompokemongenerator.info/tools,Organization,INDEXABLE
-https://randompokemongenerator.info/tools/catch-rate,Tool,200,42,133,https://randompokemongenerator.info/tools/catch-rate,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/tools/compare,Tool,200,47,125,https://randompokemongenerator.info/tools/compare,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/tools/favorite-picker,Tool,200,49,108,https://randompokemongenerator.info/tools/favorite-picker,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/tools/fusion-generator,Tool,200,49,144,https://randompokemongenerator.info/tools/fusion-generator,Organization; WebApplication; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/tools/iv-calculator,Tool,200,49,140,https://randompokemongenerator.info/tools/iv-calculator,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/tools/nickname-generator,Tool,200,51,117,https://randompokemongenerator.info/tools/nickname-generator,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/tools/shiny-odds,Tool,200,51,132,https://randompokemongenerator.info/tools/shiny-odds,Organization; WebApplication; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/tools/team-planner,Tool,200,52,122,https://randompokemongenerator.info/tools/team-planner,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/tools/type-weakness,Tool,200,50,113,https://randompokemongenerator.info/tools/type-weakness,Organization; WebApplication,INDEXABLE
-https://randompokemongenerator.info/types,Core / Trust,200,52,134,https://randompokemongenerator.info/types,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/bug,Type Hub,200,47,120,https://randompokemongenerator.info/types/bug,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/dark,Type Hub,200,48,121,https://randompokemongenerator.info/types/dark,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/dragon,Type Hub,200,50,123,https://randompokemongenerator.info/types/dragon,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/electric,Type Hub,200,52,125,https://randompokemongenerator.info/types/electric,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/fairy,Type Hub,200,49,122,https://randompokemongenerator.info/types/fairy,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/fighting,Type Hub,200,52,125,https://randompokemongenerator.info/types/fighting,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/fire,Type Hub,200,48,121,https://randompokemongenerator.info/types/fire,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/flying,Type Hub,200,51,124,https://randompokemongenerator.info/types/flying,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/ghost,Type Hub,200,49,122,https://randompokemongenerator.info/types/ghost,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/grass,Type Hub,200,50,123,https://randompokemongenerator.info/types/grass,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/ground,Type Hub,200,50,123,https://randompokemongenerator.info/types/ground,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/ice,Type Hub,200,47,120,https://randompokemongenerator.info/types/ice,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/normal,Type Hub,200,51,124,https://randompokemongenerator.info/types/normal,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/poison,Type Hub,200,50,123,https://randompokemongenerator.info/types/poison,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/psychic,Type Hub,200,52,125,https://randompokemongenerator.info/types/psychic,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/rock,Type Hub,200,48,121,https://randompokemongenerator.info/types/rock,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/steel,Type Hub,200,49,122,https://randompokemongenerator.info/types/steel,Organization; CollectionPage; BreadcrumbList,INDEXABLE
-https://randompokemongenerator.info/types/water,Type Hub,200,50,123,https://randompokemongenerator.info/types/water,Organization; CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/,Home,200,61,143,https://randompokemongenerator.info,Organization; WebSite; WebApplication,INDEXABLE
+https://randompokemongenerator.info/about,Core / Trust,200,55,159,https://randompokemongenerator.info/about,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/contact,Core / Trust,200,47,141,https://randompokemongenerator.info/contact,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/credits,Core / Trust,200,48,150,https://randompokemongenerator.info/credits,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/fusion/bulbasaur/squirtle,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/bulbasaur/squirtle,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/ceruledge/charizard,Directional Fusion,200,61,136,https://randompokemongenerator.info/fusion/ceruledge/charizard,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/charizard/gengar,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/charizard/gengar,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/charizard/mewtwo,Directional Fusion,200,56,130,https://randompokemongenerator.info/fusion/charizard/mewtwo,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/charizard/miraidon,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/charizard/miraidon,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/charizard/pikachu,Directional Fusion,200,58,134,https://randompokemongenerator.info/fusion/charizard/pikachu,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/charizard/rayquaza,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/charizard/rayquaza,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/ditto/chingling,Directional Fusion,200,55,131,https://randompokemongenerator.info/fusion/ditto/chingling,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/dragonite/tyranitar,Directional Fusion,200,61,136,https://randompokemongenerator.info/fusion/dragonite/tyranitar,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/eevee/pikachu,Directional Fusion,200,52,128,https://randompokemongenerator.info/fusion/eevee/pikachu,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/espeon/umbreon,Directional Fusion,200,53,126,https://randompokemongenerator.info/fusion/espeon/umbreon,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/flabebe/gardevoir,Directional Fusion,200,57,132,https://randompokemongenerator.info/fusion/flabebe/gardevoir,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/garchomp/scizor,Directional Fusion,200,54,127,https://randompokemongenerator.info/fusion/garchomp/scizor,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/gengar/charizard,Directional Fusion,200,56,130,https://randompokemongenerator.info/fusion/gengar/charizard,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/gengar/gardevoir,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/gengar/gardevoir,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/greninja/dragapult,Directional Fusion,200,59,133,https://randompokemongenerator.info/fusion/greninja/dragapult,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/greninja/lucario,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/greninja/lucario,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/gyarados/electivire,Directional Fusion,200,60,137,https://randompokemongenerator.info/fusion/gyarados/electivire,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/hydreigon/dialga,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/hydreigon/dialga,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/kyogre/palkia,Directional Fusion,200,51,123,https://randompokemongenerator.info/fusion/kyogre/palkia,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/lucario/greninja,Directional Fusion,200,56,131,https://randompokemongenerator.info/fusion/lucario/greninja,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/mewtwo/charizard,Directional Fusion,200,56,132,https://randompokemongenerator.info/fusion/mewtwo/charizard,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/mewtwo/lucario,Directional Fusion,200,53,127,https://randompokemongenerator.info/fusion/mewtwo/lucario,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/miraidon/charizard,Directional Fusion,200,59,138,https://randompokemongenerator.info/fusion/miraidon/charizard,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/mr-mime/gengar,Directional Fusion,200,53,127,https://randompokemongenerator.info/fusion/mr-mime/gengar,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/nidoran-f/pikachu,Directional Fusion,200,56,133,https://randompokemongenerator.info/fusion/nidoran-f/pikachu,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/pikachu/charizard,Directional Fusion,200,58,137,https://randompokemongenerator.info/fusion/pikachu/charizard,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/pikachu/eevee,Directional Fusion,200,52,129,https://randompokemongenerator.info/fusion/pikachu/eevee,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/pikachu/pikachu,Directional Fusion,200,55,124,https://randompokemongenerator.info/fusion/pikachu/pikachu,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/rayquaza/charizard,Directional Fusion,200,59,135,https://randompokemongenerator.info/fusion/rayquaza/charizard,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/rayquaza/zacian,Directional Fusion,200,54,127,https://randompokemongenerator.info/fusion/rayquaza/zacian,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/roaring-moon/iron-valiant,Directional Fusion,200,69,150,https://randompokemongenerator.info/fusion/roaring-moon/iron-valiant,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/rotom/empoleon,Directional Fusion,200,53,129,https://randompokemongenerator.info/fusion/rotom/empoleon,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/scizor/magnezone,Directional Fusion,200,56,127,https://randompokemongenerator.info/fusion/scizor/magnezone,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/shedinja/sableye,Directional Fusion,200,56,127,https://randompokemongenerator.info/fusion/shedinja/sableye,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/snorlax/gengar,Directional Fusion,200,53,127,https://randompokemongenerator.info/fusion/snorlax/gengar,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/spiritomb/forretress,Directional Fusion,200,62,137,https://randompokemongenerator.info/fusion/spiritomb/forretress,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/swampert/corviknight,Directional Fusion,200,62,137,https://randompokemongenerator.info/fusion/swampert/corviknight,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/tinkaton/flutter-mane,Directional Fusion,200,63,138,https://randompokemongenerator.info/fusion/tinkaton/flutter-mane,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/tyranitar/excadrill,Directional Fusion,200,61,135,https://randompokemongenerator.info/fusion/tyranitar/excadrill,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/umbreon/espeon,Directional Fusion,200,53,126,https://randompokemongenerator.info/fusion/umbreon/espeon,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/umbreon/koraidon,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/umbreon/koraidon,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusion/umbreon/rayquaza,Directional Fusion,200,56,129,https://randompokemongenerator.info/fusion/umbreon/rayquaza,WebPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/fusions,Core / Trust,200,48,134,https://randompokemongenerator.info/fusions,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/games,Core / Trust,200,50,135,https://randompokemongenerator.info/games,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/games/pokemon-wordle,Game,200,45,115,https://randompokemongenerator.info/games/pokemon-wordle,SoftwareApplication,INDEXABLE
+https://randompokemongenerator.info/games/smash-or-pass,Game,200,49,121,https://randompokemongenerator.info/games/smash-or-pass,SoftwareApplication,INDEXABLE
+https://randompokemongenerator.info/games/whos-that-pokemon,Game,200,51,115,https://randompokemongenerator.info/games/whos-that-pokemon,SoftwareApplication,INDEXABLE
+https://randompokemongenerator.info/generations,Core / Trust,200,48,129,https://randompokemongenerator.info/generations,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-1-kanto,Generation Hub,200,49,123,https://randompokemongenerator.info/generations/gen-1-kanto,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-2-johto,Generation Hub,200,49,127,https://randompokemongenerator.info/generations/gen-2-johto,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-3-hoenn,Generation Hub,200,49,129,https://randompokemongenerator.info/generations/gen-3-hoenn,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-4-sinnoh,Generation Hub,200,50,131,https://randompokemongenerator.info/generations/gen-4-sinnoh,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-5-unova,Generation Hub,200,49,136,https://randompokemongenerator.info/generations/gen-5-unova,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-6-kalos,Generation Hub,200,48,110,https://randompokemongenerator.info/generations/gen-6-kalos,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-7-alola,Generation Hub,200,48,138,https://randompokemongenerator.info/generations/gen-7-alola,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-8-galar,Generation Hub,200,60,148,https://randompokemongenerator.info/generations/gen-8-galar,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/generations/gen-9-paldea,Generation Hub,200,65,174,https://randompokemongenerator.info/generations/gen-9-paldea,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/how-it-works,Core / Trust,200,55,155,https://randompokemongenerator.info/how-it-works,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/legendary-pokemon-generator,Core / Trust,200,49,130,https://randompokemongenerator.info/legendary-pokemon-generator,WebApplication; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/nuzlocke-generator,Core / Trust,200,51,148,https://randompokemongenerator.info/nuzlocke-generator,WebApplication; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/pokemon,Core / Trust,200,62,148,https://randompokemongenerator.info/pokemon,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/pokemon/arceus/fusions,Parent Hub,200,51,123,https://randompokemongenerator.info/pokemon/arceus/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/blastoise/fusions,Parent Hub,200,54,125,https://randompokemongenerator.info/pokemon/blastoise/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/charizard/fusions,Parent Hub,200,54,131,https://randompokemongenerator.info/pokemon/charizard/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/dragapult/fusions,Parent Hub,200,54,132,https://randompokemongenerator.info/pokemon/dragapult/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/dragonite/fusions,Parent Hub,200,54,133,https://randompokemongenerator.info/pokemon/dragonite/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/eevee/fusions,Parent Hub,200,50,122,https://randompokemongenerator.info/pokemon/eevee/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/espeon/fusions,Parent Hub,200,51,124,https://randompokemongenerator.info/pokemon/espeon/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/garchomp/fusions,Parent Hub,200,53,132,https://randompokemongenerator.info/pokemon/garchomp/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/gardevoir/fusions,Parent Hub,200,54,133,https://randompokemongenerator.info/pokemon/gardevoir/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/gengar/fusions,Parent Hub,200,51,129,https://randompokemongenerator.info/pokemon/gengar/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/greninja/fusions,Parent Hub,200,53,129,https://randompokemongenerator.info/pokemon/greninja/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/gyarados/fusions,Parent Hub,200,53,131,https://randompokemongenerator.info/pokemon/gyarados/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/lucario/fusions,Parent Hub,200,52,132,https://randompokemongenerator.info/pokemon/lucario/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/mewtwo/fusions,Parent Hub,200,51,124,https://randompokemongenerator.info/pokemon/mewtwo/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/mimikyu/fusions,Parent Hub,200,52,129,https://randompokemongenerator.info/pokemon/mimikyu/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/miraidon/fusions,Parent Hub,200,53,134,https://randompokemongenerator.info/pokemon/miraidon/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/mr-mime/fusions,Parent Hub,200,53,132,https://randompokemongenerator.info/pokemon/mr-mime/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/pikachu/fusions,Parent Hub,200,52,126,https://randompokemongenerator.info/pokemon/pikachu/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/rayquaza/fusions,Parent Hub,200,53,132,https://randompokemongenerator.info/pokemon/rayquaza/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/snorlax/fusions,Parent Hub,200,52,124,https://randompokemongenerator.info/pokemon/snorlax/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/tinkaton/fusions,Parent Hub,200,53,130,https://randompokemongenerator.info/pokemon/tinkaton/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/tyranitar/fusions,Parent Hub,200,54,129,https://randompokemongenerator.info/pokemon/tyranitar/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/umbreon/fusions,Parent Hub,200,52,122,https://randompokemongenerator.info/pokemon/umbreon/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/pokemon/venusaur/fusions,Parent Hub,200,53,131,https://randompokemongenerator.info/pokemon/venusaur/fusions,CollectionPage; BreadcrumbList; ImageObject,INDEXABLE
+https://randompokemongenerator.info/privacy-policy,Core / Trust,200,41,135,https://randompokemongenerator.info/privacy-policy,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/shiny-pokemon-generator,Core / Trust,200,59,139,https://randompokemongenerator.info/shiny-pokemon-generator,WebApplication; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/starter-pokemon-generator,Core / Trust,200,58,139,https://randompokemongenerator.info/starter-pokemon-generator,WebApplication; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/terms-of-service,Core / Trust,200,50,128,https://randompokemongenerator.info/terms-of-service,BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/tools,Core / Trust,200,61,127,https://randompokemongenerator.info/tools,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/tools/catch-rate,Tool,200,42,133,https://randompokemongenerator.info/tools/catch-rate,WebApplication,INDEXABLE
+https://randompokemongenerator.info/tools/compare,Tool,200,47,125,https://randompokemongenerator.info/tools/compare,WebApplication,INDEXABLE
+https://randompokemongenerator.info/tools/favorite-picker,Tool,200,49,108,https://randompokemongenerator.info/tools/favorite-picker,WebApplication,INDEXABLE
+https://randompokemongenerator.info/tools/fusion-generator,Tool,200,49,144,https://randompokemongenerator.info/tools/fusion-generator,WebApplication; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/tools/iv-calculator,Tool,200,49,140,https://randompokemongenerator.info/tools/iv-calculator,WebApplication,INDEXABLE
+https://randompokemongenerator.info/tools/nickname-generator,Tool,200,51,117,https://randompokemongenerator.info/tools/nickname-generator,WebApplication,INDEXABLE
+https://randompokemongenerator.info/tools/shiny-odds,Tool,200,51,132,https://randompokemongenerator.info/tools/shiny-odds,WebApplication; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/tools/team-planner,Tool,200,52,122,https://randompokemongenerator.info/tools/team-planner,WebApplication,INDEXABLE
+https://randompokemongenerator.info/tools/type-weakness,Tool,200,50,113,https://randompokemongenerator.info/tools/type-weakness,WebApplication,INDEXABLE
+https://randompokemongenerator.info/types,Core / Trust,200,52,134,https://randompokemongenerator.info/types,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/bug,Type Hub,200,47,120,https://randompokemongenerator.info/types/bug,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/dark,Type Hub,200,48,121,https://randompokemongenerator.info/types/dark,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/dragon,Type Hub,200,50,123,https://randompokemongenerator.info/types/dragon,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/electric,Type Hub,200,52,125,https://randompokemongenerator.info/types/electric,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/fairy,Type Hub,200,49,122,https://randompokemongenerator.info/types/fairy,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/fighting,Type Hub,200,52,125,https://randompokemongenerator.info/types/fighting,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/fire,Type Hub,200,48,121,https://randompokemongenerator.info/types/fire,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/flying,Type Hub,200,51,124,https://randompokemongenerator.info/types/flying,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/ghost,Type Hub,200,49,122,https://randompokemongenerator.info/types/ghost,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/grass,Type Hub,200,50,123,https://randompokemongenerator.info/types/grass,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/ground,Type Hub,200,50,123,https://randompokemongenerator.info/types/ground,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/ice,Type Hub,200,47,120,https://randompokemongenerator.info/types/ice,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/normal,Type Hub,200,51,124,https://randompokemongenerator.info/types/normal,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/poison,Type Hub,200,50,123,https://randompokemongenerator.info/types/poison,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/psychic,Type Hub,200,52,125,https://randompokemongenerator.info/types/psychic,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/rock,Type Hub,200,48,121,https://randompokemongenerator.info/types/rock,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/steel,Type Hub,200,49,122,https://randompokemongenerator.info/types/steel,CollectionPage; BreadcrumbList,INDEXABLE
+https://randompokemongenerator.info/types/water,Type Hub,200,50,123,https://randompokemongenerator.info/types/water,CollectionPage; BreadcrumbList,INDEXABLE

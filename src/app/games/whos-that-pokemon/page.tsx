@@ -85,35 +85,35 @@ export default function WhosThatPokemonPage() {
   };
 
   return (
-    <div className="w-full pb-20">
+    <div className="w-full min-h-screen bg-white text-slate-900 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
-        <div className="container mx-auto px-6 text-center">
-          <Link href="/games" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
-          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">👤 Who&apos;s That <span className="text-poke-red italic">Pokémon?</span></h1>
-          <p className="text-slate-500 max-w-md mx-auto">Can you identify the Pokémon from its silhouette?</p>
+        <div className="container mx-auto px-4 sm:px-6 text-center">
+          <Link href="/games" prefetch={false} className="text-xs text-slate-600 hover:text-red-700 font-bold uppercase tracking-widest mb-4 inline-block">← All Games</Link>
+          <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-2">👤 Who&apos;s That <span className="text-red-700 italic">Pokémon?</span></h1>
+          <p className="text-slate-600 max-w-md mx-auto">Can you identify the Pokémon from its silhouette?</p>
         </div>
       </section>
 
       <div className="container mx-auto px-4 py-8 max-w-lg">
         {/* Score bar */}
         <div className="flex justify-between items-center mb-8">
-          <div className="bg-white border border-slate-200 rounded-2xl px-5 py-3 text-center">
-            <p className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Score</p>
+          <div className="bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 text-center">
+            <p className="text-[10px] font-black uppercase text-slate-600 tracking-wider">Score</p>
             <p className="text-2xl font-black text-slate-900">{score}</p>
           </div>
           <div className="text-3xl">👤</div>
-          <div className="bg-white border border-slate-200 rounded-2xl px-5 py-3 text-center">
-            <p className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Streak 🔥</p>
+          <div className="bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 text-center">
+            <p className="text-[10px] font-black uppercase text-slate-600 tracking-wider">Streak 🔥</p>
             <p className="text-2xl font-black text-slate-900">{streak}</p>
           </div>
         </div>
 
         {/* Silhouette card */}
-        <div className="bg-white border-2 border-slate-200 rounded-3xl p-8 text-center mb-6 shadow-lg">
+        <div className="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 text-center mb-6 shadow-lg">
           {loading ? (
             <div className="w-48 h-48 bg-slate-100 rounded-2xl mx-auto animate-pulse" />
           ) : pokemonId ? (
@@ -129,13 +129,13 @@ export default function WhosThatPokemonPage() {
           ) : null}
 
           {gameState !== "playing" && (
-            <div className={`mt-4 font-black text-xl capitalize ${gameState === "correct" ? "text-green-500" : "text-poke-red"}`}>
+            <div className={`mt-4 font-black text-xl capitalize ${gameState === "correct" ? "text-green-700" : "text-red-700"}`}>
               {gameState === "correct" ? "✅ Correct!" : "❌ Wrong!"} It&apos;s <span className="capitalize">{pokemonName}</span>!
             </div>
           )}
 
           {hint && gameState === "playing" && (
-            <div className="mt-4 text-sm text-slate-500 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-2">
+            <div className="mt-4 text-sm text-slate-700 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-2">
               💡 Hint: {hint}
             </div>
           )}
@@ -147,27 +147,28 @@ export default function WhosThatPokemonPage() {
             <div className="flex gap-2">
               <input
                 type="text"
+                aria-label="Guess the Pokémon name"
                 placeholder="Type the Pokémon name..."
                 value={guess}
                 onChange={e => setGuess(e.target.value)}
                 onKeyDown={e => e.key === "Enter" && guess && submitGuess()}
-                className="flex-1 border-2 border-slate-200 rounded-xl px-4 py-3.5 text-sm font-bold text-slate-700 outline-none focus:border-poke-red placeholder:text-slate-300"
+                className="flex-1 min-w-0 w-full border-2 border-slate-300 rounded-xl px-3 sm:px-4 py-3.5 text-sm font-bold text-slate-800 outline-none focus:border-red-700 placeholder:text-slate-500"
               />
-              <button onClick={submitGuess} disabled={!guess} className="px-6 py-3.5 bg-poke-red text-white font-black rounded-xl hover:bg-red-600 transition-colors active:scale-95 disabled:opacity-40">
+              <button onClick={submitGuess} disabled={!guess} className="px-4 sm:px-6 py-3.5 bg-red-700 text-white font-black rounded-xl hover:bg-red-800 transition-colors active:scale-95 disabled:opacity-40 shrink-0">
                 Guess!
               </button>
             </div>
             <div className="flex gap-2">
-              <button onClick={revealHint} disabled={hintsUsed >= 3} className="flex-1 py-2.5 bg-yellow-50 border border-yellow-200 text-yellow-700 font-black rounded-xl text-xs uppercase tracking-wider hover:bg-yellow-100 transition-colors disabled:opacity-40">
+              <button onClick={revealHint} disabled={hintsUsed >= 3} className="flex-1 py-2.5 bg-yellow-50 border border-yellow-200 text-yellow-800 font-black rounded-xl text-xs uppercase tracking-wider hover:bg-yellow-100 transition-colors disabled:opacity-40">
                 💡 Hint ({3 - hintsUsed} left)
               </button>
-              <button onClick={() => setGameState("wrong")} className="flex-1 py-2.5 bg-slate-50 border border-slate-200 text-slate-500 font-black rounded-xl text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors">
+              <button onClick={() => setGameState("wrong")} className="flex-1 py-2.5 bg-slate-100 border border-slate-200 text-slate-700 font-black rounded-xl text-xs uppercase tracking-wider hover:bg-slate-200 transition-colors">
                 Give Up
               </button>
             </div>
           </div>
         ) : (
-          <button onClick={loadNewPokemon} className="w-full flex items-center justify-center gap-2 py-4 bg-poke-red text-white font-black rounded-2xl hover:bg-red-600 transition-colors active:scale-95 text-sm uppercase tracking-wider shadow-lg">
+          <button onClick={loadNewPokemon} className="w-full flex items-center justify-center gap-2 py-4 bg-red-700 text-white font-black rounded-2xl hover:bg-red-800 transition-colors active:scale-95 text-sm uppercase tracking-wider shadow-lg">
             <RefreshCw className="w-4 h-4" /> Next Pokémon
           </button>
         )}
