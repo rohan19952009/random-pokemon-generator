@@ -20,6 +20,18 @@ export interface FusionSpecies {
   abilities: string[];
   hiddenAbilities: string[];
   stats: FusionSpeciesStats;
+  shape?: string;
+  hb?: [number, number, number, number]; // [hx, hy, hw, hh] permille (0..1000)
+  nk?: [number, number, number]; // [nx, ny, scalePermille]
+  tc?: [number, number, number]; // [r, g, b] torso collar fill
+}
+
+export interface AnatomyAdjustments {
+  hx: number; // -24..24 px offset
+  hy: number; // -24..24 px offset
+  hs: number; // 70..140 % head scale
+  flipHead: boolean;
+  invertPalette: boolean;
 }
 
 export interface FusedStatsResult extends FusionSpeciesStats {

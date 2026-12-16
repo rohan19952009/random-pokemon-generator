@@ -44,11 +44,16 @@ import {
   getCustomVariantUrl,
   getSpeciesById,
   hasOfficialIfFusion,
+  type AnatomyAdjustments,
   type FusionSpecies,
   type ShinyMode,
   type SpriteVariant,
 } from "@/lib/fusion-engine";
-import { synthesizeFusionSprite, type SynthMode } from "@/lib/canvas-fusion";
+import {
+  DEFAULT_ANATOMY_ADJUST,
+  synthesizeFusionSprite,
+  type SynthMode,
+} from "@/lib/canvas-fusion";
 
 const jsonLd = [
   {
@@ -111,10 +116,10 @@ type DexFilter = "all" | "if" | "legendary" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 type RandomScope = "all" | "if" | "gen9" | "legendary";
 
 const SYNTH_MODE_LABELS: Record<SynthMode, string> = {
+  anime: "Anime Cel",
   pixel: "Pixel Fusion",
-  palette: "HD Palette Swap",
-  splice: "HD Splice",
-  hybrid: "HD Hybrid",
+  palette: "Palette Form",
+  hybrid: "Crystal Split",
 };
 
 const SHINY_MODE_LABELS: Record<ShinyMode, string> = {
@@ -238,6 +243,7 @@ function FusionSprite({
   preferSynth,
   customVariant = "",
   shinyHue = 0,
+  adjust = DEFAULT_ANATOMY_ADJUST,
   sizeClass = "w-56 h-56",
   compact = false,
   onResolvedUrl,
@@ -250,6 +256,7 @@ function FusionSprite({
   preferSynth: boolean;
   customVariant?: SpriteVariant;
   shinyHue?: number;
+  adjust?: AnatomyAdjustments;
   sizeClass?: string;
   compact?: boolean;
   onResolvedUrl?: (url: string | null) => void;
@@ -271,7 +278,7 @@ function FusionSprite({
   useEffect(() => {
     if (stage !== "synth") return;
     let active = true;
-    synthesizeFusionSprite(head, body, synthMode, core, shinyHue)
+    synthesizeFusionSprite(head, body, synthMode, core, shinyHue, adjust)
       .then((url) => {
         if (active) setSynthUrl(url);
       })
@@ -281,7 +288,7 @@ function FusionSprite({
     return () => {
       active = false;
     };
-  }, [stage, head, body, core, synthMode, shinyHue]);
+  }, [stage, head, body, core, synthMode, shinyHue, adjust]);
 
   const resolvedSrc = stage === "synth" ? synthUrl : remoteSrc;
 
@@ -658,11 +665,12 @@ export default function FusionGeneratorPage() {
   const [lockBody, setLockBody] = useState(false);
   const [lockCore, setLockCore] = useState(false);
 
-  const [synthMode, setSynthMode] = useState<SynthMode>("pixel");
+  const [synthMode, setSynthMode] = useState<SynthMode>("anime");
   const [preferSynth, setPreferSynth] = useState(false);
   const [customVariant, setCustomVariant] = useState<SpriteVariant>("");
   const [availableVariants, setAvailableVariants] = useState<SpriteVariant[]>([""]);
   const [shinyMode, setShinyMode] = useState<ShinyMode>("none");
+  const [adjust, setAdjust] = useState<AnatomyAdjustments>(DEFAULT_ANATOMY_ADJUST);
 
   const [activeStage, setActiveStage] = useState<SpriteStage>("custom");
   const [randomScope, setRandomScope] = useState<RandomScope>("all");
@@ -808,6 +816,24 @@ export default function FusionGeneratorPage() {
         setCoreId(qCore);
         setTripleMode(true);
       }
+      const qMode = params.get("mode") as SynthMode | null;
+      if (qMode && qMode in SYNTH_MODE_LABELS) {
+        setSynthMode(qMode);
+      }
+      const hx = Number(params.get("hx") ?? 0);
+      const hy = Number(params.get("hy") ?? 0);
+      const hs = Number(params.get("hs") ?? 100);
+      const flipHead = params.get("flip") === "1";
+      const invertPalette = params.get("inv") === "1";
+      if (hx || hy || (hs && hs !== 100) || flipHead || invertPalette) {
+        setAdjust({
+          hx: Number.isFinite(hx) ? Math.max(-36, Math.min(36, hx)) : 0,
+          hy: Number.isFinite(hy) ? Math.max(-36, Math.min(36, hy)) : 0,
+          hs: Number.isFinite(hs) ? Math.max(70, Math.min(140, hs)) : 100,
+          flipHead,
+          invertPalette,
+        });
+      }
 
       try {
         const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
@@ -881,9 +907,17 @@ export default function FusionGeneratorPage() {
   };
 
   const handleCopyShareLink = async () => {
-    const query = activeCore
-      ? `?head=${head.id}&body=${body.id}&core=${activeCore.id}`
-      : `?head=${head.id}&body=${body.id}`;
+    const params = new URLSearchParams();
+    params.set("head", String(head.id));
+    params.set("body", String(body.id));
+    if (activeCore) params.set("core", String(activeCore.id));
+    if (synthMode !== "anime") params.set("mode", synthMode);
+    if (adjust.hx !== 0) params.set("hx", String(adjust.hx));
+    if (adjust.hy !== 0) params.set("hy", String(adjust.hy));
+    if (adjust.hs !== 100) params.set("hs", String(adjust.hs));
+    if (adjust.flipHead) params.set("flip", "1");
+    if (adjust.invertPalette) params.set("inv", "1");
+    const query = `?${params.toString()}`;
     const url = `${window.location.origin}/tools/fusion-generator${query}`;
     try {
       await navigator.clipboard.writeText(url);
@@ -1236,7 +1270,7 @@ export default function FusionGeneratorPage() {
             {/* Left: Sprite & Identity */}
             <div className="lg:col-span-5 flex flex-col items-center text-center">
               <FusionSprite
-                key={`${head.id}-${body.id}-${activeCore?.id ?? 0}-${synthMode}-${preferSynth}-${customVariant}-${shinyHue}`}
+                key={`${head.id}-${body.id}-${activeCore?.id ?? 0}-${synthMode}-${preferSynth}-${customVariant}-${shinyHue}-${adjust.hx}-${adjust.hy}-${adjust.hs}-${adjust.flipHead}-${adjust.invertPalette}`}
                 head={head}
                 body={body}
                 core={activeCore}
@@ -1244,6 +1278,7 @@ export default function FusionGeneratorPage() {
                 preferSynth={preferSynth}
                 customVariant={customVariant}
                 shinyHue={shinyHue}
+                adjust={adjust}
                 sizeClass="w-56 h-56 md:w-64 md:h-64"
                 onResolvedUrl={setActiveSpriteUrl}
                 onStageChange={setActiveStage}
@@ -1299,22 +1334,137 @@ export default function FusionGeneratorPage() {
                 )}
 
                 {showSynthControls && (
-                  <div className="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-white/[0.03] p-1 border border-white/10">
-                    {(["pixel", "palette", "splice", "hybrid"] as SynthMode[]).map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => setSynthMode(mode)}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors ${
-                          synthMode === mode
-                            ? "bg-violet-500/30 text-violet-100 border border-violet-400/50"
-                            : "text-lab-text-muted hover:text-lab-text"
-                        }`}
-                      >
-                        {SYNTH_MODE_LABELS[mode]}
-                      </button>
-                    ))}
-                  </div>
+                  <>
+                    <div className="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-white/[0.03] p-1 border border-white/10">
+                      {(["anime", "pixel", "palette", "hybrid"] as SynthMode[]).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => setSynthMode(mode)}
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors ${
+                            synthMode === mode
+                              ? "bg-violet-500/30 text-violet-100 border border-violet-400/50"
+                              : "text-lab-text-muted hover:text-lab-text"
+                          }`}
+                        >
+                          {SYNTH_MODE_LABELS[mode]}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Precision Anatomy Tuner (Nudge, Scale, Flip & Palette Swap) */}
+                    <div className="w-full max-w-xs rounded-xl bg-white/[0.03] border border-white/10 p-2.5 space-y-2 text-[10px]">
+                      <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                        <span className="font-black uppercase tracking-wider text-lab-accent">
+                          Anatomy Tuner
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setAdjust((a) => ({ ...a, flipHead: !a.flipHead }))}
+                            className={`px-2 py-0.5 rounded font-bold border ${
+                              adjust.flipHead
+                                ? "bg-lab-accent/20 border-lab-accent/50 text-lab-accent"
+                                : "bg-white/5 border-white/10 text-slate-300"
+                            }`}
+                          >
+                            Flip Head
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, invertPalette: !a.invertPalette }))
+                            }
+                            className={`px-2 py-0.5 rounded font-bold border ${
+                              adjust.invertPalette
+                                ? "bg-violet-500/25 border-violet-400/50 text-violet-200"
+                                : "bg-white/5 border-white/10 text-slate-300"
+                            }`}
+                          >
+                            {adjust.invertPalette ? "Head→Body Colors" : "Body→Head Colors"}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            aria-label="Move head left"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, hx: Math.max(-36, a.hx - 6) }))
+                            }
+                            className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-bold"
+                          >
+                            ←
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Move head up"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, hy: Math.max(-36, a.hy - 6) }))
+                            }
+                            className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-bold"
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Move head down"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, hy: Math.min(36, a.hy + 6) }))
+                            }
+                            className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-bold"
+                          >
+                            ↓
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Move head right"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, hx: Math.min(36, a.hx + 6) }))
+                            }
+                            className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-bold"
+                          >
+                            →
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            aria-label="Shrink head"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, hs: Math.max(70, a.hs - 10) }))
+                            }
+                            className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-bold"
+                          >
+                            −
+                          </button>
+                          <span className="font-mono text-slate-300 w-9 text-center">
+                            {adjust.hs}%
+                          </span>
+                          <button
+                            type="button"
+                            aria-label="Enlarge head"
+                            onClick={() =>
+                              setAdjust((a) => ({ ...a, hs: Math.min(140, a.hs + 10) }))
+                            }
+                            className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-bold"
+                          >
+                            +
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setAdjust(DEFAULT_ANATOMY_ADJUST)}
+                            className="px-1.5 py-1 rounded text-slate-400 hover:text-lab-accent"
+                          >
+                            Reset
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </>
                 )}
 
                 {/* Shiny Fusion Selector */}
