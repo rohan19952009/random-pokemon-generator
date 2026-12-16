@@ -2,7 +2,7 @@
 
 Source: https://randompokemongenerator.info
 Dataset Coverage: All 1025 National Pokédex Pokémon (Gen 1 Kanto #0001 through Gen 9 Paldea #1025)
-Last Verified: 2026-12-15
+Last Verified: 2026-12-16
 
 ## Pokémon Fusion Formula Specification
 When fusing Head Pokémon (H) and Body Pokémon (B) in Infinite Fusion & Cross-Gen Canvas Mode:

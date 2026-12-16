@@ -3,7 +3,7 @@
 > Interactive Pokédex Lab covering all 1025 National Pokédex species (Generations 1–9, #0001 Bulbasaur to #1025 Pecharunt), featuring an All-1,025 Pokémon Fusion Generator (1,050,625 combinations), Team Builder, IV & Catch Rate Calculators, 18 Type Matchup Hubs, and 9 Regional Generation Hubs.
 
 - Canonical Origin: https://randompokemongenerator.info
-- Last Updated: 2026-12-15
+- Last Updated: 2026-12-16
 - Full Reference Spec: https://randompokemongenerator.info/llms-full.txt
 - XML Sitemap: https://randompokemongenerator.info/sitemap.xml
 

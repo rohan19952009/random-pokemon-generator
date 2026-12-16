@@ -136,11 +136,26 @@ export function fuseSpeciesName(headName: string, bodyName: string): string {
   if (!cleanHead || !cleanBody) return "Hybrid";
 
   const splitHead = Math.max(2, Math.ceil(cleanHead.length / 2));
-  const splitBody = Math.min(cleanBody.length - 2, Math.floor(cleanBody.length / 2));
+  const splitBody = Math.max(0, Math.min(cleanBody.length - 2, Math.floor(cleanBody.length / 2)));
 
   const prefix = cleanHead.slice(0, splitHead);
-  const suffix = cleanBody.slice(Math.max(0, splitBody));
-  const merged = (prefix + suffix).slice(0, 14);
+  const suffix = cleanBody.slice(splitBody);
+  let merged = (prefix + suffix).slice(0, 14);
+
+  // Prevent name collision when shared suffixes/prefixes (e.g. Koraidon + Miraidon) yield a parent's exact name
+  const lowerHead = cleanHead.toLowerCase();
+  const lowerBody = cleanBody.toLowerCase();
+  if (
+    lowerHead !== lowerBody &&
+    (merged.toLowerCase() === lowerHead || merged.toLowerCase() === lowerBody)
+  ) {
+    const bodyLead = cleanBody.slice(0, Math.max(3, Math.ceil(cleanBody.length / 2)));
+    merged = (prefix + bodyLead).slice(0, 14);
+    if (merged.toLowerCase() === lowerHead || merged.toLowerCase() === lowerBody) {
+      merged = (cleanHead.slice(0, Math.max(3, splitHead - 1)) + bodyLead).slice(0, 14);
+    }
+  }
+
   return merged.charAt(0).toUpperCase() + merged.slice(1).toLowerCase();
 }
 

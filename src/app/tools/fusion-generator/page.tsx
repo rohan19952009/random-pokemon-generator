@@ -418,7 +418,9 @@ function SpeciesSelector({
     });
 
     const q = query.trim().toLowerCase().replace(/^#/, "");
-    if (!q) return basePool.slice(0, 80);
+    // Only cap unfiltered "all" at 100 for fast DOM rendering; specific Gen/IF/Legend filters show every species (up to 160 in a single gen)
+    const maxItems = dexFilter === "all" && !q ? 100 : 180;
+    if (!q) return basePool.slice(0, maxItems);
 
     return basePool
       .filter(
@@ -429,7 +431,7 @@ function SpeciesSelector({
           `g${s.gen}` === q ||
           s.types.some((t) => t.includes(q))
       )
-      .slice(0, 80);
+      .slice(0, maxItems);
   }, [query, dexFilter]);
 
   return (
@@ -517,6 +519,11 @@ function SpeciesSelector({
                 {opt.label}
               </button>
             ))}
+          </div>
+
+          <div className="px-2 py-1 border-b border-white/5 flex items-center justify-between text-[9px] font-mono text-slate-400 bg-[#0d1117]">
+            <span>Showing {filtered.length} Pokémon</span>
+            <span>{dexFilter === "all" ? "Select G1–G9 or search #ID" : "Full filter loaded"}</span>
           </div>
 
           <div className="max-h-60 overflow-y-auto divide-y divide-white/[0.04]">
@@ -634,8 +641,8 @@ const STAT_ROWS = [
 ] as const;
 
 const RANDOM_SCOPE_OPTIONS: { id: RandomScope; label: string }[] = [
-  { id: "all", label: "All 1,025" },
-  { id: "if", label: "IF Sprites" },
+  { id: "all", label: "All Gens" },
+  { id: "if", label: "IF Vault" },
   { id: "gen9", label: "Gen 9" },
   { id: "legendary", label: "Legendaries" },
 ];
@@ -837,6 +844,16 @@ export default function FusionGeneratorPage() {
       if (nextCoreId && c) {
         setCoreId(c.id);
         setTripleMode(true);
+      }
+      if (typeof window !== "undefined") {
+        const query = c && (tripleMode || nextCoreId)
+          ? `?head=${h.id}&body=${b.id}&core=${c.id}`
+          : `?head=${h.id}&body=${b.id}`;
+        try {
+          window.history.replaceState(null, "", query);
+        } catch {
+          // Ignore history API restrictions
+        }
       }
       recordHistory(h, b, tripleMode || nextCoreId ? c : undefined);
     },
@@ -1173,7 +1190,7 @@ export default function FusionGeneratorPage() {
         {/* Primary Fusion Output Card */}
         <div
           ref={stageRef}
-          className="glass-card p-6 md:p-10 relative overflow-hidden bg-gradient-to-br from-lab-accent/[0.06] to-transparent border-lab-accent/30 shadow-[0_0_60px_rgba(0,242,255,0.12)]"
+          className="scroll-mt-24 glass-card p-6 md:p-10 relative overflow-hidden bg-gradient-to-br from-lab-accent/[0.06] to-transparent border-lab-accent/30 shadow-[0_0_60px_rgba(0,242,255,0.12)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-white/10">
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-lab-accent">

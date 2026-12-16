@@ -546,35 +546,49 @@ function suppressBodyHead(
 }
 
 /**
- * Re-inks crisp 1px dark outline (#181c28) around sprite edges in Pixel Fusion mode.
+ * Quantizes alpha + colors cleanly on SV 3D 96x96 thumbnails and re-inks crisp 1px
+ * dark pixel-art outlines so Gen 8-9 Pokémon match classic Gen 5 pixel style.
  */
-function addPixelOutline(canvas: HTMLCanvasElement): void {
+function crispenPixelSprite(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width, height } = canvas;
   const srcData = ctx.getImageData(0, 0, width, height);
-  const dstData = ctx.createImageData(width, height);
   const s = srcData.data;
-  const d = dstData.data;
 
+  // Step 1: Remove muddy anti-aliased semi-transparency and snap RGB slightly into retro steps
+  for (let i = 0; i < s.length; i += 4) {
+    if (s[i + 3] < 115) {
+      s[i + 3] = 0;
+    } else {
+      s[i] = Math.min(255, Math.round(s[i] / 8) * 8);
+      s[i + 1] = Math.min(255, Math.round(s[i + 1] / 8) * 8);
+      s[i + 2] = Math.min(255, Math.round(s[i + 2] / 8) * 8);
+      s[i + 3] = 255;
+    }
+  }
+
+  const dstData = ctx.createImageData(width, height);
+  const d = dstData.data;
   d.set(s);
 
+  // Step 2: 1px dark outline around fully opaque pixel silhouette
   for (let y = 1; y < height - 1; y++) {
     for (let x = 1; x < width - 1; x++) {
       const idx = (y * width + x) * 4;
-      if (s[idx + 3] > 60) continue;
+      if (s[idx + 3] > 0) continue;
 
       const hasOpaqueNeighbor =
-        s[((y - 1) * width + x) * 4 + 3] > 160 ||
-        s[((y + 1) * width + x) * 4 + 3] > 160 ||
-        s[(y * width + (x - 1)) * 4 + 3] > 160 ||
-        s[(y * width + (x + 1)) * 4 + 3] > 160;
+        s[((y - 1) * width + x) * 4 + 3] > 0 ||
+        s[((y + 1) * width + x) * 4 + 3] > 0 ||
+        s[(y * width + (x - 1)) * 4 + 3] > 0 ||
+        s[(y * width + (x + 1)) * 4 + 3] > 0;
 
       if (hasOpaqueNeighbor) {
-        d[idx] = 24;
-        d[idx + 1] = 28;
-        d[idx + 2] = 40;
-        d[idx + 3] = 235;
+        d[idx] = 22;
+        d[idx + 1] = 26;
+        d[idx + 2] = 38;
+        d[idx + 3] = 255;
       }
     }
   }
@@ -737,7 +751,7 @@ export async function synthesizeFusionSprite(
       const hy = Math.max(2, Math.round(anchorY - hh * 0.42));
 
       wCtx.drawImage(headStamp, hx, hy, hw, hh);
-      addPixelOutline(workOut);
+      crispenPixelSprite(workOut);
       if (shinyHue !== 0) applyHueShiftCanvas(workOut, shinyHue);
 
       outCtx.imageSmoothingEnabled = false;
@@ -768,6 +782,7 @@ export async function synthesizeFusionSprite(
       outCtx.drawImage(hdOut, 0, 0);
     }
   } else if (mode === "hybrid") {
+    // Crisp harmonized 50/50 split blend: zero semi-transparent ghost overlap
     const hdOut = document.createElement("canvas");
     hdOut.width = OUTPUT_SIZE;
     hdOut.height = OUTPUT_SIZE;
@@ -776,53 +791,75 @@ export async function synthesizeFusionSprite(
       const bScale = Math.min((OUTPUT_SIZE * 0.78) / bodyBounds.w, (OUTPUT_SIZE * 0.78) / bodyBounds.h);
       const bw = bodyBounds.w * bScale;
       const bh = bodyBounds.h * bScale;
-      hCtx.drawImage(
-        recoloredBody,
-        bodyBounds.x,
-        bodyBounds.y,
-        bodyBounds.w,
-        bodyBounds.h,
-        OUTPUT_SIZE * 0.54 - bw / 2,
-        OUTPUT_SIZE * 0.56 - bh / 2,
-        bw,
-        bh
-      );
 
-      const overlay = document.createElement("canvas");
-      overlay.width = OUTPUT_SIZE;
-      overlay.height = OUTPUT_SIZE;
-      const oCtx = overlay.getContext("2d");
-      if (oCtx) {
+      const rightLayer = document.createElement("canvas");
+      rightLayer.width = OUTPUT_SIZE;
+      rightLayer.height = OUTPUT_SIZE;
+      const rCtx = rightLayer.getContext("2d");
+      if (rCtx) {
+        rCtx.drawImage(
+          recoloredBody,
+          bodyBounds.x,
+          bodyBounds.y,
+          bodyBounds.w,
+          bodyBounds.h,
+          OUTPUT_SIZE * 0.52 - bw / 2,
+          OUTPUT_SIZE * 0.52 - bh / 2,
+          bw,
+          bh
+        );
+        rCtx.globalCompositeOperation = "destination-in";
+        const rMask = rCtx.createLinearGradient(OUTPUT_SIZE * 0.44, 0, OUTPUT_SIZE * 0.56, OUTPUT_SIZE);
+        rMask.addColorStop(0, "rgba(255,255,255,0)");
+        rMask.addColorStop(0.45, "rgba(255,255,255,0)");
+        rMask.addColorStop(0.55, "rgba(255,255,255,1)");
+        rMask.addColorStop(1, "rgba(255,255,255,1)");
+        rCtx.fillStyle = rMask;
+        rCtx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+        hCtx.drawImage(rightLayer, 0, 0);
+      }
+
+      const leftLayer = document.createElement("canvas");
+      leftLayer.width = OUTPUT_SIZE;
+      leftLayer.height = OUTPUT_SIZE;
+      const lCtx = leftLayer.getContext("2d");
+      if (lCtx) {
         const workingHead = core
           ? recolorCanvasKMeans(
               headCanvas,
               donorPalette,
               extractKMeansPalette(headCanvas, head.types[0], 5),
-              0.45
+              0.72
             )
-          : headCanvas;
-        const hScale = Math.min((OUTPUT_SIZE * 0.64) / headBounds.w, (OUTPUT_SIZE * 0.64) / headBounds.h);
+          : recolorCanvasKMeans(
+              headCanvas,
+              bodyPalette,
+              extractKMeansPalette(headCanvas, head.types[0], 5),
+              0.28
+            );
+        const hScale = Math.min((OUTPUT_SIZE * 0.74) / headBounds.w, (OUTPUT_SIZE * 0.74) / headBounds.h);
         const hw = headBounds.w * hScale;
         const hh = headBounds.h * hScale;
-        oCtx.drawImage(
+        lCtx.drawImage(
           workingHead,
           headBounds.x,
           headBounds.y,
           headBounds.w,
           headBounds.h,
-          OUTPUT_SIZE * 0.42 - hw / 2,
-          OUTPUT_SIZE * 0.4 - hh / 2,
+          OUTPUT_SIZE * 0.48 - hw / 2,
+          OUTPUT_SIZE * 0.48 - hh / 2,
           hw,
           hh
         );
-        oCtx.globalCompositeOperation = "destination-in";
-        const mask = oCtx.createLinearGradient(0, 0, OUTPUT_SIZE * 0.85, OUTPUT_SIZE * 0.85);
-        mask.addColorStop(0, "rgba(255,255,255,0.96)");
-        mask.addColorStop(0.5, "rgba(255,255,255,0.72)");
-        mask.addColorStop(0.84, "rgba(255,255,255,0)");
-        oCtx.fillStyle = mask;
-        oCtx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
-        hCtx.drawImage(overlay, 0, 0);
+        lCtx.globalCompositeOperation = "destination-in";
+        const lMask = lCtx.createLinearGradient(OUTPUT_SIZE * 0.44, 0, OUTPUT_SIZE * 0.56, OUTPUT_SIZE);
+        lMask.addColorStop(0, "rgba(255,255,255,1)");
+        lMask.addColorStop(0.45, "rgba(255,255,255,1)");
+        lMask.addColorStop(0.55, "rgba(255,255,255,0)");
+        lMask.addColorStop(1, "rgba(255,255,255,0)");
+        lCtx.fillStyle = lMask;
+        lCtx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+        hCtx.drawImage(leftLayer, 0, 0);
       }
       if (shinyHue !== 0) applyHueShiftCanvas(hdOut, shinyHue);
       outCtx.drawImage(hdOut, 0, 0);
