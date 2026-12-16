@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "Pokémon Team Planner - Build & Analyze Random Teams",
-  description: "Build a balanced Pokémon team of 6 random Pokémon and instantly analyze type coverage, weaknesses, and team balance. Free online Pokémon team builder tool.",
-  alternates: { canonical: "https://randompokemongenerator.info/tools/team-planner" },
-  openGraph: {
-    title: "Pokémon Team Planner | Random Pokémon Generator",
-    description: "Generate and analyze a random Pokémon team. Check type coverage and weaknesses instantly.",
-    url: "https://randompokemongenerator.info/tools/team-planner",
-  },
-  keywords: ["pokemon team planner", "pokemon team builder", "pokemon type coverage", "random pokemon team", "pokemon team weakness analyzer"],
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pokémon Team Planner — 6-Slot Builder & Coverage",
+  description:
+    "Build and balance a 6-Pokémon roster with instant offensive type coverage, defensive weaknesses, and random squad rolling.",
+  path: "/tools/team-planner",
+  ogTitle: "Pokémon Team Planner & Coverage Analyzer",
+  keywords: [
+    "pokemon team planner",
+    "pokemon team builder",
+    "pokemon type coverage analyzer",
+    "random pokemon team",
+  ],
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

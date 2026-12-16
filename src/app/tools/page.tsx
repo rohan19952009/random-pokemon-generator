@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Wrench, Gamepad2, ChevronRight, Sparkles, Swords, Heart, Calculator, Dna, Star, Brain, HelpCircle, Flame, TrendingUp, Zap, GitCompare, ShieldCheck, Activity, type LucideIcon } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Random Pokémon Discovery Tools | Random Pokemon Generator",
+  title: { absolute: "Random Pokémon Tools — Calculators, Fusion & Team Planner" },
   description: "Access our collection of random Pokémon tools: Team Builder, IV Calculator, Shiny Odds, Catch Rate, Fusion Generator, and more.",
   alternates: { canonical: "https://randompokemongenerator.info/tools" },
   openGraph: {

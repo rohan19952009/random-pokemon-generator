@@ -40,6 +40,7 @@ const TOOLS = [
 ];
 
 const HUBS = [
+  { href: "/pokemon", label: "All 1,025 Pokémon Hub", icon: Sparkles, desc: "Browse Gen 1–9 directory & fusion hubs" },
   { href: "/fusions", label: "Fusion Encyclopedia", icon: Dna, desc: "Top Gen 1–9 pairings & formulas" },
   { href: "/types", label: "All 18 Pokémon Types", icon: Layers, desc: "Type charts, top stats & fusions" },
   { href: "/generations", label: "All 9 Generations", icon: Globe, desc: "Kanto through Paldea hubs" },

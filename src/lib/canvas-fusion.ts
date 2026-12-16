@@ -775,6 +775,7 @@ export async function synthesizeFusionSprite(
       outCtx.drawImage(hdOut, 0, 0);
     }
   } else if (mode === "hybrid") {
+    await new Promise((r) => setTimeout(r, 0));
     const bodyOpaque = computeOpaqueBox(bodyCanvas);
     const headOpaque = computeOpaqueBox(headCanvas);
     const bodyPalette = extractKMeansPalette(bodyCanvas, body.types[0], 5);
@@ -868,6 +869,7 @@ export async function synthesizeFusionSprite(
       outCtx.drawImage(hdOut, 0, 0);
     }
   } else {
+    await new Promise((r) => setTimeout(r, 0));
     // "anime": Full Sugimori Artwork + Precomputed Cranial/Neck Landmarks + Torso Inpaint
     const hdOut = document.createElement("canvas");
     hdOut.width = OUTPUT_SIZE;

@@ -5,6 +5,17 @@ import { RefreshCw, Copy, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Pokémon Nickname Generator",
+  description:
+    "Generate elemental-type nicknames and creative battle titles for any of 1,025 Pokémon across Generations 1–9.",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "All",
+  url: "https://randompokemongenerator.info/tools/nickname-generator",
+};
+
 const TYPE_NICKNAMES: Record<string, string[]> = {
   fire: ["Blaze","Ember","Cinder","Scorch","Inferno","Vulcan","Ignis","Pyro","Ash","Flicker"],
   water: ["Aqua","Tide","Splash","Marina","Coral","Ripple","Torrent","Brine","Poseidon","Reef"],
@@ -123,6 +134,7 @@ export default function NicknameGeneratorPage() {
 
   return (
     <div className="w-full pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
           <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>

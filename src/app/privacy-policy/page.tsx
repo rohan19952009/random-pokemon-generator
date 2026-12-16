@@ -1,17 +1,23 @@
 import { Metadata } from "next";
 import { Shield, Eye, Cookie, Info, Activity } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Random Pokemon Generator",
-  description: "Official privacy policy for Random Pokemon Generator. Learn how we handle your data and session information.",
-  alternates: {
-    canonical: "https://randompokemongenerator.info/privacy-policy",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy — Data & Local Storage",
+  description:
+    "Official privacy policy for Random Pokemon Generator. Review local browser storage, analytics telemetry, cookies, and opt-out controls.",
+  path: "/privacy-policy",
+  ogTitle: "Privacy Policy | Random Pokemon Generator",
+});
 
 export default function PrivacyPolicy() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy-policy" },
+  ]);
   return (
     <main className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="flex items-center gap-3 mb-10">
         <div className="w-10 h-[1px] bg-lab-accent" />
         <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic">Privacy <span className="text-lab-accent text-glow">Policy</span></h1>

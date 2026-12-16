@@ -1,0 +1,32 @@
+keyword,cluster,intent,canonical_url,priority,search_volume,kd
+pokemon fusion generator,Primary Generator,Generator,https://randompokemongenerator.info/tools/fusion-generator,P0,Unavailable,Unavailable
+random pokemon generator,Primary Generator,Generator,https://randompokemongenerator.info/,P0,Unavailable,Unavailable
+pokemon fusion generator all generations,Primary Generator,Generator,https://randompokemongenerator.info/tools/fusion-generator,P0,Unavailable,Unavailable
+random pokemon fusion generator,Primary Generator,Generator,https://randompokemongenerator.info/tools/fusion-generator,P0,Unavailable,Unavailable
+pokemon combiner,Primary Generator,Generator,https://randompokemongenerator.info/tools/fusion-generator,P1,Unavailable,Unavailable
+pokemon infinite fusion generator,Primary Generator,Generator,https://randompokemongenerator.info/tools/fusion-generator,P1,Unavailable,Unavailable
+pokemon type weakness calculator,Calculator,Calculator,https://randompokemongenerator.info/tools/type-weakness,P0,Unavailable,Unavailable
+pokemon iv calculator,Calculator,Calculator,https://randompokemongenerator.info/tools/iv-calculator,P1,Unavailable,Unavailable
+pokemon catch rate calculator,Calculator,Calculator,https://randompokemongenerator.info/tools/catch-rate,P1,Unavailable,Unavailable
+pokemon shiny odds calculator,Calculator,Calculator,https://randompokemongenerator.info/tools/shiny-odds,P1,Unavailable,Unavailable
+pokemon team builder,Calculator,Calculator,https://randompokemongenerator.info/tools/team-planner,P1,Unavailable,Unavailable
+pokemon stat comparison,Comparison,Comparison,https://randompokemongenerator.info/tools/compare,P1,Unavailable,Unavailable
+best pokemon fusions,Discovery,Informational,https://randompokemongenerator.info/fusions,P1,Unavailable,Unavailable
+all 1025 pokemon list,Discovery,Informational,https://randompokemongenerator.info/pokemon,P1,Unavailable,Unavailable
+how pokemon fusion works,Informational,Informational,https://randompokemongenerator.info/how-it-works,P1,Unavailable,Unavailable
+pikachu fusion,Parent Hub,Combination,https://randompokemongenerator.info/pokemon/pikachu/fusions,P1,Unavailable,Unavailable
+charizard fusion,Parent Hub,Combination,https://randompokemongenerator.info/pokemon/charizard/fusions,P1,Unavailable,Unavailable
+mewtwo fusion,Parent Hub,Combination,https://randompokemongenerator.info/pokemon/mewtwo/fusions,P1,Unavailable,Unavailable
+lucario fusion,Parent Hub,Combination,https://randompokemongenerator.info/pokemon/lucario/fusions,P1,Unavailable,Unavailable
+gengar fusion,Parent Hub,Combination,https://randompokemongenerator.info/pokemon/gengar/fusions,P1,Unavailable,Unavailable
+umbreon fusion,Parent Hub,Combination,https://randompokemongenerator.info/pokemon/umbreon/fusions,P1,Unavailable,Unavailable
+pikachu charizard fusion,Pair Detail,Combination,https://randompokemongenerator.info/fusion/pikachu/charizard,P1,Unavailable,Unavailable
+charizard pikachu fusion,Pair Detail,Combination,https://randompokemongenerator.info/fusion/charizard/pikachu,P1,Unavailable,Unavailable
+umbreon espeon fusion,Pair Detail,Combination,https://randompokemongenerator.info/fusion/umbreon/espeon,P1,Unavailable,Unavailable
+espeon umbreon fusion,Pair Detail,Combination,https://randompokemongenerator.info/fusion/espeon/umbreon,P1,Unavailable,Unavailable
+lucario greninja fusion,Pair Detail,Combination,https://randompokemongenerator.info/fusion/lucario/greninja,P1,Unavailable,Unavailable
+miraidon charizard fusion,Pair Detail,Combination,https://randompokemongenerator.info/fusion/miraidon/charizard,P1,Unavailable,Unavailable
+dragon type pokemon generator,Type Hub,Informational,https://randompokemongenerator.info/types/dragon,P2,Unavailable,Unavailable
+gen 9 paldea pokemon generator,Generation Hub,Informational,https://randompokemongenerator.info/generations/gen-9-paldea,P2,Unavailable,Unavailable
+pokemon wordle,Game,Entertainment,https://randompokemongenerator.info/games/pokemon-wordle,P2,Unavailable,Unavailable
+whos that pokemon game,Game,Entertainment,https://randompokemongenerator.info/games/whos-that-pokemon,P2,Unavailable,Unavailable

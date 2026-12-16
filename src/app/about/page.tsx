@@ -1,17 +1,24 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { Activity, Info, Shield, Cpu, Target } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "About | Random Pokemon Generator",
-  description: "Learn about the mission, technical features, and the team behind the world's most advanced Random Pokemon Generator.",
-  alternates: {
-    canonical: "https://randompokemongenerator.info/about",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Random Pokemon Generator — Methodology & Team",
+  description:
+    "Learn how Random Pokemon Generator builds Gen 1–9 tools, calculates weighted Pokémon fusion stats, credits community sprite artists, and protects user privacy.",
+  path: "/about",
+  ogTitle: "About Random Pokemon Generator",
+});
 
 export default function About() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
   return (
     <main className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="flex items-center gap-3 mb-10">
         <div className="w-10 h-[1px] bg-lab-accent" />
         <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic">About <span className="text-lab-accent text-glow">Our Mission</span></h1>
@@ -64,7 +71,10 @@ export default function About() {
               Community Support
             </h2>
             <p className="text-lab-text-muted leading-relaxed">
-              We are constantly refining our tools based on your feedback. If you find any issues or have suggestions for new features, please reach out to us. Thank you for choosing <strong className="text-lab-text">Random Pokemon Generator</strong>.
+              We continually refine our tools based on trainer feedback. Review our{" "}
+              <Link href="/how-it-works" className="text-lab-accent underline hover:text-lab-text">fusion formula methodology</Link>,{" "}
+              <Link href="/credits" className="text-lab-accent underline hover:text-lab-text">sprite credits &amp; fan-site disclosure</Link>, or reach us via our{" "}
+              <Link href="/contact" className="text-lab-accent underline hover:text-lab-text">contact page</Link>.
             </p>
           </section>
         </div>

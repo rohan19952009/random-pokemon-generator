@@ -137,3 +137,17 @@ body {
 .stat-bar-fill {
   transition: width 0.5s ease-out;
 }
+
+/* Mobile Core Web Vitals optimization: avoid multi-layer backdrop-filter compositing on mobile & defer offscreen layout */
+@media (max-width: 767px) {
+  .glass-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(15, 23, 42, 0.92);
+  }
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}

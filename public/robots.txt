@@ -48,4 +48,3 @@ Allow: /
 Disallow: /private/
 
 Sitemap: https://randompokemongenerator.info/sitemap.xml
-Sitemap: https://randompokemongenerator.info/sitemap_index.xml

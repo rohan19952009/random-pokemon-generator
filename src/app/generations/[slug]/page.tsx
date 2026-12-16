@@ -5,6 +5,7 @@ import { ArrowRight, Crown, Dna, Globe } from "lucide-react";
 import ScopedGeneratorWidget from "@/components/ScopedGeneratorWidget";
 import { computeBst, getOfficialArtworkUrl, getSpeciesById } from "@/lib/fusion-engine";
 import { GENERATION_META, TYPE_META, getGenerationMetaBySlug, getSpeciesByGeneration } from "@/lib/pseo-data";
+import { buildPageMetadata } from "@/lib/seo-utils";
 
 export function generateStaticParams() {
   return GENERATION_META.map((g) => ({ slug: g.slug }));
@@ -20,18 +21,12 @@ export async function generateMetadata({
   if (!meta) return {};
   const data = getSpeciesByGeneration(meta.gen);
 
-  return {
-    title: `${meta.label} Random Pokémon Generator, Starters & Top Fusions (${data.count} Species)`,
-    description: `Generate random ${meta.region} Pokémon (${meta.dexRange}) from ${meta.games}. Explore all ${data.count} ${meta.label} species, starters, legendaries, and top fusions.`,
-    alternates: {
-      canonical: `https://randompokemongenerator.info/generations/${meta.slug}`,
-    },
-    openGraph: {
-      title: `${meta.label} Pokémon Hub | Random Pokemon Generator`,
-      description: `All ${data.count} Pokémon from ${meta.region} (${meta.dexRange}) with starter trios, type breakdown, top BST leaders, and fusion links.`,
-      url: `https://randompokemongenerator.info/generations/${meta.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `Gen ${meta.gen} (${meta.region}) Pokémon & Fusions (${data.count} Species)`,
+    description: `Generate random ${meta.region} Pokémon (${meta.dexRange}) from ${meta.games}. View starters, legendaries, and top Gen ${meta.gen} fusions.`,
+    path: `/generations/${meta.slug}`,
+    ogTitle: `${meta.label} Pokémon Hub (${data.count} Species)`,
+  });
 }
 
 export default async function GenerationHubPage({

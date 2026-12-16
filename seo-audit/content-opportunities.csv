@@ -1,0 +1,4 @@
+wave,opportunity,target_template,rationale,status
+Wave 2,Top 50 Additional Parent Hubs based on 28-day GSC impressions,/pokemon/[slug]/fusions,Expand only where query impressions confirm demand,Planned
+Wave 2,Top 100 Bidirectional Pairs with IF Vault Custom Sprites,/fusion/[head]/[body],Expand directional pairs after verifying zero thin/duplicate overlap,Planned
+Wave 3,Interactive Defense Matrix Guide (Zero & 1x Weakness Combinations),/fusions,Data-driven guide earned backlink asset,Planned

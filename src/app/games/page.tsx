@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, HelpCircle, Brain, Flame, Activity, Terminal } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "Free Pokémon Games | Random Pokemon Generator",
-  description: "Play free Pokémon mini-games! Guess the silhouette in 'Who's That Pokémon', solve 'Pokémon Wordle', and vote in 'Smash or Pass'. No download required.",
-  alternates: { canonical: "https://randompokemongenerator.info/games" },
-  openGraph: {
-    title: "Free Pokémon Games | Random Pokemon Generator",
-    description: "Play Who's That Pokémon, Pokémon Wordle, and Smash or Pass for free in your browser.",
-    url: "https://randompokemongenerator.info/games",
-  },
-  keywords: ["free pokemon games", "pokemon wordle online", "whos that pokemon game", "smash or pass pokemon", "random pokemon games"],
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Free Pokémon Mini-Games Online — Quiz & Wordle",
+  description:
+    "Play Who's That Pokémon, Pokémon Wordle, and Smash or Pass across all 1,025 Gen 1–9 species free in your browser with no download.",
+  path: "/games",
+  ogTitle: "Free Pokémon Mini-Games | Random Pokemon Generator",
+  keywords: [
+    "free pokemon games",
+    "pokemon wordle online",
+    "whos that pokemon game",
+    "smash or pass pokemon",
+    "random pokemon games",
+  ],
+});
 
 const games = [
   { title: "Who's That Pokémon?", description: "The classic guessing game — identify the Pokémon from its shadow silhouette. Use hints if you get stuck!", href: "/games/whos-that-pokemon", icon: HelpCircle, badge: "CLASSIC", emoji: "👤" },
@@ -21,8 +25,13 @@ const games = [
 ];
 
 export default function GamesPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Pokémon Games", path: "/games" },
+  ]);
   return (
     <div className="w-full pb-32">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">
             <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-lab-accent/30 bg-lab-accent/5 mb-8">

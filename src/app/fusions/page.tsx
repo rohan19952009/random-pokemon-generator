@@ -3,21 +3,15 @@ import Link from "next/link";
 import { ArrowRight, Dna, Sparkles, Wand2 } from "lucide-react";
 import { getOfficialArtworkUrl } from "@/lib/fusion-engine";
 import { CURATED_FUSION_SHOWCASE, GENERATION_META, TYPE_META } from "@/lib/pseo-data";
+import { buildPageMetadata, toPokemonSlug } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "All-1,025 Pokémon Fusion Encyclopedia — Best Combinations & Formulas",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pokémon Fusion Encyclopedia — Best Gen 1–9 Pairs",
   description:
-    "Explore the top competitive, iconic, Gen 9 Paldea, and zero/single-weakness Pokémon fusions across all 1,025 species. Includes weighted stat formulas and 1-click links to generate every fusion live.",
-  alternates: {
-    canonical: "https://randompokemongenerator.info/fusions",
-  },
-  openGraph: {
-    title: "Pokémon Fusion Encyclopedia (All 1,025 Gen 1–9) | Random Pokemon Generator",
-    description:
-      "24 curated top Pokémon fusions with stats, battle roles, defensive weaknesses, and official fusion formulas.",
-    url: "https://randompokemongenerator.info/fusions",
-  },
-};
+    "Explore 24 top competitive, iconic, Gen 9 Paldea, and zero-weakness Pokémon fusions with weighted stat formulas and live fusion links.",
+  path: "/fusions",
+  ogTitle: "All-1,025 Pokémon Fusion Encyclopedia",
+});
 
 const CATEGORIES = [
   "Competitive S+ Tier",
@@ -127,7 +121,7 @@ export default function FusionsEncyclopediaPage() {
                 {items.map((item) => (
                   <Link
                     key={`${item.head.id}-${item.body.id}`}
-                    href={`/tools/fusion-generator?head=${item.head.id}&body=${item.body.id}`}
+                    href={`/fusion/${toPokemonSlug(item.head.name)}/${toPokemonSlug(item.body.name)}`}
                     prefetch={false}
                     className="glass-card glass-card-hover p-6 flex flex-col justify-between gap-4"
                   >

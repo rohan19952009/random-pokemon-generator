@@ -3,21 +3,15 @@ import Link from "next/link";
 import { Globe, ArrowRight, Dna } from "lucide-react";
 import { getOfficialArtworkUrl } from "@/lib/fusion-engine";
 import { GENERATION_META, getSpeciesByGeneration } from "@/lib/pseo-data";
+import { buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "All 9 Pokémon Generations & Regions — Kanto (#1) to Paldea (#1025)",
+export const metadata: Metadata = buildPageMetadata({
+  title: "All 9 Pokémon Generations — Kanto to Paldea Hubs",
   description:
-    "Explore all 9 Pokémon Generations from Kanto (Gen 1) to Paldea (Gen 9). View full Dex ranges, starter trios, regional stats, random pickers, and fusion hubs.",
-  alternates: {
-    canonical: "https://randompokemongenerator.info/generations",
-  },
-  openGraph: {
-    title: "All 9 Pokémon Generations Hub | Random Pokemon Generator",
-    description:
-      "Browse Generations 1–9 (1,025 Pokémon) with region statistics, starters, legendaries, and scoped generators.",
-    url: "https://randompokemongenerator.info/generations",
-  },
-};
+    "Browse all 9 Pokémon Generations from Kanto (#0001) to Paldea (#1025) with starter trios, stats, random pickers, and fusion hubs.",
+  path: "/generations",
+  ogTitle: "All 9 Pokémon Generations Directory",
+});
 
 export default function GenerationsIndexPage() {
   const jsonLd = [

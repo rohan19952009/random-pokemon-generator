@@ -5,6 +5,7 @@ import { ArrowRight, Dna, Layers, ShieldAlert, ShieldCheck, Swords } from "lucid
 import ScopedGeneratorWidget from "@/components/ScopedGeneratorWidget";
 import { computeBst, getOfficialArtworkUrl } from "@/lib/fusion-engine";
 import { TYPE_META, GENERATION_META, getSpeciesByType, getTypeMeta } from "@/lib/pseo-data";
+import { buildPageMetadata } from "@/lib/seo-utils";
 
 export function generateStaticParams() {
   return TYPE_META.map((t) => ({ type: t.id }));
@@ -20,18 +21,12 @@ export async function generateMetadata({
   if (!meta) return {};
   const data = getSpeciesByType(meta.id);
 
-  return {
-    title: `${meta.name} Type Pokémon Generator, Top Stats & Fusions (${data.count} Species)`,
-    description: `Generate random ${meta.name}-type Pokémon from all ${data.count} Gen 1–9 species. View ${meta.name} weaknesses, resistances, strongest BST leaders, and top Infinite & Cross-Gen fusions.`,
-    alternates: {
-      canonical: `https://randompokemongenerator.info/types/${meta.id}`,
-    },
-    openGraph: {
-      title: `${meta.name} Type Pokémon Hub (${data.count} Species) | Random Pokemon Generator`,
-      description: `All ${data.count} ${meta.name}-type Pokémon across Kanto–Paldea with type charts, average BST (${data.avgBst}), and recommended fusions.`,
-      url: `https://randompokemongenerator.info/types/${meta.id}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `${meta.name} Type Pokémon Hub — Stats & Fusions (${data.count})`,
+    description: `Generate random ${meta.name}-type Pokémon across ${data.count} Gen 1–9 species. Check weaknesses, resistances, BST leaders, and top fusions.`,
+    path: `/types/${meta.id}`,
+    ogTitle: `${meta.name} Type Pokémon Hub (${data.count} Species)`,
+  });
 }
 
 export default async function TypeHubPage({

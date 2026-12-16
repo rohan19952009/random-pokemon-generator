@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Random Pokemon Generator",
   },
   description:
-    "The most advanced Random Pokemon Generator! Generate random Pokémon across all 9 generations (Kanto #1 to Paldea #1025), fuse any two species, calculate IVs & catch rates, and build competitive teams.",
+    "Generate random Pokémon across all 9 generations (#0001–#1025), fuse any two species across 1,050,625 combos, calculate IVs & catch rates, and build teams.",
   keywords: [
     "random pokemon generator",
     "pokemon generator",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://randompokemongenerator.info"),
   alternates: {
-    canonical: "https://randompokemongenerator.info",
+    canonical: "https://randompokemongenerator.info/",
   },
   openGraph: {
     title: "Advanced Random Pokemon Generator",

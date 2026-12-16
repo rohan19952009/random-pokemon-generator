@@ -1,0 +1,120 @@
+url,template,status,robots_directive,http_status
+https://randompokemongenerator.info/,Home,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/about,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/contact,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/credits,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/bulbasaur/squirtle,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/ceruledge/charizard,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/charizard/gengar,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/charizard/mewtwo,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/charizard/miraidon,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/charizard/pikachu,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/charizard/rayquaza,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/ditto/chingling,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/dragonite/tyranitar,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/eevee/pikachu,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/espeon/umbreon,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/flabebe/gardevoir,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/garchomp/scizor,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/gengar/charizard,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/gengar/gardevoir,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/greninja/dragapult,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/greninja/lucario,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/gyarados/electivire,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/hydreigon/dialga,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/kyogre/palkia,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/lucario/greninja,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/mewtwo/charizard,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/mewtwo/lucario,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/miraidon/charizard,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/mr-mime/gengar,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/nidoran-f/pikachu,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/pikachu/charizard,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/pikachu/eevee,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/pikachu/pikachu,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/rayquaza/charizard,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/rayquaza/zacian,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/roaring-moon/iron-valiant,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/rotom/empoleon,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/scizor/magnezone,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/shedinja/sableye,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/snorlax/gengar,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/spiritomb/forretress,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/swampert/corviknight,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/tinkaton/flutter-mane,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/tyranitar/excadrill,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/umbreon/espeon,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/umbreon/koraidon,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusion/umbreon/rayquaza,Directional Fusion,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/fusions,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/games,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/games/pokemon-wordle,Game,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/games/smash-or-pass,Game,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/games/whos-that-pokemon,Game,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-1-kanto,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-2-johto,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-3-hoenn,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-4-sinnoh,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-5-unova,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-6-kalos,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-7-alola,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-8-galar,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/generations/gen-9-paldea,Generation Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/how-it-works,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/arceus/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/blastoise/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/charizard/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/dragapult/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/dragonite/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/eevee/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/espeon/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/garchomp/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/gardevoir/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/gengar/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/greninja/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/gyarados/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/lucario/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/mewtwo/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/mimikyu/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/miraidon/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/mr-mime/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/pikachu/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/rayquaza/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/snorlax/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/tinkaton/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/tyranitar/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/umbreon/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/pokemon/venusaur/fusions,Parent Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/privacy-policy,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/terms-of-service,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/catch-rate,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/compare,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/favorite-picker,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/fusion-generator,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/iv-calculator,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/nickname-generator,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/shiny-odds,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/team-planner,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/tools/type-weakness,Tool,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types,Core / Trust,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/bug,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/dark,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/dragon,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/electric,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/fairy,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/fighting,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/fire,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/flying,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/ghost,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/grass,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/ground,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/ice,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/normal,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/poison,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/psychic,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/rock,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/steel,Type Hub,INDEXABLE,"index, follow",200
+https://randompokemongenerator.info/types/water,Type Hub,INDEXABLE,"index, follow",200

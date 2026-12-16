@@ -1,0 +1,11 @@
+primary_keyword,secondary_keywords,search_intent,canonical_url,content_gap_resolved,priority
+pokemon fusion generator,"fuse pokemon; pokemon fusion maker; pokemon combiner",Generator,https://randompokemongenerator.info/tools/fusion-generator,Added dynamic lazy-loaded Canvas engine + Batch Lab UX optimization,P0
+random pokemon generator,"pokemon randomizer; random pokemon team generator",Generator,https://randompokemongenerator.info/,Added 1025 directory links + CWV mobile layout optimizations,P0
+pokemon type weakness calculator,"fusion weakness calculator; dual type resistance chart",Calculator,https://randompokemongenerator.info/tools/type-weakness,Fixed broken homepage canonical inheritance,P0
+all 1025 pokemon fusions,"pokemon directory gen 1 to 9; pokemon list",Informational,https://randompokemongenerator.info/pokemon,Created crawlable 1025 species index grouped by generation,P1
+how does pokemon fusion work,"pokemon fusion stat formula; reverse fusion",Informational,https://randompokemongenerator.info/how-it-works,Created worked 2/3 Head + 1/3 Body documentation page,P1
+pikachu fusion,"pikachu fusions; best pikachu partners",Combination,https://randompokemongenerator.info/pokemon/pikachu/fusions,Built parent hub with highest BST and fastest partners,P1
+pikachu charizard fusion,"pikazard fusion; pikachu x charizard",Combination,https://randompokemongenerator.info/fusion/pikachu/charizard,Built directional detail page with static sprite & reverse delta,P1
+charizard pikachu fusion,"charichu fusion; charizard x pikachu",Combination,https://randompokemongenerator.info/fusion/charizard/pikachu,Preserved reverse directional canonical & stat delta,P1
+umbreon espeon fusion,"umeon; umbreon x espeon",Combination,https://randompokemongenerator.info/fusion/umbreon/espeon,Built directional page with clean 'a Dark / Psychic' grammar,P1
+espeon umbreon fusion,"espbreon; espeon x umbreon",Combination,https://randompokemongenerator.info/fusion/espeon/umbreon,Built bidirectional reverse guide linked to forward pair,P1

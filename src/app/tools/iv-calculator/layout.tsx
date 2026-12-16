@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "Pokémon IV Calculator - Calculate Individual Values Free",
-  description: "Calculate your Pokémon's hidden Individual Values (IVs) from in-game stats, level, EVs and nature. Supports all 6 stats with nature multipliers. Free online tool.",
-  alternates: { canonical: "https://randompokemongenerator.info/tools/iv-calculator" },
-  openGraph: { title: "Pokémon IV Calculator | Random Pokémon Generator", description: "Free IV calculator — find your Pokémon's hidden stat potential instantly.", url: "https://randompokemongenerator.info/tools/iv-calculator" },
-  keywords: ["pokemon iv calculator", "individual values pokemon", "pokemon iv checker", "pokemon stats calculator"],
-};
-export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }
+import { buildPageMetadata } from "@/lib/seo-utils";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pokémon IV Calculator — Individual Values Checker",
+  description:
+    "Estimate hidden Individual Values (0–31) from level, nature, EVs, and in-game stats across HP, Attack, Defense, Sp. Atk, Sp. Def, and Speed.",
+  path: "/tools/iv-calculator",
+  ogTitle: "Pokémon IV Calculator",
+  keywords: [
+    "pokemon iv calculator",
+    "individual values pokemon",
+    "pokemon iv checker",
+    "pokemon stats calculator",
+  ],
+});
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

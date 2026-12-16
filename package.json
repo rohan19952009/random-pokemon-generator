@@ -6,7 +6,17 @@
     "dev": "next dev",
     "build": "node scripts/generate-seo-assets.mjs && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:audit": "node scripts/seo-cli.mjs audit",
+    "seo:validate": "node scripts/seo-cli.mjs validate",
+    "seo:links": "node scripts/seo-cli.mjs links",
+    "seo:metadata": "node scripts/seo-cli.mjs metadata",
+    "seo:sitemap": "node scripts/seo-cli.mjs sitemap",
+    "seo:images": "node scripts/seo-cli.mjs images",
+    "seo:canonical": "node scripts/seo-cli.mjs canonical",
+    "seo:schema": "node scripts/seo-cli.mjs schema",
+    "seo:performance": "node scripts/seo-cli.mjs performance",
+    "seo:test": "node scripts/seo-cli.mjs test"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -64,14 +64,15 @@ export default function GlobalFooter() {
             </p>
             <div className="space-y-3">
               {[
+                { name: "All 1,025 Pokémon", href: "/pokemon" },
                 { name: "Fusion Encyclopedia", href: "/fusions" },
+                { name: "Pikachu Fusions Hub", href: "/pokemon/pikachu/fusions" },
+                { name: "Charizard Fusions Hub", href: "/pokemon/charizard/fusions" },
+                { name: "Pikachu + Charizard", href: "/fusion/pikachu/charizard" },
                 { name: "All 18 Pokémon Types", href: "/types" },
                 { name: "All 9 Generations", href: "/generations" },
-                { name: "Dragon Type Hub", href: "/types/dragon" },
-                { name: "Gen 9 Paldea Hub", href: "/generations/gen-9-paldea" },
                 { name: "Who's That Pokémon?", href: "/games/whos-that-pokemon" },
                 { name: "Pokémon Wordle", href: "/games/pokemon-wordle" },
-                { name: "Smash or Pass", href: "/games/smash-or-pass" },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -94,6 +95,9 @@ export default function GlobalFooter() {
             <div className="space-y-3">
               {[
                 { name: "About Station", href: "/about" },
+                { name: "How Fusion Works", href: "/how-it-works" },
+                { name: "Credits & Attribution", href: "/credits" },
+                { name: "Contact & Corrections", href: "/contact" },
                 { name: "Privacy Protocol", href: "/privacy-policy" },
                 { name: "Service Terms", href: "/terms-of-service" },
                 { name: "All Tools Hub", href: "/tools" },

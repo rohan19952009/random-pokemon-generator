@@ -53,7 +53,7 @@ export default function DeferredThirdParty() {
     const timer = window.setTimeout(() => {
       cleanup();
       loadThirdParty();
-    }, 8000);
+    }, 12000);
 
     function cleanup() {
       window.clearTimeout(timer);

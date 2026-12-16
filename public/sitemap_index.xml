@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://randompokemongenerator.info/sitemap.xml</loc>
+    <loc>https://randompokemongenerator.info/sitemaps/core.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://randompokemongenerator.info/sitemaps/tools-games.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://randompokemongenerator.info/sitemaps/hubs.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://randompokemongenerator.info/sitemaps/fusions.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://randompokemongenerator.info/sitemaps/images.xml</loc>
     <lastmod>2026-12-16</lastmod>
   </sitemap>
 </sitemapindex>

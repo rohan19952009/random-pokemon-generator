@@ -2,21 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Layers, ArrowRight, Dna } from "lucide-react";
 import { TYPE_META, getSpeciesByType } from "@/lib/pseo-data";
+import { buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "All 18 Pokémon Types — Random Pickers, Stats & Fusion Hubs",
+export const metadata: Metadata = buildPageMetadata({
+  title: "All 18 Pokémon Types — Type Charts & Fusion Hubs",
   description:
-    "Explore all 18 Pokémon types across 1,025 Gen 1–9 species. View species counts, average BST, offensive/defensive type matchups, random pickers, and top fusions.",
-  alternates: {
-    canonical: "https://randompokemongenerator.info/types",
-  },
-  openGraph: {
-    title: "All 18 Pokémon Types Hub | Random Pokemon Generator",
-    description:
-      "Browse all 18 elemental Pokémon types with Gen 1–9 stats, weaknesses, resistances, and fusion combinations.",
-    url: "https://randompokemongenerator.info/types",
-  },
-};
+    "Explore all 18 Pokémon elemental types across 1,025 Gen 1–9 species with species counts, average BST, matchup charts, and fusion hubs.",
+  path: "/types",
+  ogTitle: "All 18 Pokémon Types Directory",
+});
 
 export default function TypesIndexPage() {
   const jsonLd = [

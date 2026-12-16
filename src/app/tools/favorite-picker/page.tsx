@@ -5,6 +5,17 @@ import { Heart, X, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Pokémon Favorite Picker",
+  description:
+    "Vote on random Pokémon across all 1,025 Gen 1–9 species to rank your top personal favorites list.",
+  applicationCategory: "GameApplication",
+  operatingSystem: "All",
+  url: "https://randompokemongenerator.info/tools/favorite-picker",
+};
+
 const ALL_IDS = Array.from({length: 1025}, (_, i) => i + 1);
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -59,6 +70,7 @@ export default function FavoritePickerPage() {
 
   return (
     <div className="w-full pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
           <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>

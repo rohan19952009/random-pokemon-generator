@@ -9,13 +9,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Who's That Pokémon? - Trivia Game",
-  "description": "The classic Pokémon guessing game. Identify the Pokémon from its silhouette! Test your knowledge across all generations (Gen 1-9).",
+  "description": "Identify Pokémon silhouettes across all 1,025 Gen 1–9 species in the classic Who's That Pokémon guessing game.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "All",
   "url": "https://randompokemongenerator.info/games/whos-that-pokemon"
 };
 
-const ALL_IDS = Array.from({length: 898}, (_, i) => i + 1);
+const ALL_IDS = Array.from({length: 1025}, (_, i) => i + 1);
 function pickRandom<T>(arr: T[]): T { return arr[Math.floor(Math.random()*arr.length)]; }
 
 type GameState = "playing" | "correct" | "wrong";

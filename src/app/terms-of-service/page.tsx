@@ -1,18 +1,24 @@
 import { Metadata } from "next";
 import { Gavel, Scale, ShieldAlert, Cpu, Terminal } from "lucide-react";
 import Link from "next/link";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo-utils";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Random Pokemon Generator",
-  description: "Official usage terms for Random Pokemon Generator. Review the rules governing your use of our Pokémon tools and games.",
-  alternates: {
-    canonical: "https://randompokemongenerator.info/terms-of-service",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of Service — Usage & Fan-Site Disclaimer",
+  description:
+    "Usage terms, intellectual property disclosures, and fan-site disclaimers for Random Pokemon Generator interactive Pokémon tools.",
+  path: "/terms-of-service",
+  ogTitle: "Terms of Service | Random Pokemon Generator",
+});
 
 export default function TermsOfService() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Terms of Service", path: "/terms-of-service" },
+  ]);
   return (
     <main className="container mx-auto px-6 py-24 max-w-4xl min-h-[80vh]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="flex items-center gap-3 mb-10">
         <div className="w-10 h-[1px] bg-lab-accent" />
         <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic">Terms of <span className="text-lab-accent text-glow">Service</span></h1>

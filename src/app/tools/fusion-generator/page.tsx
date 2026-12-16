@@ -49,11 +49,16 @@ import {
   type ShinyMode,
   type SpriteVariant,
 } from "@/lib/fusion-engine";
-import {
-  DEFAULT_ANATOMY_ADJUST,
-  synthesizeFusionSprite,
-  type SynthMode,
-} from "@/lib/canvas-fusion";
+import type { SynthMode } from "@/lib/canvas-fusion";
+import { trackEvent } from "@/lib/analytics";
+
+const DEFAULT_ANATOMY_ADJUST: AnatomyAdjustments = {
+  hx: 0,
+  hy: 0,
+  hs: 100,
+  flipHead: false,
+  invertPalette: false,
+};
 
 const jsonLd = [
   {
@@ -267,6 +272,29 @@ function FusionSprite({
     vaultAvailable && !preferSynth ? "custom" : "synth"
   );
   const [synthUrl, setSynthUrl] = useState<string | null>(null);
+  const [inView, setInView] = useState<boolean>(!compact);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!compact) return;
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+      const id = globalThis.setTimeout(() => setInView(true), 250);
+      return () => globalThis.clearTimeout(id);
+    }
+    const el = boxRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "240px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [compact]);
 
   const remoteSrc =
     stage === "custom" && head.ifId && body.ifId
@@ -276,9 +304,12 @@ function FusionSprite({
         : null;
 
   useEffect(() => {
-    if (stage !== "synth") return;
+    if (stage !== "synth" || !inView) return;
     let active = true;
-    synthesizeFusionSprite(head, body, synthMode, core, shinyHue, adjust)
+    import("@/lib/canvas-fusion")
+      .then(({ synthesizeFusionSprite }) =>
+        synthesizeFusionSprite(head, body, synthMode, core, shinyHue, adjust)
+      )
       .then((url) => {
         if (active) setSynthUrl(url);
       })
@@ -288,7 +319,7 @@ function FusionSprite({
     return () => {
       active = false;
     };
-  }, [stage, head, body, core, synthMode, shinyHue, adjust]);
+  }, [stage, inView, head, body, core, synthMode, shinyHue, adjust]);
 
   const resolvedSrc = stage === "synth" ? synthUrl : remoteSrc;
 
@@ -311,7 +342,7 @@ function FusionSprite({
   const applyCssHue = stage !== "synth" && shinyHue !== 0;
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div ref={boxRef} className="flex flex-col items-center gap-3">
       <div className={`${sizeClass} relative flex items-center justify-center group`}>
         {resolvedSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -903,6 +934,7 @@ export default function FusionGeneratorPage() {
   };
 
   const handleSwap = () => {
+    trackEvent("reverse_fusion", { head: body.id, body: head.id });
     applyFusion(body.id, head.id);
   };
 

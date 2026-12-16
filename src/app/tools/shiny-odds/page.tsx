@@ -3,6 +3,28 @@
 import { useState } from "react";
 import Link from "next/link";
 
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Pokémon Shiny Odds Calculator",
+    description:
+      "Calculate shiny Pokémon encounter probabilities across Masuda Method, Shiny Charm, Gen 9 Mass Outbreaks, SOS Chaining, and Full Odds.",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "All",
+    url: "https://randompokemongenerator.info/tools/shiny-odds",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://randompokemongenerator.info/" },
+      { "@type": "ListItem", position: 2, name: "Tools", item: "https://randompokemongenerator.info/tools" },
+      { "@type": "ListItem", position: 3, name: "Shiny Odds Calculator", item: "https://randompokemongenerator.info/tools/shiny-odds" },
+    ],
+  },
+];
+
 interface ShinyMethod {
   name: string;
   game: string;
@@ -40,6 +62,7 @@ export default function ShinyOddsPage() {
 
   return (
     <div className="w-full pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="py-8 bg-[#F8FAFC] border-b border-slate-100">
         <div className="container mx-auto px-6 text-center">
           <Link href="/tools" className="text-xs text-slate-400 hover:text-poke-red font-bold uppercase tracking-widest mb-4 inline-block">← All Tools</Link>
@@ -55,7 +78,11 @@ export default function ShinyOddsPage() {
             <p className="font-black text-yellow-900 text-sm">✨ Shiny Charm</p>
             <p className="text-xs text-yellow-700">Obtained by completing the Pokédex</p>
           </div>
-          <button onClick={() => setUseCharm(c => !c)}
+          <button
+            type="button"
+            aria-label="Toggle Shiny Charm"
+            aria-pressed={useCharm}
+            onClick={() => setUseCharm(c => !c)}
             className={`w-14 h-7 rounded-full transition-colors relative ${useCharm ? "bg-yellow-400" : "bg-slate-300"}`}
           >
             <div className={`w-6 h-6 bg-white rounded-full absolute top-0.5 transition-transform shadow ${useCharm ? "translate-x-7" : "translate-x-0.5"}`} />

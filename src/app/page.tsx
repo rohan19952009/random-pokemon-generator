@@ -86,7 +86,7 @@ export default function Home() {
       <HomeGeneratorClient />
 
       {/* Programmatic SEO Internal Link Directory: Types, Generations & Fusions */}
-      <section className="py-16 border-t border-lab-border bg-white/[0.01]">
+      <section className="py-16 border-t border-lab-border bg-white/[0.01] below-fold-section">
         <div className="container mx-auto px-4 md:px-8 max-w-6xl space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
@@ -168,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* Lab Documentation Section (Pure Server HTML) */}
-      <section className="bg-lab-bg relative py-24 border-t border-lab-border overflow-hidden">
+      <section className="bg-lab-bg relative py-24 border-t border-lab-border overflow-hidden below-fold-section">
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl mx-auto">
             <article className="prose prose-invert max-w-none mb-24">
