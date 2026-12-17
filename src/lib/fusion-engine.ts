@@ -21,8 +21,10 @@ export interface FusionSpecies {
   hiddenAbilities: string[];
   stats: FusionSpeciesStats;
   shape?: string;
-  hb?: [number, number, number, number]; // [hx, hy, hw, hh] permille (0..1000)
-  nk?: [number, number, number]; // [nx, ny, scalePermille]
+  hb?: [number, number, number, number]; // [hx, hy, hw, hh] permille (0..1000) full unclipped cranial bounds
+  nk?: [number, number, number]; // [nx, ny, scalePermille] body neck socket & scale
+  ca?: [number, number, number]; // [cxRatio, cyRatio, jawSpanPermille] chin attachment inside hb (0..1000)
+  dir?: -1 | 0 | 1; // -1 facing left, 0 centered/front, 1 facing right
   tc?: [number, number, number]; // [r, g, b] torso collar fill
 }
 

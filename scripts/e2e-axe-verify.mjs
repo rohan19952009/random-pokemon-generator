@@ -83,6 +83,21 @@ async function run() {
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
+    page.setDefaultTimeout(15000);
+
+    await page.route("**/*", (routeReq) => {
+      const url = routeReq.request().url();
+      if (
+        url.includes("googlesyndication.com") ||
+        url.includes("googletagmanager.com") ||
+        url.includes("google-analytics.com") ||
+        url.includes("doubleclick.net") ||
+        url.includes("fundingchoicesmessages.google.com")
+      ) {
+        return routeReq.abort();
+      }
+      return routeReq.continue();
+    });
 
     page.on("pageerror", (err) => runtimeErrors.push(`pageerror: ${err.message}`));
     page.on("response", (res) => {
@@ -102,8 +117,9 @@ async function run() {
     });
 
     for (const route of ROUTES_TO_AUDIT) {
+      console.log("[e2e-axe] Auditing:", route);
       await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
       await page.waitForTimeout(250);
 
       const results = await new AxeBuilder({ page })
@@ -177,6 +193,7 @@ async function run() {
     }
   } finally {
     await browser.close();
+    server.closeAllConnections?.();
     server.close();
   }
 }
